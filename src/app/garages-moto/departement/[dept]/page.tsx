@@ -206,7 +206,7 @@ export default async function GaragesMotoDepartement({ params }: PageProps) {
               Garages moto & concessionnaires<br />
               {department.name} ({department.code})
             </h1>
-            <p className="text-gray-300 text-sm md:text-base font-medium leading-relaxed max-w-3xl mb-8">
+            <p className={department.code === "974" ? "text-slate-700 text-sm md:text-base font-medium leading-relaxed max-w-3xl mb-8" : "text-gray-300 text-sm md:text-base font-medium leading-relaxed max-w-3xl mb-8"}>
               Trouvez un professionnel moto dans le {department.name} — concessions officielles, ateliers indépendants
               et associations de motards référencés et vérifiés sur LabelMoto.
             </p>
@@ -224,6 +224,44 @@ export default async function GaragesMotoDepartement({ params }: PageProps) {
             </div>
           </div>
         </div>
+
+        {/* Maillage interne 974 : quatre villes */}
+        {department.code === '974' && (
+          <section aria-labelledby="reunion-villes-moto" className="mb-10">
+            <h2 id="reunion-villes-moto" className="text-xl md:text-2xl font-black text-foreground uppercase tracking-tighter mb-3">
+              Trouver un professionnel moto par ville
+            </h2>
+            <p className="text-sm text-muted-foreground mb-4">
+              Retrouvez les professionnels moto autour de quatre villes de La Réunion, dans un rayon de 10 km.
+            </p>
+            <nav aria-label="Professionnels moto par ville" className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <Link
+                href="/garages-moto/saint-denis-974"
+                className="rounded-xl border border-border/60 bg-background px-4 py-4 text-center text-sm font-bold text-foreground hover:border-brand hover:text-brand transition-colors"
+              >
+                Saint-Denis
+              </Link>
+              <Link
+                href="/garages-moto/saint-pierre-974"
+                className="rounded-xl border border-border/60 bg-background px-4 py-4 text-center text-sm font-bold text-foreground hover:border-brand hover:text-brand transition-colors"
+              >
+                Saint-Pierre
+              </Link>
+              <Link
+                href="/garages-moto/saint-paul-974"
+                className="rounded-xl border border-border/60 bg-background px-4 py-4 text-center text-sm font-bold text-foreground hover:border-brand hover:text-brand transition-colors"
+              >
+                Saint-Paul
+              </Link>
+              <Link
+                href="/garages-moto/le-port-974"
+                className="rounded-xl border border-border/60 bg-background px-4 py-4 text-center text-sm font-bold text-foreground hover:border-brand hover:text-brand transition-colors"
+              >
+                Le Port
+              </Link>
+            </nav>
+          </section>
+        )}
 
         {/* Liste des pros */}
         <section className="mb-10">
