@@ -214,7 +214,15 @@ export default function FicheClient({
           ? '/images/scooter-fiches/honda-pcx-125-2026-detoure.webp'
           : modelId === 'honda-forza-125-2026'
             ? '/images/scooter-fiches/honda-forza-125-2026-detoure.webp'
-            : productImageUrl || fiche.imageUrl || "/images/motard-entretien-page.webp",
+            : modelId === 'honda-forza-350-2026'
+              ? '/images/motorcycles/forza-350-2026.webp'
+              : modelId === 'honda-adv350-2026'
+                ? '/images/motorcycles/adv350-2026.webp'
+                : modelId === 'honda-forza-750-2026'
+                  ? '/images/motorcycles/forza-750-2026.webp'
+                  : modelId === 'honda-x-adv-750-2026'
+                    ? '/images/motorcycles/xadv-750-2026.webp'
+                    : productImageUrl || fiche.imageUrl || "/images/motard-entretien-page.webp",
       hasVariants: variants.length > 1,
       variants: variants,
       engine: {

@@ -54,6 +54,7 @@ function issueLabel(issue: MotorcycleKnownIssueV2) {
 }
 
 function observedPriceForSection(section: any, consumables: any[]) {
+  if (typeof section.observed_price === 'string' && section.observed_price.trim()) return section.observed_price;
   const id = String(section.id || '').toLowerCase();
   const title = String(section.title || '').toLowerCase();
   const candidates = consumables.filter((item) => {
@@ -481,9 +482,9 @@ export default function MotorcycleSheetV2TabbedUniversal({
         <div className="overflow-hidden px-3 pt-3 md:px-0 md:pt-0">
           <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 pr-10 [scrollbar-width:thin] [scrollbar-color:#f97316_#f4f4f5] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-zinc-100 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-orange-500 md:grid md:grid-cols-6 md:gap-0 md:overflow-visible md:px-0 md:pr-0">
             {quickFacts.map((item, index) => (
-              <div key={`${item.label}-${index}`} className="min-w-[128px] snap-start rounded-2xl border border-zinc-100 bg-zinc-50 px-4 py-4 md:min-w-0 md:rounded-none md:border-0 md:border-r md:border-zinc-100 md:bg-white md:px-4 md:py-4 md:last:border-r-0">
-                <div className="whitespace-nowrap text-[8px] font-black uppercase tracking-[0.14em] text-zinc-400">{item.label}</div>
-                <div className="mt-1 whitespace-nowrap text-base font-black leading-tight text-zinc-950 md:text-lg">{item.value}</div>
+              <div key={`${item.label}-${index}`} className="min-w-[168px] snap-start rounded-2xl border border-zinc-100 bg-zinc-50 px-4 py-4 md:min-w-0 md:rounded-none md:border-0 md:border-r md:border-zinc-100 md:bg-white md:px-3 md:py-4 md:last:border-r-0">
+                <div className="min-w-0 break-words text-[8px] font-black uppercase leading-3 tracking-[0.08em] text-zinc-400">{item.label}</div>
+                <div className="mt-1 min-w-0 break-words text-base font-black leading-snug text-zinc-950 [overflow-wrap:anywhere] md:text-base xl:text-lg">{item.value}</div>
               </div>
             ))}
           </div>

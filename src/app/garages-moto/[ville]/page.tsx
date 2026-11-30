@@ -139,6 +139,31 @@ async function getPointsNearCity(city: { slug: string; departement: string }): P
   const cityCoord = coordsMap[city.slug];
   const points = await loadPointsData();
 
+  // La Reunion : index public distant, filtre 974 et 10 km maximum.
+  if (city.departement === '974') {
+    if (!cityCoord) return [];
+    const reunionPoints = points.filter(p => p.d === '974');
+    const toRad = Math.PI / 180;
+    const distanceKm = (p: GeoPoint) => {
+      const dLat = (p.lat - cityCoord.lat) * toRad;
+      const dLng = (p.lng - cityCoord.lng) * toRad;
+      const a = Math.sin(dLat / 2) ** 2 +
+        Math.cos(cityCoord.lat * toRad) *
+        Math.cos(p.lat * toRad) *
+        Math.sin(dLng / 2) ** 2;
+      return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    };
+
+    return reunionPoints.filter(p =>
+      Number.isFinite(p.lat) &&
+      Number.isFinite(p.lng) &&
+      !/automobile/i.test(String(p.c || '')) &&
+      distanceKm(p) <= 10
+    ).sort((a, b) => distanceKm(a) - distanceKm(b));
+  }
+
+
+
   // Paris SEO only: keep /garages-moto/paris inside department 75.
   // Other cities keep the radius logic below.
   if (city.slug === 'paris') {
@@ -241,12 +266,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   
   // Titre dynamique avec le vrai nombre de pros
   const dynamicTitle = countStr
-    ? `${countStr} garages moto à ${city.name} — Concessions & ateliers | LabelMoto`
+    ? (city.departement === '974' ? city.metaTitle : `${countStr} garages moto à ${city.name} — Concessions & ateliers | LabelMoto`)
     : city.metaTitle;
 
   // Description dynamique
   const dynamicDesc = countStr
-    ? `Trouvez votre garage moto à ${city.name} parmi ${countStr} professionnels vérifiés : concessions, ateliers, réparateurs. Avis, horaires et contacts directs sur LabelMoto.`
+    ? (city.departement === '974' ? city.metaDescription : `Trouvez votre garage moto à ${city.name} parmi ${countStr} professionnels vérifiés : concessions, ateliers, réparateurs. Avis, horaires et contacts directs sur LabelMoto.`)
     : city.metaDescription;
 
   return {
@@ -324,7 +349,7 @@ function JsonLd({ city }: { city: NonNullable<ReturnType<typeof getCityBySlug>> 
   };
   const page = {
     '@context': 'https://schema.org', '@type': 'CollectionPage',
-    name: `Garages moto et concessionnaires à ${city.name}`,
+    name: city.departement === '974' ? (city.slug === 'le-port-974' ? 'Professionnels moto autour du Port (La R\u00e9union)' : `Professionnels moto autour de ${city.name}`) : `Garages moto et concessionnaires à ${city.name}`,
     description: city.metaDescription,
     url: `https://labelmoto.fr/garages-moto/${city.slug}`,
     provider: { '@type': 'Organization', name: 'LabelMoto', url: 'https://labelmoto.fr' },
@@ -407,7 +432,7 @@ export default async function GaragesMotoParsVille({ params }: PageProps) {
 
           <section className="mb-10">
             <h2 className="text-xl md:text-2xl font-black text-foreground uppercase tracking-tighter mb-6">
-              {pros.length > 0 ? `Garages moto et concessionnaires à ${city.name}` : `Pros moto à ${city.name}`}
+              {city.departement === '974' ? (city.slug === 'le-port-974' ? 'Professionnels moto autour du Port (La R\u00e9union)' : `Professionnels moto autour de ${city.name}`) : (pros.length > 0 ? `Garages moto et concessionnaires à ${city.name}` : `Pros moto à ${city.name}`)}
             </h2>
             {pros.length > 0 ? (
               <div className="grid gap-3 sm:grid-cols-2">
