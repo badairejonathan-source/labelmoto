@@ -206,12 +206,14 @@ export async function POST(request: NextRequest) {
 
         // L'index carte ne contient que les fiches géolocalisables.
         if (lat === null || lng === null) return;
-        if (seenMapIds.has(d.id)) return;
+        const identity = `${col.id}/${d.id}`;
+        if (seenMapIds.has(identity)) return;
 
-        seenMapIds.add(d.id);
+        seenMapIds.add(identity);
 
         const obj: any = {
           id: d.id,
+          collection: col.id,
           lat: parseFloat(lat.toFixed(5)),
           lng: parseFloat(lng.toFixed(5)),
           t: data.title || d.id,
@@ -235,12 +237,46 @@ export async function POST(request: NextRequest) {
 
         if (brands.length) obj.b = brands;
         if (data.departement) obj.d = data.departement;
+        if (data.country) obj.country = data.country;
         if (data.locationMode === 'city' || data.locationMode === 'physical') {
           obj.lm = data.locationMode;
         }
 
         points.push(obj);
       });
+    }
+
+    // Barrière RGPD : une fiche dont un retrait public a été sauvegardé ne
+    // doit jamais réapparaître dans les index, même si son document source a
+    // été recréé par erreur. Lecture bornée, sous le verrou et avant écriture.
+    const withdrawalBackups = await db
+      .collection('admin_public_withdrawal_backups')
+      .select('target')
+      .limit(101)
+      .get();
+    if (withdrawalBackups.size > 100) {
+      throw new Error('REBUILD_WITHDRAWAL_LEDGER_TOO_LARGE_REVIEW_REQUIRED');
+    }
+    const retired = new Set<string>();
+    for (const backup of withdrawalBackups.docs) {
+      const target = backup.get('target');
+      if (!target || typeof target.collection !== 'string' || typeof target.id !== 'string') {
+        throw new Error('REBUILD_WITHDRAWAL_LEDGER_INVALID_REVIEW_REQUIRED');
+      }
+      retired.add(`${target.collection}/${target.id}`);
+    }
+    const resurrected = seoPros.filter(pro => retired.has(`${pro.collection}/${pro.id}`));
+    if (resurrected.length > 0) {
+      throw new Error(`REBUILD_WITHDRAWN_PROFESSIONAL_IN_SOURCE: ${resurrected.length} fiche(s) ; aucune écriture`);
+    }
+
+    // Invariant : une fiche géolocalisable du SEO doit avoir exactement un point.
+    const indexed = new Set(points.map(point => `${point.collection}/${point.id}`));
+    if (indexed.size !== points.length || seoPros.some(pro =>
+      pro.latitude !== null && pro.longitude !== null &&
+      !indexed.has(`${pro.collection}/${pro.id}`)
+    )) {
+      throw new Error('REBUILD_INDEX_IDENTITY_INCONSISTENT_REVIEW_REQUIRED');
     }
 
     const bucket = admin
@@ -256,7 +292,7 @@ export async function POST(request: NextRequest) {
     // En cas d'échec après le premier, le verrou est maintenu en review_required.
     const objects = [
       { file: pointsFile, data: JSON.stringify(points), cacheControl: 'public, max-age=60' },
-      { file: seoFile, data: JSON.stringify(seoPros), cacheControl: 'public, max-age=3600, stale-while-revalidate=86400' },
+      { file: seoFile, data: JSON.stringify(seoPros), cacheControl: 'public, max-age=30, must-revalidate' },
     ];
     const preconditions = [];
     for (const obj of objects) {

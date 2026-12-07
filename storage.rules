@@ -16,8 +16,8 @@ service firebase.storage {
     }
     function isAdmin() {
       return request.auth != null && (
-        request.auth.uid in ["A36FqeWBHjQBLKQMaMSiFVBzGV22", "A366V1X8Hqf1pA63nU3N8B7l8fD3", "f7xVfH8R8mS5v8H7N3nU3N8B7l8f"]
-        || request.auth.token.email == "badjoe950@hotmail.com"
+        (request.auth.token.email_verified == true && request.auth.uid in ["A36FqeWBHjQBLKQMaMSiFVBzGV22", "A366V1X8Hqf1pA63nU3N8B7l8fD3", "f7xVfH8R8mS5v8H7N3nU3N8B7l8f"])
+        || (request.auth.token.email_verified == true && request.auth.token.email == "badjoe950@hotmail.com")
       );
     }
   }

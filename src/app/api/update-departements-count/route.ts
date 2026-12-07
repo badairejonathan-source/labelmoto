@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import * as admin from 'firebase-admin';
+import { resolveProfessionalGeography } from '@/lib/professional-geography';
+
 
 function initializeFirebaseAdmin() {
   if (admin.apps.length === 0) {
@@ -13,27 +15,6 @@ function initializeFirebaseAdmin() {
     }
   }
   return admin.firestore();
-}
-
-const postalCodeRegex = /\b(\d{5})\b/;
-
-function getDepartmentCode(address: string): string | null {
-  const match = address.match(postalCodeRegex);
-  if (match && match[1]) {
-    const postalCode = match[1];
-    if (postalCode.startsWith('200') || postalCode.startsWith('201')) return '2A';
-    else if (parseInt(postalCode) >= 20200 && parseInt(postalCode) <= 20620) return '2B';
-    else if (postalCode.startsWith('971')) return '971';
-    else if (postalCode.startsWith('972')) return '972';
-    else if (postalCode.startsWith('973')) return '973';
-    else if (postalCode.startsWith('974')) return '974';
-    else if (postalCode.startsWith('976')) return '976';
-    else if (parseInt(postalCode.substring(0, 2)) >= 1 &&
-             parseInt(postalCode.substring(0, 2)) <= 95) {
-      return postalCode.substring(0, 2);
-    }
-  }
-  return null;
 }
 
 export async function GET(request: NextRequest) {
@@ -66,15 +47,31 @@ export async function GET(request: NextRequest) {
     }
   } = {};
 
+  let unresolved = 0;
+  let retainedLegacy = 0;
+  const validDepartment = /^(?:0[1-9]|1[0-9]|2[1-9]|[3-8][0-9]|9[0-5]|2A|2B|97[12346])$/;
   try {
 
     for (const collectionName of collectionsToProcess) {
       const snapshot = await db.collection(collectionName).get();
 
-      snapshot.forEach((doc) => {
+      for (const doc of snapshot.docs) {
         const data = doc.data();
-        const address = data.address;
-        const departmentCode = address ? getDepartmentCode(address) : null;
+        let departmentCode: string | null = null;
+        try {
+          const geo = await resolveProfessionalGeography({address: data.address, city: data.city || data.ville, postalCode: data.postalCode, country: data.country, departement: data.departement === '00' ? undefined : data.departement});
+          if (geo.country === 'FR') departmentCode = geo.departement;
+        } catch {
+          unresolved++;
+          const stored = String(data.departement || '').toUpperCase();
+          const country = String(data.country || '').trim().toUpperCase();
+          // Existing valid departments remain counted until their address is reviewed.
+          // Explicitly foreign records are never counted in France.
+          if ((!country || country === 'FR' || country === 'FRANCE') && validDepartment.test(stored)) {
+            departmentCode = stored;
+            retainedLegacy++;
+          }
+        }
 
         if (departmentCode) {
           if (!departementsAggregation[departmentCode]) {
@@ -94,7 +91,7 @@ export async function GET(request: NextRequest) {
             departementsAggregation[departmentCode].relais++;
           }
         }
-      });
+      }
     }
 
     const cacheDocRef = db.collection('cache').doc('departements_count');
@@ -103,7 +100,7 @@ export async function GET(request: NextRequest) {
       timestamp: admin.firestore.FieldValue.serverTimestamp(),
     });
     return NextResponse.json(
-      { message: 'Departements count updated successfully.' },
+      { message: 'Departements count updated successfully.', unresolved, retainedLegacy },
       { status: 200 }
     );
 

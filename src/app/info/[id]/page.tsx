@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
+import { legacyFicheTarget } from '@/lib/seo-legacy-article-targets';
 import { cache } from 'react';
 import ArticleClient from '@/components/app/article-client';
 import { getAdminFirestore } from '@/lib/firebase-admin';
@@ -11,7 +12,9 @@ const getArticleRaw = cache(async (id: string) => {
     if (!doc.exists) return null;
 
     return doc.data() ?? null;
-  } catch {
+  } catch (error) {
+    // Ne jamais transformer une panne de lecture en redirection permanente.
+    if (legacyFicheTarget(id)) throw error;
     return null;
   }
 });
@@ -82,6 +85,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const initialArticle = await getArticleData(id);
 
   if (!seo && !initialArticle) {
+    const target = legacyFicheTarget(id);
+    if (target) permanentRedirect(target);
     notFound();
   }
 
@@ -154,6 +159,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
       <ArticleClient id={id} initialArticle={initialArticle} />
+
     </>
   );
 }

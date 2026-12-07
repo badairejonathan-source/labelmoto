@@ -1,6 +1,13 @@
 'use client';
 
+import { resolveProfessionalGeography } from '@/lib/professional-geography';
 import AdminSupportUnreadBadge from '@/components/app/admin-support-unread-badge';
+import AdminV2Navigation from '@/components/app/admin-v2-navigation';
+import AdminIndexDifferences from '@/components/app/admin-index-differences';
+import AdminCommercial from '@/components/app/admin-commercial';
+import AdminCommunication from '@/components/app/admin-communication';
+import AdminReports from '@/components/app/admin-reports';
+import MotaroConnectedMarketing from '@/components/app/motaro-connected-marketing';
 
 import {
   PROFESSIONAL_CATEGORIES,
@@ -20,7 +27,7 @@ import { useToast } from '@/hooks/use-toast';
 import { 
   Loader2, CheckCircle, ArrowLeft, 
   Store, Search, ChevronRight, X, ExternalLink, Pencil,
-  Trash2, Zap, Globe, Phone, MapPin, Instagram, Eye, Info, Save, History,
+  Trash2, Zap, Globe, Phone, MapPin, Instagram, Mail, Eye, Info, Save, History,
   Database, AlertTriangle, FileSearch, ClipboardCheck, Terminal, Copy
 } from 'lucide-react';
 import {
@@ -68,7 +75,7 @@ const AdminProspection = dynamic(
 );
 
 const AdminStats = dynamic(
-  () => import('@/components/app/admin-stats'),
+  () => import('@/components/app/admin-marketing-shell'),
   { ssr: false, loading: AdminModuleLoader }
 );
 
@@ -576,6 +583,11 @@ export default function AdminPage() {
     const params =
       new URLSearchParams(window.location.search);
 
+    if (params.get('statsId') && ['concessions','associations','relais','creators'].includes(params.get('statsCollection') || '')) {
+      setActiveTab('stats');
+      return;
+    }
+
     const editCollection =
       (params.get('editCollection') || '').trim();
 
@@ -621,6 +633,8 @@ export default function AdminPage() {
     tel: number;
     web: number;
     instagram: number;
+    facebook: number;
+    email: number;
     itineraire: number;
     vues: number;
     interactions: number;
@@ -804,6 +818,8 @@ export default function AdminPage() {
                 telSnapshot,
                 webSnapshot,
                 instagramSnapshot,
+                facebookSnapshot,
+                emailSnapshot,
                 itineraireSnapshot,
                 vuesSnapshot,
               ] = await Promise.all([
@@ -830,6 +846,8 @@ export default function AdminPage() {
                   }
                 ),
 
+                getAggregateFromServer(collectionRef, { facebook: sum('stats_facebook') }),
+                getAggregateFromServer(collectionRef, { email: sum('stats_email') }),
                 getAggregateFromServer(
                   collectionRef,
                   {
@@ -853,6 +871,8 @@ export default function AdminPage() {
                   web: webSnapshot.data().web,
                   instagram:
                     instagramSnapshot.data().instagram,
+                  facebook: facebookSnapshot.data().facebook,
+                  email: emailSnapshot.data().email,
                   itineraire:
                     itineraireSnapshot.data().itineraire,
                   vues: vuesSnapshot.data().vues,
@@ -873,6 +893,8 @@ export default function AdminPage() {
           tel: 0,
           web: 0,
           instagram: 0,
+          facebook: 0,
+          email: 0,
           itineraire: 0,
           vues: 0,
         };
@@ -884,6 +906,8 @@ export default function AdminPage() {
           proTotals.tel += Number(data.tel || 0);
           proTotals.web += Number(data.web || 0);
           proTotals.instagram += Number(data.instagram || 0);
+          proTotals.facebook += Number(data.facebook || 0);
+          proTotals.email += Number(data.email || 0);
           proTotals.itineraire += Number(data.itineraire || 0);
           proTotals.vues += Number(data.vues || 0);
         }
@@ -892,6 +916,8 @@ export default function AdminPage() {
           proTotals.tel +
           proTotals.web +
           proTotals.instagram +
+          proTotals.facebook +
+          proTotals.email +
           proTotals.itineraire;
 
         const mapPointsCount =
@@ -913,6 +939,8 @@ export default function AdminPage() {
           tel: proTotals.tel,
           web: proTotals.web,
           instagram: proTotals.instagram,
+          facebook: proTotals.facebook,
+          email: proTotals.email,
           itineraire: proTotals.itineraire,
           vues: proTotals.vues,
           interactions,
@@ -1206,6 +1234,14 @@ export default function AdminPage() {
                 : (data.addressRaw || '')
             );
 
+      const resolvedGeography = await resolveProfessionalGeography({
+        address: geocodeAddress,
+        city: data.city || data.ville,
+        postalCode: data.postalCode,
+        country: data.country,
+        departement: data.type === 'creator' ? data.departement : undefined,
+      });
+
       /*
        * =====================================================
        * 1. COORDONNEES OBLIGATOIRES
@@ -1485,9 +1521,6 @@ export default function AdminPage() {
             data.publicLocationLabel ||
             creatorCity,
 
-          departement:
-            data.departement ||
-            '',
 
           serviceArea:
             data.serviceArea ||
@@ -1613,62 +1646,6 @@ export default function AdminPage() {
             : {}),
 
 
-          departement:
-            (() => {
-              const explicitDepartment =
-                String(
-                  data.departement ||
-                  ''
-                )
-                  .trim()
-                  .toUpperCase();
-
-              if (explicitDepartment) {
-                return explicitDepartment;
-              }
-
-              const postalCodeMatch =
-                String(
-                  data.addressRaw ||
-                  ''
-                ).match(/\b(\d{5})\b/);
-
-              if (!postalCodeMatch) {
-                return '';
-              }
-
-              const postalCode =
-                postalCodeMatch[1];
-
-              if (
-                postalCode.startsWith('200') ||
-                postalCode.startsWith('201')
-              ) {
-                return '2A';
-              }
-
-              const postalNumber =
-                Number.parseInt(
-                  postalCode,
-                  10
-                );
-
-              if (
-                postalNumber >= 20200 &&
-                postalNumber <= 20620
-              ) {
-                return '2B';
-              }
-
-              if (postalCode.startsWith('971')) return '971';
-              if (postalCode.startsWith('972')) return '972';
-              if (postalCode.startsWith('973')) return '973';
-              if (postalCode.startsWith('974')) return '974';
-              if (postalCode.startsWith('976')) return '976';
-
-              return postalCode.slice(0, 2);
-            })(),
-
           phoneNumber:
             data.phone,
 
@@ -1773,6 +1750,8 @@ export default function AdminPage() {
        * =====================================================
        */
 
+      Object.assign(publishedData, resolvedGeography);
+
       const mapPointLive = {
         kind:
           'map_point_live',
@@ -1835,6 +1814,9 @@ export default function AdminPage() {
           )
             ? publishedData.brands
             : [],
+
+        d: publishedData.departement,
+        country: publishedData.country,
 
         // PHASE2B1_LOCATION_METADATA : indicateur dans le cache live.
         ...(data.type !== 'creator' &&
@@ -2304,6 +2286,9 @@ export default function AdminPage() {
 
       <main className="container mx-auto p-4 md:p-8">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+          {(process.env.NODE_ENV === 'development' || process.env.NEXT_PUBLIC_MOTARO_V2_ENABLED === 'true') ? (
+            <AdminV2Navigation activeTab={activeTab} onChange={setActiveTab} />
+          ) : (
           <div className="mb-8">
             <div className="space-y-3 mb-8">
 
@@ -2491,6 +2476,7 @@ export default function AdminPage() {
 
 </div>
           </div>
+          )}
           <TabsContent value="dashboard" className="mt-0">
             <div className="space-y-8">
 
@@ -2576,7 +2562,7 @@ export default function AdminPage() {
                   </CardDescription>
                 </CardHeader>
 
-                <CardContent className="grid grid-cols-2 lg:grid-cols-5 gap-3">
+                <CardContent className="grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-3">
 
                   <div className="rounded-2xl border bg-muted/20 p-4">
                     <div className="flex items-center gap-2 mb-3">
@@ -2630,6 +2616,14 @@ export default function AdminPage() {
                     </p>
                   </div>
 
+                  <div className="rounded-2xl border bg-muted/20 p-4">
+                    <div className="flex items-center gap-2 mb-3"><span className="font-black text-brand">f</span><span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">Facebook</span></div>
+                    <p className="text-3xl font-black">{dashboardCounts ? dashboardCounts.facebook : '—'}</p>
+                  </div>
+                  <div className="rounded-2xl border bg-muted/20 p-4">
+                    <div className="flex items-center gap-2 mb-3"><Mail className="h-4 w-4 text-brand" /><span className="text-[9px] font-black uppercase tracking-widest text-muted-foreground">E-mail</span></div>
+                    <p className="text-3xl font-black">{dashboardCounts ? dashboardCounts.email : '—'}</p>
+                  </div>
                   <div className="rounded-2xl border bg-muted/20 p-4">
                     <div className="flex items-center gap-2 mb-3">
                       <Eye className="h-4 w-4 text-violet-600" />
@@ -2756,7 +2750,7 @@ export default function AdminPage() {
           </TabsContent>
 
           <TabsContent value="listings">
-            <ListingsManager />
+            <ListingsManager separateMaintenance={process.env.NODE_ENV === 'development' || process.env.NEXT_PUBLIC_MOTARO_V2_ENABLED === 'true'} />
           </TabsContent>
           <TabsContent value="add">
             <AddListing />
@@ -2764,6 +2758,7 @@ export default function AdminPage() {
           <TabsContent value="modifs">
             <ModificationRequests />
           </TabsContent>
+          {(process.env.NODE_ENV === 'development' || process.env.NEXT_PUBLIC_MOTARO_V2_ENABLED === 'true') && <TabsContent value="indexes"><AdminIndexDifferences maintenance/></TabsContent>}
           <TabsContent value="migration">
             <div className="space-y-8 animate-in fade-in duration-500">
               <section className="bg-white p-10 rounded-[2.5rem] shadow-xl border-2 border-dashed border-muted-foreground/20">
@@ -2918,11 +2913,14 @@ export default function AdminPage() {
                </CardContent>
              </Card>
           </TabsContent>
+          {(process.env.NODE_ENV === 'development' || process.env.NEXT_PUBLIC_MOTARO_V2_ENABLED === 'true') && <TabsContent value="commercial">{process.env.NODE_ENV === 'production' ? <MotaroConnectedMarketing tab="commercial"/> : <AdminCommercial/>}</TabsContent>}
+          {(process.env.NODE_ENV === 'development' || process.env.NEXT_PUBLIC_MOTARO_V2_ENABLED === 'true') && <TabsContent value="communication">{process.env.NODE_ENV === 'production' ? <MotaroConnectedMarketing tab="communication"/> : <AdminCommunication/>}</TabsContent>}
+          {(process.env.NODE_ENV === 'development' || process.env.NEXT_PUBLIC_MOTARO_V2_ENABLED === 'true') && <TabsContent value="reports">{process.env.NODE_ENV === 'production' ? <MotaroConnectedMarketing tab="reports"/> : <AdminReports/>}</TabsContent>}
           <TabsContent value="prospection">
             <AdminProspection />
           </TabsContent>
           <TabsContent value="stats">
-            <AdminStats />
+            {process.env.NODE_ENV === 'production' && process.env.NEXT_PUBLIC_MOTARO_V2_ENABLED === 'true' ? <MotaroConnectedMarketing tab="stats"/> : <AdminStats/>}
           </TabsContent>
           <TabsContent value="messages">
             <AdminContactMessages />

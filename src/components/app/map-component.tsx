@@ -7,7 +7,7 @@ import '@/app/map.css';
 import React, { useEffect, useRef, useState, memo } from 'react';
 import L from 'leaflet';
 import 'leaflet.markercluster';
-import type { MapPoint } from '@/lib/types';
+import { mapPointKey, mapPointMatchesSelection, type MapPoint } from '@/lib/types';
 
 
 interface DeptCounts {
@@ -772,11 +772,11 @@ const MapComponent = ({
     markerMapRef.current = {};
 
     points.forEach(point => {
-      const isSelected = point.id === selectedId;
+      const isSelected = mapPointMatchesSelection(point, selectedId);
 
       const showLabel =
         Array.isArray(labelPoints) &&
-        labelPoints.some(lp => lp.id === point.id);
+        labelPoints.some(lp => mapPointKey(lp) === mapPointKey(point));
 
       const marker = L.marker(
         [point.latitude, point.longitude],
@@ -791,10 +791,10 @@ const MapComponent = ({
 
       marker.on('click', event => {
         L.DomEvent.stopPropagation(event);
-        onMarkerClick(point.id);
+        onMarkerClick(mapPointKey(point));
       });
 
-      markerMapRef.current[point.id] = marker;
+      markerMapRef.current[mapPointKey(point)] = marker;
       clusterGroup.addLayer(marker);
     });
 

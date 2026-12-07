@@ -1,5 +1,6 @@
 export interface PublicMapPoint {
   id: string;
+  sourceCollection?: 'concessions' | 'associations' | 'relais' | 'creators';
   latitude: number;
   longitude: number;
   title: string;
@@ -9,8 +10,9 @@ export interface PublicMapPoint {
   rating: number | null;
   imgUrl: string | null;
   address: string;
-  locationMode?: 'physical' | 'city';
   departement?: string;
+  country?: string;
+  locationMode?: 'physical' | 'city';
   brands: string[];
 }
 
@@ -54,6 +56,11 @@ export function loadPublicMapPoints(): Promise<PublicMapPoint[]> {
         data
           .map((p: any): PublicMapPoint => ({
             id: String(p.id || ''),
+            sourceCollection: ['concessions', 'associations', 'relais', 'creators'].includes(p.collection)
+              ? p.collection
+              : p.a === 'association' ? 'associations'
+              : p.a === 'relais' ? 'relais'
+              : p.a === 'creator' ? 'creators' : 'concessions',
             latitude: Number(p.lat),
             longitude: Number(p.lng),
             title: String(p.t || p.id || ''),
@@ -63,8 +70,9 @@ export function loadPublicMapPoints(): Promise<PublicMapPoint[]> {
             rating: p.r ?? null,
             imgUrl: p.i || null,
             address: String(p.addr || ''),
-            locationMode: p.lm === 'city' ? 'city' : (p.lm === 'physical' ? 'physical' : undefined),
             departement: String(p.d || ''),
+            country: String(p.country || ''),
+            locationMode: p.lm === 'city' ? 'city' : (p.lm === 'physical' ? 'physical' : undefined),
             brands: Array.isArray(p.b) ? p.b : [],
           }))
           .filter(

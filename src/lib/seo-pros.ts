@@ -86,7 +86,9 @@ function loadFromLocalPoints(): SeoPro[] {
 
     return {
       id: String(p.id || ''),
-      collection: collectionFromSection(appSection),
+      collection: ['concessions', 'associations', 'relais', 'creators'].includes(String(p.collection || ''))
+        ? p.collection as SeoPro['collection']
+        : collectionFromSection(appSection),
       title: String(p.t || p.id || ''),
       slug: String(p.s || p.id || ''),
       address: String(p.addr || ''),
@@ -95,7 +97,7 @@ function loadFromLocalPoints(): SeoPro[] {
       reviewCount: null,
       brands,
       departement: String(p.d || ''),
-      country: '',
+      country: String(p.country || ''),
       appSection,
       latitude: numberOrNull(p.lat),
       longitude: numberOrNull(p.lng),
@@ -104,7 +106,7 @@ function loadFromLocalPoints(): SeoPro[] {
   });
 }
 
-async function loadMetierSeoProsFromStorage(): Promise<SeoPro[]> {
+async function downloadSeoProsFromStorage(): Promise<SeoPro[]> {
   const bucket =
     getStorage(
       getAdminApp()
@@ -136,6 +138,9 @@ async function loadMetierSeoProsFromStorage(): Promise<SeoPro[]> {
 }
 
 export async function loadMetierSeoPros(): Promise<SeoPro[]> {
+  if (process.env.NODE_ENV !== 'production' || process.env.FIRESTORE_EMULATOR_HOST) {
+    return loadFromLocalPoints();
+  }
   const now =
     Date.now();
 
@@ -148,7 +153,7 @@ export async function loadMetierSeoPros(): Promise<SeoPro[]> {
       METIER_SEO_PROS_CACHE_MS;
 
     metierSeoProsPromise =
-      loadMetierSeoProsFromStorage()
+      downloadSeoProsFromStorage()
         .catch(storageError => {
           // Production: ne jamais lancer un scan massif Firestore ou lire
           // l'index local potentiellement obsolete apres un retrait.
@@ -174,8 +179,16 @@ export async function loadMetierSeoPros(): Promise<SeoPro[]> {
 
 /** Lecture fraiche pour sitemap apres retrait, cache court ailleurs. */
 export async function loadSeoPros(options: { fresh?: boolean } = {}): Promise<SeoPro[]> {
+  // Sitemap : aucun accès cloud en développement ou avec un émulateur Firestore.
+  // En production, lecture directe de l'objet Storage (sans cache CDN).
+  if (process.env.NODE_ENV !== 'production' || process.env.FIRESTORE_EMULATOR_HOST) {
+    return loadFromLocalPoints();
+  }
+  if (options.fresh === true) {
+    return downloadSeoProsFromStorage();
+  }
   try {
-    return await fetchSeoPros(options.fresh === true);
+    return await fetchSeoPros(false);
   } catch (remoteError) {
     if (process.env.NODE_ENV !== 'production') {
       console.warn('[SEO] index distant indisponible, fallback local developpement');

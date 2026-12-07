@@ -1,5 +1,6 @@
 'use server';
 
+import { resolveProfessionalGeography } from '@/lib/professional-geography';
 import { z } from 'zod';
 import { getAdminAuth, getAdminFirestore } from '@/lib/firebase-admin';
 import * as admin from 'firebase-admin';
@@ -200,6 +201,7 @@ export async function submitProAction(formData: FormData) {
   try {
     // Utilisation stricte du SDK Admin pour la base de données côté serveur
     const db = getAdminFirestore();
+    const geography = await resolveProfessionalGeography({address: canonicalAddress, country: 'FR', city: validated.data.city, postalCode: validated.data.postalCode});
     const coords = extractValidCoordinates({ address: canonicalAddress });
 
     const docRef = await db.collection('listing_submissions').add({
@@ -214,6 +216,8 @@ export async function submitProAction(formData: FormData) {
       locationMode: validated.data.locationMode,
       streetNumber: validated.data.locationMode === 'physical' ? validated.data.streetNumber : '',
       street: validated.data.locationMode === 'physical' ? validated.data.street : '',
+      country: geography.country,
+      departement: geography.departement,
       postalCode: validated.data.postalCode,
       city: validated.data.city,
       phone: validated.data.phone,
@@ -241,7 +245,9 @@ export async function submitProAction(formData: FormData) {
         locationMode: validated.data.locationMode,
         streetNumber: validated.data.locationMode === 'physical' ? validated.data.streetNumber : '',
         street: validated.data.locationMode === 'physical' ? validated.data.street : '',
-        postalCode: validated.data.postalCode,
+        country: geography.country,
+      departement: geography.departement,
+      postalCode: validated.data.postalCode,
         city: validated.data.city,
         phone: validated.data.phone,
         email: verifiedEmail,

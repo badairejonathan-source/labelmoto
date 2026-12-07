@@ -1,5 +1,6 @@
 'use server';
 
+import { resolveProfessionalGeography } from '@/lib/professional-geography';
 import { z } from 'zod';
 import { getAdminAuth, getAdminFirestore } from '@/lib/firebase-admin';
 import { slugify } from '@/lib/utils';
@@ -446,6 +447,8 @@ export async function submitCreatorAction(
       publicAddress ||
       resolvedCity;
 
+    const geography = await resolveProfessionalGeography({address: publicMapAddress, city: resolvedCity, country: 'FR', departement: validated.data.departement});
+
     await db
       .collection(
         'listing_submissions'
@@ -506,9 +509,9 @@ export async function submitCreatorAction(
         publicLocationLabel:
           resolvedCity,
 
-        departement:
-          validated.data
-            .departement,
+        country: geography.country,
+        departement: geography.departement,
+        postalCode: geography.postalCode,
 
         serviceArea:
           validated.data
@@ -598,7 +601,9 @@ export async function submitCreatorAction(
           creatorType: validated.data.creatorType,
           specialties,
           city: resolvedCity,
-          departement: validated.data.departement,
+          country: geography.country,
+          departement: geography.departement,
+          postalCode: geography.postalCode,
           serviceArea: validated.data.serviceArea || '',
           instagramUrl,
           website: validated.data.website || '',

@@ -9,7 +9,6 @@ import {
 } from 'next/navigation';
 
 import {
-  getAllProfessionalCategorySlugs,
   getProfessionalCategoryBySlug,
   professionalMatchesCategory,
   PROFESSIONAL_CATEGORIES,
@@ -48,13 +47,8 @@ interface CategoryProInternal
   departement: string;
 }
 
-export async function generateStaticParams() {
-  return getAllProfessionalCategorySlugs().map(
-    metier => ({
-      metier,
-    })
-  );
-}
+export const dynamicParams = true;
+export function generateStaticParams() { return []; }
 
 export async function generateMetadata({
   params,

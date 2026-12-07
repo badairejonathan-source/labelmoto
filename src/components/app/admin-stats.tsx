@@ -1,6 +1,7 @@
 'use client';
 
 import AdminFavoritesStats from '@/components/app/admin-favorites-stats';
+import AdminProStats from '@/components/app/admin-pro-stats';
 
 import { useEffect, useState } from 'react';
 import { useFirebase } from '@/firebase/client';
@@ -26,6 +27,7 @@ import {
   ExternalLink,
   Globe,
   Instagram,
+  Mail,
   MapPin,
   Phone,
   RefreshCw,
@@ -48,7 +50,8 @@ type ProCollection =
 type StatsView =
   | 'current'
   | 'top'
-  | 'monthly';
+  | 'monthly'
+  | 'pro';
 
 type TopPeriod =
   | 'history'
@@ -60,6 +63,7 @@ interface GlobalStats {
   web: number;
   instagram: number;
   facebook: number;
+  email: number;
   itineraire: number;
   vues: number;
 }
@@ -74,6 +78,7 @@ interface TopPro {
   web: number;
   instagram: number;
   facebook: number;
+  email: number;
   itineraire: number;
 }
 
@@ -88,6 +93,7 @@ interface MonthlyReport {
   stats_web: number;
   stats_instagram: number;
   stats_facebook: number;
+  stats_email: number;
   stats_itineraire: number;
 }
 
@@ -173,6 +179,11 @@ export default function AdminStats() {
   const [view, setView] =
     useState<StatsView>('current');
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('statsId') && params.get('statsCollection')) setView('pro');
+  }, []);
+
   const [globalStats, setGlobalStats] =
     useState<GlobalStats | null>(null);
 
@@ -243,6 +254,7 @@ export default function AdminStats() {
                   webSnapshot,
                   instagramSnapshot,
                   facebookSnapshot,
+                  emailSnapshot,
                   itineraireSnapshot,
                   vuesSnapshot,
                 ] = await Promise.all([
@@ -283,6 +295,8 @@ export default function AdminStats() {
                         ),
                     }
                   ),
+
+                  getAggregateFromServer(ref, { email: sum('stats_email') }),
 
                   getAggregateFromServer(
                     ref,
@@ -337,6 +351,7 @@ export default function AdminStats() {
                         .facebook || 0
                     ),
 
+                  email: Number(emailSnapshot.data().email || 0),
                   itineraire:
                     Number(
                       itineraireSnapshot
@@ -378,6 +393,7 @@ export default function AdminStats() {
                 acc.facebook +
                 item.facebook,
 
+              email: acc.email + item.email,
               itineraire:
                 acc.itineraire +
                 item.itineraire,
@@ -392,6 +408,7 @@ export default function AdminStats() {
               web: 0,
               instagram: 0,
               facebook: 0,
+              email: 0,
               itineraire: 0,
               vues: 0,
             }
@@ -501,6 +518,7 @@ export default function AdminStats() {
                         data.stats_facebook ||
                         0
                       ),
+                    email: Number(data.stats_email || 0),
 
                     itineraire:
                       Number(
@@ -628,6 +646,8 @@ export default function AdminStats() {
                 0
               ),
 
+            email: Number(data.stats_email || 0),
+
             itineraire:
               Number(
                 data.stats_itineraire ||
@@ -754,6 +774,8 @@ export default function AdminStats() {
                     data.stats_facebook ||
                     0
                   ),
+
+                stats_email: Number(data.stats_email || 0),
 
                 stats_itineraire:
                   Number(
@@ -942,6 +964,8 @@ export default function AdminStats() {
                   0
                 ),
 
+              email: Number(data.stats_email || 0),
+
               itineraire:
                 Number(
                   data.stats_itineraire ||
@@ -1114,6 +1138,7 @@ export default function AdminStats() {
             'FACEBOOK',
             report.stats_facebook,
           ],
+          ['E-MAIL', report.stats_email],
         ] as const;
 
         const cardWidth =
@@ -1203,7 +1228,7 @@ export default function AdminStats() {
           report.stats_web +
           report.stats_itineraire +
           report.stats_instagram +
-          report.stats_facebook;
+          report.stats_facebook + report.stats_email;
 
         ctx.fillStyle =
           navy;
@@ -1430,6 +1455,7 @@ useEffect(() => {
         globalStats.web +
         globalStats.instagram +
         globalStats.facebook +
+        globalStats.email +
         globalStats.itineraire
       : 0;
 
@@ -1481,6 +1507,12 @@ useEffect(() => {
             Top 50 fiches
           </Button>
 
+          <Button type="button" variant={view === 'pro' ? 'default' : 'ghost'}
+            onClick={() => setView('pro')}
+            className="rounded-xl font-black uppercase text-[9px] tracking-widest">
+            <Search className="mr-2 h-4 w-4" /> Par professionnel
+          </Button>
+
           <Button
             type="button"
             variant={
@@ -1499,6 +1531,8 @@ useEffect(() => {
 
         </div>
       </div>
+
+      {view === 'pro' && <AdminProStats />}
 
       {view === 'current' && (
         <div className="space-y-6">
@@ -1535,7 +1569,7 @@ useEffect(() => {
                   ? interactions
                   : null
               }
-              note="Téléphone + web + itinéraire + Instagram + Facebook"
+              note="Téléphone + web + itinéraire + Instagram + Facebook + e-mail"
             />
 
             <StatCard
@@ -1612,6 +1646,7 @@ useEffect(() => {
                 globalStats?.facebook
               }
             />
+            <MetricCard icon={<Mail className="h-4 w-4" />} label="E-mail" value={globalStats?.email} />
 
           </div>
         </div>
@@ -1820,6 +1855,8 @@ useEffect(() => {
                           <Instagram className="h-3 w-3" />
                           {pro.instagram}
                         </span>
+                        <span title="Facebook">Facebook : {pro.facebook}</span>
+                        <span className="flex items-center gap-1"><Mail className="h-3 w-3" />{pro.email}</span>
                       </div>
                     </div>
 
@@ -1981,6 +2018,7 @@ useEffect(() => {
                   report.stats_web +
                   report.stats_instagram +
                   report.stats_facebook +
+                  report.stats_email +
                   report.stats_itineraire;
 
                 return (
@@ -2076,6 +2114,7 @@ useEffect(() => {
                         label="Facebook"
                         value={report.stats_facebook}
                       />
+                      <ReportMetric label="E-mail" value={report.stats_email} />
 
                     </div>
 

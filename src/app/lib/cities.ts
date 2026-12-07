@@ -3,6 +3,7 @@ export interface CityData {
   name: string;
   departement: string;
   region: string;
+  foreignCountry?: string;
   metaTitle: string;
   metaDescription: string;
   h1: string;
@@ -1596,8 +1597,8 @@ export const CITIES: CityData[] = [
     searchTerms: ["garage moto Saint-Jean-de-Védas","mécanicien moto Saint-Jean-de-Védas","concessionnaire moto 34","atelier moto Saint-Jean-de-Védas","réparation moto Saint-Jean-de-Védas"],
   },
   {
-    slug: 'donostia-san-sebastian', name: 'Donostia / San Sebastián', departement: '2A', region: "Corse",
-    metaTitle: "Garage moto Donostia / San Sebastián (2A) : concessions et ateliers vérifiés | LabelMoto",
+    slug: 'donostia-san-sebastian', name: 'Donostia / San Sebastián', departement: '00', region: "Espagne", foreignCountry: 'Espagne',
+    metaTitle: "Garage moto Donostia / San Sebastián (Espagne) : concessions et ateliers vérifiés | LabelMoto",
     metaDescription: "Trouvez votre garage moto à Donostia / San Sebastián parmi les professionnels vérifiés : concessions, ateliers et réparateurs. Avis, horaires et contacts directs sur LabelMoto.",
     h1: 'Garages moto et concessionnaires à Donostia / San Sebastián',
     intro: [
@@ -1607,9 +1608,8 @@ export const CITIES: CityData[] = [
     faq: [
       { q: 'Où trouver un garage moto à Donostia / San Sebastián ?', a: "Retrouvez tous les garages moto de Donostia / San Sebastián sur LabelMoto : horaires, avis clients et contact direct." },
       { q: 'Y a-t-il des concessions moto à Donostia / San Sebastián ?', a: "Oui, Donostia / San Sebastián dispose de concessions référencées sur LabelMoto avec leurs marques et coordonnées." },
-      { q: "Quel est le prix d'une révision moto à Donostia / San Sebastián ?", a: "Comptez 75 à 130 € pour une révision simple, 240 à 420 € pour une révision complète selon la marque et l'atelier." },
     ],
-    searchTerms: ["garage moto Donostia / San Sebastián","mécanicien moto Donostia / San Sebastián","concessionnaire moto 2A","atelier moto Donostia / San Sebastián","réparation moto Donostia / San Sebastián"],
+    searchTerms: ["garage moto Donostia / San Sebastián","mécanicien moto Donostia / San Sebastián","concessionnaire moto Espagne","atelier moto Donostia / San Sebastián","réparation moto Donostia / San Sebastián"],
   },
   {
     slug: 'courbevoie', name: 'Courbevoie', departement: '92', region: "Île-de-France",
@@ -1868,8 +1868,8 @@ export const CITIES: CityData[] = [
     searchTerms: ["garage moto Champniers","mécanicien moto Champniers","concessionnaire moto 16","atelier moto Champniers","réparation moto Champniers"],
   },
   {
-    slug: 'santander', name: 'Santander', departement: '39', region: "Bourgogne-Franche-Comté",
-    metaTitle: "Garage moto Santander (39) : concessions et ateliers vérifiés | LabelMoto",
+    slug: 'santander', name: 'Santander', departement: '00', region: "Espagne", foreignCountry: 'Espagne',
+    metaTitle: "Garage moto Santander (Espagne) : concessions et ateliers vérifiés | LabelMoto",
     metaDescription: "Trouvez votre garage moto à Santander parmi les professionnels vérifiés : concessions, ateliers et réparateurs. Avis, horaires et contacts directs sur LabelMoto.",
     h1: 'Garages moto et concessionnaires à Santander',
     intro: [
@@ -1879,9 +1879,8 @@ export const CITIES: CityData[] = [
     faq: [
       { q: 'Où trouver un garage moto à Santander ?', a: "Retrouvez tous les garages moto de Santander sur LabelMoto : horaires, avis clients et contact direct." },
       { q: 'Y a-t-il des concessions moto à Santander ?', a: "Oui, Santander dispose de concessions référencées sur LabelMoto avec leurs marques et coordonnées." },
-      { q: "Quel est le prix d'une révision moto à Santander ?", a: "Comptez 75 à 130 € pour une révision simple, 240 à 420 € pour une révision complète selon la marque et l'atelier." },
     ],
-    searchTerms: ["garage moto Santander","mécanicien moto Santander","concessionnaire moto 39","atelier moto Santander","réparation moto Santander"],
+    searchTerms: ["garage moto Santander","mécanicien moto Santander","concessionnaire moto Espagne","atelier moto Santander","réparation moto Santander"],
   },
   {
     slug: 'creteil', name: 'Créteil', departement: '94', region: "Île-de-France",
@@ -1948,8 +1947,8 @@ export const CITIES: CityData[] = [
     searchTerms: ["garage moto Saint-Herblain","mécanicien moto Saint-Herblain","concessionnaire moto 44","atelier moto Saint-Herblain","réparation moto Saint-Herblain"],
   },
   {
-    slug: '1205-geneve', name: '1205 Genève', departement: '00', region: "France",
-    metaTitle: "Garage moto 1205 Genève (00) : concessions et ateliers vérifiés | LabelMoto",
+    slug: '1205-geneve', name: '1205 Genève', departement: '00', region: "Suisse", foreignCountry: 'Suisse',
+    metaTitle: "Garage moto 1205 Genève (Suisse) : concessions et ateliers vérifiés | LabelMoto",
     metaDescription: "Trouvez votre garage moto à 1205 Genève parmi les professionnels vérifiés : concessions, ateliers et réparateurs. Avis, horaires et contacts directs sur LabelMoto.",
     h1: 'Garages moto et concessionnaires à 1205 Genève',
     intro: [
@@ -1959,9 +1958,8 @@ export const CITIES: CityData[] = [
     faq: [
       { q: 'Où trouver un garage moto à 1205 Genève ?', a: "Retrouvez tous les garages moto de 1205 Genève sur LabelMoto : horaires, avis clients et contact direct." },
       { q: 'Y a-t-il des concessions moto à 1205 Genève ?', a: "Oui, 1205 Genève dispose de concessions référencées sur LabelMoto avec leurs marques et coordonnées." },
-      { q: "Quel est le prix d'une révision moto à 1205 Genève ?", a: "Comptez 75 à 130 € pour une révision simple, 240 à 420 € pour une révision complète selon la marque et l'atelier." },
     ],
-    searchTerms: ["garage moto 1205 Genève","mécanicien moto 1205 Genève","concessionnaire moto 00","atelier moto 1205 Genève","réparation moto 1205 Genève"],
+    searchTerms: ["garage moto 1205 Genève","mécanicien moto 1205 Genève","concessionnaire moto Suisse","atelier moto 1205 Genève","réparation moto 1205 Genève"],
   },
   {
     slug: 'villeneuve-saint-georges', name: 'Villeneuve-Saint-Georges', departement: '94', region: "Île-de-France",
@@ -2764,8 +2762,8 @@ export const CITIES: CityData[] = [
     searchTerms: ["garage moto Sens","mécanicien moto Sens","concessionnaire moto 89","atelier moto Sens","réparation moto Sens"],
   },
   {
-    slug: 'vitoria-gasteiz', name: 'Vitoria-Gasteiz', departement: '01', region: "Auvergne-Rhône-Alpes",
-    metaTitle: "Garage moto Vitoria-Gasteiz (01) : concessions et ateliers vérifiés | LabelMoto",
+    slug: 'vitoria-gasteiz', name: 'Vitoria-Gasteiz', departement: '00', region: "Espagne", foreignCountry: 'Espagne',
+    metaTitle: "Garage moto Vitoria-Gasteiz (Espagne) : concessions et ateliers vérifiés | LabelMoto",
     metaDescription: "Trouvez votre garage moto à Vitoria-Gasteiz parmi les professionnels vérifiés : concessions, ateliers et réparateurs. Avis, horaires et contacts directs sur LabelMoto.",
     h1: 'Garages moto et concessionnaires à Vitoria-Gasteiz',
     intro: [
@@ -2775,9 +2773,8 @@ export const CITIES: CityData[] = [
     faq: [
       { q: 'Où trouver un garage moto à Vitoria-Gasteiz ?', a: "Retrouvez tous les garages moto de Vitoria-Gasteiz sur LabelMoto : horaires, avis clients et contact direct." },
       { q: 'Y a-t-il des concessions moto à Vitoria-Gasteiz ?', a: "Oui, Vitoria-Gasteiz dispose de concessions référencées sur LabelMoto avec leurs marques et coordonnées." },
-      { q: "Quel est le prix d'une révision moto à Vitoria-Gasteiz ?", a: "Comptez 75 à 130 € pour une révision simple, 240 à 420 € pour une révision complète selon la marque et l'atelier." },
     ],
-    searchTerms: ["garage moto Vitoria-Gasteiz","mécanicien moto Vitoria-Gasteiz","concessionnaire moto 01","atelier moto Vitoria-Gasteiz","réparation moto Vitoria-Gasteiz"],
+    searchTerms: ["garage moto Vitoria-Gasteiz","mécanicien moto Vitoria-Gasteiz","concessionnaire moto Espagne","atelier moto Vitoria-Gasteiz","réparation moto Vitoria-Gasteiz"],
   },
   {
     slug: 'alencon', name: 'Alençon', departement: '61', region: "Normandie",
@@ -2860,8 +2857,8 @@ export const CITIES: CityData[] = [
     searchTerms: ["garage moto Lectoure","mécanicien moto Lectoure","concessionnaire moto 32","atelier moto Lectoure","réparation moto Lectoure"],
   },
   {
-    slug: 'bilbao', name: 'Bilbao', departement: '48', region: "Occitanie",
-    metaTitle: "Garage moto Bilbao (48) : concessions et ateliers vérifiés | LabelMoto",
+    slug: 'bilbao', name: 'Bilbao', departement: '00', region: "Espagne", foreignCountry: 'Espagne',
+    metaTitle: "Garage moto Bilbao (Espagne) : concessions et ateliers vérifiés | LabelMoto",
     metaDescription: "Trouvez votre garage moto à Bilbao parmi les professionnels vérifiés : concessions, ateliers et réparateurs. Avis, horaires et contacts directs sur LabelMoto.",
     h1: 'Garages moto et concessionnaires à Bilbao',
     intro: [
@@ -2871,9 +2868,8 @@ export const CITIES: CityData[] = [
     faq: [
       { q: 'Où trouver un garage moto à Bilbao ?', a: "Retrouvez tous les garages moto de Bilbao sur LabelMoto : horaires, avis clients et contact direct." },
       { q: 'Y a-t-il des concessions moto à Bilbao ?', a: "Oui, Bilbao dispose de concessions référencées sur LabelMoto avec leurs marques et coordonnées." },
-      { q: "Quel est le prix d'une révision moto à Bilbao ?", a: "Comptez 75 à 130 € pour une révision simple, 240 à 420 € pour une révision complète selon la marque et l'atelier." },
     ],
-    searchTerms: ["garage moto Bilbao","mécanicien moto Bilbao","concessionnaire moto 48","atelier moto Bilbao","réparation moto Bilbao"],
+    searchTerms: ["garage moto Bilbao","mécanicien moto Bilbao","concessionnaire moto Espagne","atelier moto Bilbao","réparation moto Bilbao"],
   },
   {
     slug: 'pertuis', name: 'Pertuis', departement: '84', region: "Provence-Alpes-Côte d'Azur",
@@ -2956,8 +2952,8 @@ export const CITIES: CityData[] = [
     searchTerms: ["garage moto Pézenas","mécanicien moto Pézenas","concessionnaire moto 34","atelier moto Pézenas","réparation moto Pézenas"],
   },
   {
-    slug: 'barcelona', name: 'Barcelona', departement: '08', region: "Grand Est",
-    metaTitle: "Garage moto Barcelona (08) : concessions et ateliers vérifiés | LabelMoto",
+    slug: 'barcelona', name: 'Barcelona', departement: '00', region: "Espagne", foreignCountry: 'Espagne',
+    metaTitle: "Garage moto Barcelona (Espagne) : concessions et ateliers vérifiés | LabelMoto",
     metaDescription: "Trouvez votre garage moto à Barcelona parmi les professionnels vérifiés : concessions, ateliers et réparateurs. Avis, horaires et contacts directs sur LabelMoto.",
     h1: 'Garages moto et concessionnaires à Barcelona',
     intro: [
@@ -2967,9 +2963,8 @@ export const CITIES: CityData[] = [
     faq: [
       { q: 'Où trouver un garage moto à Barcelona ?', a: "Retrouvez tous les garages moto de Barcelona sur LabelMoto : horaires, avis clients et contact direct." },
       { q: 'Y a-t-il des concessions moto à Barcelona ?', a: "Oui, Barcelona dispose de concessions référencées sur LabelMoto avec leurs marques et coordonnées." },
-      { q: "Quel est le prix d'une révision moto à Barcelona ?", a: "Comptez 75 à 130 € pour une révision simple, 240 à 420 € pour une révision complète selon la marque et l'atelier." },
     ],
-    searchTerms: ["garage moto Barcelona","mécanicien moto Barcelona","concessionnaire moto 08","atelier moto Barcelona","réparation moto Barcelona"],
+    searchTerms: ["garage moto Barcelona","mécanicien moto Barcelona","concessionnaire moto Espagne","atelier moto Barcelona","réparation moto Barcelona"],
   },
   {
     slug: 'woippy', name: 'Woippy', departement: '57', region: "Grand Est",
@@ -3149,7 +3144,7 @@ export const CITIES: CityData[] = [
   },
 ];
 export function getCityBySlug(slug: string): CityData | undefined {
-  return CITIES.find(c => c.slug === slug);
+  return CITIES.find(c => c.slug === slug) || FOREIGN_CITIES.find(c => c.slug === slug);
 }
 export function getAllCitySlugs(): string[] {
   return CITIES.map(c => c.slug);
@@ -3642,3 +3637,10 @@ CITIES.push(
     searchTerms: ["mécanicien moto Orléans","concessionnaire moto 45","garage moto Loiret","réparation moto Orléans","atelier moto Val de Loire","entretien moto 45"],
   },
 );
+
+// Les pages villes étrangères restent accessibles par leurs URL historiques.
+// Elles ne sont plus listées parmi les villes françaises ni leurs départements.
+export const FOREIGN_CITIES = CITIES.filter(city => Boolean(city.foreignCountry));
+for (let i = CITIES.length - 1; i >= 0; i--) {
+  if (CITIES[i].foreignCountry) CITIES.splice(i, 1);
+}

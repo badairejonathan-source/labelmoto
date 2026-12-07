@@ -1,8 +1,11 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { getCountryBySlug, getAllCountrySlugs } from '@/app/lib/countries';
+import { getCountryBySlug } from '@/app/lib/countries';
 import { loadSeoPros } from '@/lib/seo-pros';
+import { isFrenchSeoPro, matchesForeignSeoCountry } from '@/app/lib/seo-country';
+export const revalidate = 30;
+export const dynamicParams = true;
 
 interface Pro {
   id: string;
@@ -22,9 +25,7 @@ interface PageProps {
   params: Promise<{ pays: string }>;
 }
 
-export async function generateStaticParams() {
-  return getAllCountrySlugs().map(slug => ({ pays: slug }));
-}
+export function generateStaticParams() { return []; }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { pays } = await params;
@@ -68,10 +69,10 @@ async function getProsForCountry(
       }
 
       if (country.filterType === 'departement') {
-        return pro.departement === country.code;
+        return isFrenchSeoPro(pro) && pro.departement === country.code;
       }
 
-      return pro.country === country.code;
+      return matchesForeignSeoCountry(pro, country.code);
     })
     .slice(0, 900)
     .map(pro => ({
@@ -110,7 +111,7 @@ function ProCard({ pro }: { pro: Pro }) {
           </Link>
           <p className="text-xs text-muted-foreground mt-1 line-clamp-1">{pro.address}</p>
         </div>
-        {pro.rating && (
+        {typeof pro.rating === 'number' && Number.isFinite(pro.rating) && pro.rating > 0 && pro.rating <= 5 && (
           <div className="shrink-0 flex items-center gap-1 bg-brand/10 px-2 py-1 rounded-full">
             <span className="text-xs font-black text-brand">{pro.rating.toFixed(1)}</span>
             <span className="text-brand text-xs">★</span>

@@ -20,7 +20,6 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://labelmoto.fr'),
-  alternates: { canonical: '/' },
   title: {
     default: "Label Moto : l'annuaire intelligent des motards en France",
     template: "%s | Label Moto"
@@ -33,10 +32,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "fr_FR",
-    url: "https://labelmoto.fr",
     siteName: "Label Moto",
-    title: "Label Moto : l'annuaire national des motards",
-    description: "Trouvez un pro de confiance et gérez l'entretien de votre moto facilement partout en France.",
     images: [{
       url: "/images/og-image.webp",
       width: 1200,
@@ -46,8 +42,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Label Moto : l'annuaire de référence pour les motards",
-    description: "L'annuaire national complet : entretien, conseils et professionnels de confiance.",
     images: ["/images/og-image.webp"],
   },
   robots: { index: true, follow: true },

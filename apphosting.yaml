@@ -28,11 +28,26 @@ env:
     value: "G-3YLES1XL71"
     availability: ["BUILD", "RUNTIME"]
   - variable: CRON_SECRET
-    value: "labelmoto-secret-2024-xK9mP2qR"
+    secret: CRON_SECRET@2
+    availability:
+      - RUNTIME
   - variable: RESEND_API_KEY
     secret: RESEND_API_KEY
     availability: ["RUNTIME"]
   - variable: GOOGLE_PLACES_API_KEY
     secret: GOOGLE_PLACES_API_KEY
     availability: ["RUNTIME"]
+
+  - variable: NEXT_PUBLIC_MOTARO_V2_ENABLED
+    value: "true"
+    availability: ["BUILD", "RUNTIME"]
+  - variable: MOTARO_ADMIN_READ_ENABLED
+    value: "true"
     availability: ["RUNTIME"]
+  - variable: NEXT_PUBLIC_MOTARO_FOLLOWUP_WRITES
+    value: "false"
+    availability: ["BUILD", "RUNTIME"]
+  - variable: NEXT_PUBLIC_MOTARO_COMMUNICATION_WRITES
+    value: "false"
+    availability: ["BUILD", "RUNTIME"]
+

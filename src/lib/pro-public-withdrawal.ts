@@ -65,6 +65,10 @@ async function readIndexes(bucket:BucketLike,target:Target){
   return results;
 }
 export async function previewPublicRemoval(db:Firestore,bucket:BucketLike,target:Target){
+  const project=(db as unknown as {projectId?:unknown}).projectId;
+  const scoped=(project==='studio-4801889514-40ebd'
+    ? target.collection==='concessions' && target.id==='e2e-labelmoto-test-20260909-paris-france-75008'
+    : typeof project==='string' && /^demo-[a-z0-9-]+$/.test(project));
   const [doc,cacheDoc]=await Promise.all([
     db.collection(target.collection).doc(target.id).get(),
     db.collection('cache').doc(`map-live-${target.collection}-${target.id}`).get(),
@@ -87,7 +91,7 @@ export async function previewPublicRemoval(db:Firestore,bucket:BucketLike,target
     urlsImagesPossibles:mediaCandidates(data).length,
     slug:slug(data),
     nonVerifies:[mediaAudit.mediasSupprimables>0 ? `${mediaAudit.mediasSupprimables} photo(s) Firebase seront sauvegardées puis effacées` : 'Images et liens publics non présents dans la fiche : vérification distincte','Pages SEO et cache CDN déjà diffusés','Sitemap et recherche externe','Commentaires : règles Firestore à déployer avant suppression réelle'],
-    actionAutorisee:!cacheCollision && !indexMediaConflict && !mediaAudit.retraitBloque && process.env.LABELMOTO_PUBLIC_REMOVAL==='ENABLED'
+    actionAutorisee:scoped && !cacheCollision && !indexMediaConflict && !mediaAudit.retraitBloque && process.env.LABELMOTO_PUBLIC_REMOVAL==='ENABLED'
       && process.env.LABELMOTO_INDEX_WRITES_V23==='ENABLED',
   };
 }
@@ -98,6 +102,20 @@ export async function withdrawPublic(
   // Exige l'activation explicite de l'écriture ET du même verrou que les routes V23.2.
   if(process.env.LABELMOTO_PUBLIC_REMOVAL!=='ENABLED' || process.env.LABELMOTO_INDEX_WRITES_V23!=='ENABLED')
     throw new Error('PUBLIC_REMOVAL_DISABLED');
+  // Garde-fou temporaire du premier essai reel. Sur le projet LabelMoto, seul
+  // l'ancien document E2E selectionne peut etre retire. Les autres projets
+  // reels sont refuses ; les projets fictifs demo-* gardent leurs tests locaux.
+  const project=(db as unknown as {projectId?:unknown}).projectId;
+  if(project==='studio-4801889514-40ebd'){
+    if(target.collection!=='concessions' ||
+       target.id!=='e2e-labelmoto-test-20260909-paris-france-75008')
+      throw new Error('PUBLIC_REMOVAL_TRIAL_TARGET_FORBIDDEN');
+    // Ne retirer l'ancien test que si la fiche choisie comme survivante existe.
+    const survivor=await db.collection('concessions').doc('e2e-motaroo-paris-75008').get();
+    if(!survivor.exists) throw new Error('PUBLIC_REMOVAL_TRIAL_SURVIVOR_MISSING');
+  } else if(typeof project!=='string' || !/^demo-[a-z0-9-]+$/.test(project)) {
+    throw new Error('PUBLIC_REMOVAL_UNKNOWN_PROJECT_REFUSED');
+  }
   return withSharedIndexLock(db,'delete',async guard=>{
     const ref=db.collection(target.collection).doc(target.id);
     const backup=db.collection('admin_public_withdrawal_backups').doc(safeName(target));

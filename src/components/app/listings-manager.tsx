@@ -1,4 +1,5 @@
 'use client';
+import { resolveProfessionalGeography } from '@/lib/professional-geography';
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { addDoc, collection, doc, getDoc, getDocs, getFirestore, query, serverTimestamp, setDoc, updateDoc, where } from 'firebase/firestore';
 import { useFirebase } from '@/firebase/client';
@@ -10,6 +11,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Loader2, Search, Edit, Trash2, MapPin, MapPinOff, X, Save, RefreshCw, History } from 'lucide-react';
 import ImageUploadRequest from '@/components/app/image-upload-request';
 import { loadPublicSeoPros } from '@/lib/public-seo-pros';
+import AdminIndexDifferences from '@/components/app/admin-index-differences';
 import ProfessionalListingForm, { ProfessionalAppSection, ProfessionalListingFormValues } from '@/components/app/professional-listing-form';
 import ProDeletionReviewV20 from '@/components/app/pro-deletion-review-v20';
 import { parseProDeletionReviewV20 } from '@/lib/pro-deletion-review-v20';
@@ -103,10 +105,11 @@ interface ListingsManagerProps {
   initialEditTarget?: { collection: string; id: string } | null;
   onInitialEditHandled?: () => void;
   editorOnly?: boolean;
+  separateMaintenance?: boolean;
   onEditorClose?: () => void;
 }
 
-export default function ListingsManager({ initialEditTarget = null, onInitialEditHandled, editorOnly = false, onEditorClose }: ListingsManagerProps) {
+export default function ListingsManager({ initialEditTarget = null, onInitialEditHandled, editorOnly = false, separateMaintenance = false, onEditorClose }: ListingsManagerProps) {
   const { firestore, user } = useFirebase();
   const { toast } = useToast();
   const [allListings, setAllListings] = useState<ListingItem[]>([]);
@@ -153,61 +156,12 @@ export default function ListingsManager({ initialEditTarget = null, onInitialEdi
   }>>({});
   const [withdrawalDiagnosisBusy,setWithdrawalDiagnosisBusy] = useState<string|null>(null);
   const [withdrawalDiagnosisErrors,setWithdrawalDiagnosisErrors] = useState<Record<string,string>>({});
-  const [isRebuilding, setIsRebuilding] = useState(false);
+  const [isRefreshing, setIsRefreshing] = useState(false);
 
   useEffect(() => {
-    if (firestore) fetchCacheInfo(firestore, setCacheUpdatedAt, setCacheCount);
-  }, [firestore]);
+    if (firestore && !separateMaintenance && !editorOnly) fetchCacheInfo(firestore, setCacheUpdatedAt, setCacheCount);
+  }, [firestore, separateMaintenance, editorOnly]);
 
-  const handleRebuildCache = async () => {
-    setIsRebuilding(true);
-    try {
-      if (!user) {
-        toast({
-          title: 'Session introuvable',
-          description:
-            'Reconnecte-toi avant de mettre à jour la carte.',
-          variant: 'destructive',
-        });
-        return;
-      }
-
-      const idToken = await user.getIdToken();
-
-      const res = await fetch(
-        '/api/rebuild-map-cache',
-        {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${idToken}`,
-          },
-        }
-      );
-
-      const data = await res.json();
-
-      if (res.status === 401 || res.status === 403) {
-        toast({
-          title: 'Accès refusé',
-          description:
-            data.error ||
-            'Droits administrateur requis.',
-          variant: 'destructive',
-        });
-        return;
-      }
-      if (data.ok) {
-        toast({ title: 'Carte mise à jour', description: data.count + ' points régénérés' });
-        if (firestore) fetchCacheInfo(firestore, setCacheUpdatedAt, setCacheCount);
-      } else {
-        toast({ title: 'Erreur', description: data.error, variant: 'destructive' });
-      }
-    } catch (e: any) {
-      toast({ title: 'Erreur', description: e.message, variant: 'destructive' });
-    } finally {
-      setIsRebuilding(false);
-    }
-  };
   // Historique chargé uniquement sur demande pour limiter les lectures facturables.
   // Diagnostic explicite : 1 verification de role + 3 lectures documentaires ciblees.
   // Aucun scan, aucun effacement et aucune tentative de reprise.
@@ -384,6 +338,21 @@ export default function ListingsManager({ initialEditTarget = null, onInitialEdi
       setIsLoading(false);
     }
   }, [firestore]);
+
+  // Lecture seule : la reconstruction Storage reste protegee par V23.
+  const handleRefreshListings = async () => {
+    if (isRefreshing) return;
+    setIsRefreshing(true);
+    try {
+      await loadListings();
+      if (firestore && !separateMaintenance) await fetchCacheInfo(firestore, setCacheUpdatedAt, setCacheCount);
+      toast({ title: 'Annuaire rechargé', description: 'Les fiches récentes ont été relues, sans modifier les index publics.' });
+    } catch {
+      toast({ title: 'Actualisation indisponible', variant: 'destructive' });
+    } finally {
+      setIsRefreshing(false);
+    }
+  };
 
   useEffect(() => {
     if (editorOnly && initialEditTarget) return;
@@ -615,7 +584,9 @@ export default function ListingsManager({ initialEditTarget = null, onInitialEdi
     };
 
     try {
+      const geography = nextListing.address !== (editingOriginal?.address ?? editing.address) ? await resolveProfessionalGeography({address: nextListing.address, city: formValues.city, postalCode: formValues.postalCode}) : {};
       const updates = {
+        ...geography,
         title: nextListing.title,
         appSection: nextListing.appSection,
         address: nextListing.address,
@@ -688,6 +659,7 @@ export default function ListingsManager({ initialEditTarget = null, onInitialEdi
             lat: nextListing.latitude,
             lng: nextListing.longitude,
             addr: nextListing.address || '',
+            ...('departement' in geography && 'country' in geography ? { d: geography.departement, country: geography.country } : {}),
             b: nextListing.brands || [],
             updatedAt: serverTimestamp(),
           },
@@ -915,25 +887,28 @@ export default function ListingsManager({ initialEditTarget = null, onInitialEdi
           className="pl-11 h-12 rounded-2xl border-2 font-bold"
         />
         {loaded && <p className="text-[10px] text-muted-foreground mt-2 ml-2 font-bold uppercase tracking-widest">{allListings.length} fiches au total</p>}
-        {/* Cache carte */}
-        <div className="mt-4 p-4 bg-muted/30 rounded-2xl border border-border/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        {/* Cache carte : ancienne navigation uniquement */}
+        {!separateMaintenance && <div className="mt-4 p-4 bg-muted/30 rounded-2xl border border-border/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div>
-            <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Dernière mise à jour de la carte</p>
+            <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Dernière reconstruction de l’index public</p>
             <p className="font-black text-sm mt-0.5">
               {cacheUpdatedAt ? cacheUpdatedAt.toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Jamais'}
               {cacheCount > 0 && <span className="ml-2 text-muted-foreground font-medium text-xs">({cacheCount} points)</span>}
             </p>
             {cacheUpdatedAt && allListings.length > cacheCount && (
               <p className="text-[10px] text-muted-foreground font-medium mt-1">
-                ℹ️ Écart annuaire / carte : {allListings.length - cacheCount} fiche(s) de plus que de points (GPS manquant, ID partagé ou décalage de cache).
+                ℹ️ Différence de comptage : {allListings.length - cacheCount}. Ce chiffre ne représente pas un nombre de fiches manquantes. Utilise « Comparer les index » ci-dessous.
               </p>
             )}
           </div>
-          <Button onClick={handleRebuildCache} disabled={isRebuilding} className="bg-brand hover:bg-brand/90 text-white font-black uppercase text-[10px] tracking-widest rounded-xl h-10 px-4 shrink-0">
-            {isRebuilding ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Mise à jour...</> : <><RefreshCw className="mr-2 h-4 w-4" /> Mettre à jour la carte</>}
+          <Button onClick={handleRefreshListings} disabled={isRefreshing || isLoading} className="bg-brand hover:bg-brand/90 text-white font-black uppercase text-[10px] tracking-widest rounded-xl h-10 px-4 shrink-0">
+            {isRefreshing ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Chargement...</> : <><RefreshCw className="mr-2 h-4 w-4" /> Actualiser l’annuaire</>}
           </Button>
-        </div>
+        </div>}
+        {separateMaintenance && <Button type="button" onClick={handleRefreshListings} disabled={isRefreshing || isLoading} className="mt-3" variant="outline">{isRefreshing ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <RefreshCw className="mr-2 h-4 w-4"/>} Actualiser l’annuaire</Button>}
       </div>
+
+      {!editorOnly && !separateMaintenance && <AdminIndexDifferences />}
 
       {/* Historique privé des retraits, intégré à cette même page d'administration. */}
       {!editorOnly && (
@@ -1040,6 +1015,9 @@ export default function ListingsManager({ initialEditTarget = null, onInitialEdi
               </div>
             </div>
             <div className="flex gap-1 shrink-0">
+              <a href={`/admin?statsCollection=${encodeURIComponent(l.collection)}&statsId=${encodeURIComponent(l.id)}`}
+                title={`Statistiques de ${l.title}`} aria-label={`Statistiques de ${l.title}`}
+                className="rounded-lg px-2 py-2 text-xs font-semibold text-brand hover:bg-orange-50">Stats</a>
               <button onClick={() => handleEdit(l)} className="p-2 rounded-lg hover:bg-muted text-muted-foreground transition-colors"><Edit className="h-4 w-4" /></button>
               <button type="button" aria-label={`Revoir la suppression de ${l.title}`} onClick={() => openDeletionReview(l)} className="p-2 rounded-lg hover:bg-red-50 text-red-500 transition-colors"><Trash2 className="h-4 w-4" /></button>
             </div>

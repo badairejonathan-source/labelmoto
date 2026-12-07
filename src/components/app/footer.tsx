@@ -126,7 +126,7 @@ const Footer = () => {
             "
           >
             {VILLES_FOOTER.map(({ slug, name }) => (
-              <Link
+              <Link prefetch={false}
                 key={slug}
                 href={`/garages-moto/${slug}`}
                 className="

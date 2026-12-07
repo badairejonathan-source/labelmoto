@@ -2056,7 +2056,7 @@ function MobileBrandsSection() {
         <div className={listClassName}>
           {manufacturers.map(
             brand => (
-              <Link
+              <Link prefetch={false}
                 key={brand}
                 href={homeBrandHref(brand)}
                 className={cardClassName}
@@ -2118,7 +2118,7 @@ function MobileBrandsSection() {
         <div className={listClassName}>
           {equipmentBrands.map(
             brand => (
-              <Link
+              <Link prefetch={false}
                 key={brand}
                 href={homeBrandHref(brand)}
                 className={cardClassName}
@@ -4672,7 +4672,7 @@ function DesktopUniverseSection() {
               "
             >
               {manufacturers.map(brand => (
-                <Link
+                <Link prefetch={false}
                   key={brand}
                   href={homeBrandHref(brand)}
                   className="
@@ -4752,7 +4752,7 @@ function DesktopUniverseSection() {
               "
             >
               {equipmentBrands.map(brand => (
-                <Link
+                <Link prefetch={false}
                   key={brand}
                   href={homeBrandHref(brand)}
                   className="

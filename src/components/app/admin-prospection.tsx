@@ -9,6 +9,8 @@ import { cn } from '@/lib/utils';
 
 interface Lead {
   id: string;
+  opposition?: boolean;
+  proCollection?: string;
   slug: string;
   nom: string;
   tel: string;
@@ -40,7 +42,13 @@ export default function AdminProspection() {
   const [editingNotes, setEditingNotes] = useState<string | null>(null);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const toggleSelect = (id: string) => setSelected(prev => { const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n; });
-  const copyEmails = (list: Lead[]) => { const emails = list.filter(l => selected.has(l.id) && l.email).map(l => l.email).join("; "); if (!emails) { alert("Aucun email."); return; } navigator.clipboard.writeText(emails).then(() => alert(selected.size + " email(s) copies - colle dans BCC Outlook !")); };
+  const copyEmails = async (list: Lead[]) => {
+    const blocked = new Set(leads.filter(l => l.opposition && typeof l.email === 'string').map(l => l.email.trim().toLowerCase()));
+    const emails = [...new Set(list.filter(l => selected.has(l.id) && !l.opposition && typeof l.email === 'string').map(l => l.email.trim().toLowerCase()).filter(e => /^[^\s@;]+@[^\s@;]+\.[^\s@;]+$/.test(e) && !blocked.has(e)))];
+    if (!emails.length) { alert('Aucun email autorisé.'); return; }
+    try { await navigator.clipboard.writeText(emails.join('; ')); alert(emails.length + ' email(s) uniques copiés pour le champ CCI. Aucun envoi effectué.'); }
+    catch { alert('Copie impossible.'); }
+  };
   const [notesValue, setNotesValue] = useState('');
   const [saving, setSaving] = useState<string | null>(null);
 
@@ -231,7 +239,7 @@ export default function AdminProspection() {
                 </a>
               )}
               <a
-                href={`/concessions/${lead.slug}`}
+                href={`/${lead.proCollection === "creators" ? "creators" : "concessions"}/${lead.slug}`}
                 target="_blank"
                 className="flex items-center gap-1.5 text-[10px] font-black text-muted-foreground hover:text-brand transition-colors ml-4"
               >

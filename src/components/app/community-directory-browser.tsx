@@ -1,5 +1,7 @@
 'use client';
 
+import { trackProfessionalAction, useProfessionalStatsIdentity } from '@/lib/pro-stats-tracking';
+
 import {
   Fragment,
   useTransition,
@@ -73,50 +75,16 @@ function cleanUrl(
   return 'https://' + value;
 }
 
-function trackStat(
-  item: CommunityDirectoryItem,
-  field:
-    | 'stats_tel'
-    | 'stats_web'
-) {
-  void fetch(
-    '/api/track-stat',
-    {
-      method: 'POST',
-
-      headers: {
-        'Content-Type':
-          'application/json',
-      },
-
-      body: JSON.stringify({
-        collection:
-          item.collection,
-
-        id:
-          item.id,
-
-        field,
-
-        title:
-          item.title,
-      }),
-    }
-  ).catch(
-    error => {
-      console.warn(
-        '[COMMUNITY-DIRECTORY] track-stat indisponible',
-        error
-      );
-    }
-  );
-}
-
 function CommunityCard({
   item,
 }: {
   item: CommunityDirectoryItem;
 }) {
+  const { user, isAdmin, isUserLoading } = useProfessionalStatsIdentity();
+  function trackStat(item: CommunityDirectoryItem, field: 'stats_tel' | 'stats_web') {
+    if (isUserLoading || isAdmin) return;
+    void trackProfessionalAction({ collection: item.collection, id: item.id, title: item.title }, field, user);
+  }
   const website =
     cleanUrl(
       item.website

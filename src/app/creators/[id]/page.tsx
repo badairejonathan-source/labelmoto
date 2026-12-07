@@ -6,6 +6,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import { getAdminFirestore } from '@/lib/firebase-admin';
 import Image from 'next/image';
 import Link from 'next/link';
+import { CreatorViewTracker, CreatorTrackedLink, CreatorStatsAdminLink } from '@/components/app/creator-stats-tracker';
 import {
   ArrowLeft,
   Camera,
@@ -36,8 +37,8 @@ async function getCreator(idOrSlug: string) {
 
     if (idDoc.exists) {
       return sanitize({
-        id: idDoc.id,
         ...idDoc.data(),
+        id: idDoc.id,
       });
     }
 
@@ -50,8 +51,8 @@ async function getCreator(idOrSlug: string) {
 
     if (!snap.empty) {
       return sanitize({
-        id: snap.docs[0].id,
         ...snap.docs[0].data(),
+        id: snap.docs[0].id,
       });
     }
   }
@@ -564,7 +565,7 @@ export default async function CreatorPage({
 
   const facebook =
     cleanExternalUrl(
-      creator.facebookUrl
+      text(creator.facebookUrl, creator.facebook)
     );
 
   const email =
@@ -629,6 +630,7 @@ export default async function CreatorPage({
         </div>
       </header>
 
+      <CreatorViewTracker creatorId={creator.id} title={name} />
       <main className="container mx-auto max-w-6xl px-4 py-8 sm:py-12">
         <section className="relative overflow-hidden rounded-[2rem] border border-brand/15 bg-[#fff1e5] shadow-[0_18px_50px_rgba(111,66,35,0.10)] sm:rounded-[2.5rem]">
           <div className="absolute right-[-80px] top-[-100px] h-64 w-64 rounded-full bg-brand/10 blur-3xl" />
@@ -679,20 +681,20 @@ export default async function CreatorPage({
 
               <div className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
                 {instagram && (
-                  <a
-                    href={instagram}
+                  <CreatorTrackedLink
+                    href={instagram} creatorId={creator.id} title={name} field="stats_instagram"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand px-6 py-3 text-xs font-black uppercase tracking-widest text-white shadow-lg shadow-brand/20 transition hover:-translate-y-0.5 hover:opacity-90"
                   >
                     <Instagram className="h-4 w-4" />
                     Instagram
-                  </a>
+                  </CreatorTrackedLink>
                 )}
 
                 {website && (
-                  <a
-                    href={website}
+                  <CreatorTrackedLink
+                    href={website} creatorId={creator.id} title={name} field="stats_web"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex min-h-12 items-center gap-2 rounded-full border border-brand/15 bg-white/75 px-6 py-3 text-xs font-black uppercase tracking-widest text-foreground shadow-sm transition hover:border-brand/35 hover:bg-white"
@@ -700,19 +702,20 @@ export default async function CreatorPage({
                     <Globe className="h-4 w-4" />
                     Portfolio
                     <ExternalLink className="h-3.5 w-3.5 opacity-60" />
-                  </a>
+                  </CreatorTrackedLink>
                 )}
 
                 {email && (
-                  <a
-                    href={`mailto:${email}`}
+                  <CreatorTrackedLink
+                    href={`mailto:${email}`} creatorId={creator.id} title={name} field="stats_email"
                     className="inline-flex min-h-12 items-center gap-2 rounded-full border border-brand/15 bg-white/40 px-6 py-3 text-xs font-black uppercase tracking-widest text-foreground transition hover:border-brand hover:bg-white hover:text-brand"
                   >
                     <Mail className="h-4 w-4" />
                     Contacter
-                  </a>
+                  </CreatorTrackedLink>
                 )}
               </div>
+              <CreatorStatsAdminLink creatorId={creator.id} />
             </div>
           </div>
         </section>
@@ -816,8 +819,8 @@ export default async function CreatorPage({
                   )}
 
                   {instagram && (
-                    <a
-                      href={instagram}
+                    <CreatorTrackedLink
+                      href={instagram} creatorId={creator.id} title={name} field="stats_instagram"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center gap-3 rounded-2xl border border-black/5 p-4 transition hover:border-brand/30 hover:bg-brand/5"
@@ -833,12 +836,12 @@ export default async function CreatorPage({
                           {instagramName}
                         </p>
                       </div>
-                    </a>
+                    </CreatorTrackedLink>
                   )}
 
                   {website && (
-                    <a
-                      href={website}
+                    <CreatorTrackedLink
+                      href={website} creatorId={creator.id} title={name} field="stats_web"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center gap-3 rounded-2xl border border-black/5 p-4 transition hover:border-brand/30 hover:bg-brand/5"
@@ -854,12 +857,12 @@ export default async function CreatorPage({
                           Visiter le site
                         </p>
                       </div>
-                    </a>
+                    </CreatorTrackedLink>
                   )}
 
                   {facebook && (
-                    <a
-                      href={facebook}
+                    <CreatorTrackedLink
+                      href={facebook} creatorId={creator.id} title={name} field="stats_facebook"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center gap-3 rounded-2xl border border-black/5 p-4 transition hover:border-brand/30 hover:bg-brand/5"
@@ -875,12 +878,12 @@ export default async function CreatorPage({
                           Voir le profil
                         </p>
                       </div>
-                    </a>
+                    </CreatorTrackedLink>
                   )}
 
                   {email && (
-                    <a
-                      href={`mailto:${email}`}
+                    <CreatorTrackedLink
+                    href={`mailto:${email}`} creatorId={creator.id} title={name} field="stats_email"
                       className="flex items-center gap-3 rounded-2xl border border-black/5 p-4 transition hover:border-brand/30 hover:bg-brand/5"
                     >
                       <Mail className="h-5 w-5 shrink-0 text-brand" />
@@ -894,12 +897,12 @@ export default async function CreatorPage({
                           {email}
                         </p>
                       </div>
-                    </a>
+                    </CreatorTrackedLink>
                   )}
 
                   {phone && (
-                    <a
-                      href={`tel:${phone}`}
+                    <CreatorTrackedLink
+                      href={`tel:${phone}`} creatorId={creator.id} title={name} field="stats_tel"
                       className="flex items-center gap-3 rounded-2xl border border-black/5 p-4 transition hover:border-brand/30 hover:bg-brand/5"
                     >
                       <Phone className="h-5 w-5 shrink-0 text-brand" />
@@ -913,7 +916,7 @@ export default async function CreatorPage({
                           {phone}
                         </p>
                       </div>
-                    </a>
+                    </CreatorTrackedLink>
                   )}
                 </div>
               </section>

@@ -1,8 +1,12 @@
+export const revalidate = 30;
 import { Metadata } from 'next';
-import { notFound, permanentRedirect } from 'next/navigation';
+import {notFound, permanentRedirect } from 'next/navigation';
 import Link from 'next/link';
 import { loadSeoPros } from '@/lib/seo-pros';
-import { getDepartmentBySlug, getAllDepartmentSlugs, DEPARTMENTS } from '@/app/lib/departments';
+import { isFrenchSeoPro } from '@/app/lib/seo-country';
+import { cache } from 'react';
+const loadDepartmentIndex = cache(() => loadSeoPros());
+import { getDepartmentBySlug, DEPARTMENTS } from '@/app/lib/departments';
 import { CITIES } from '@/app/lib/cities';
 
 interface Pro {
@@ -35,9 +39,8 @@ function parseReviewCount(raw: unknown): number | null {
   return isNaN(n) ? null : n;
 }
 
-export async function generateStaticParams() {
-  return getAllDepartmentSlugs().map(slug => ({ dept: slug }));
-}
+export const dynamicParams = true;
+export function generateStaticParams() { return []; }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { dept } = await params;
@@ -79,21 +82,21 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 async function getCountForDepartment(
   code: string
 ): Promise<number> {
-  const allPros = await loadSeoPros();
+  const allPros = await loadDepartmentIndex();
 
   return allPros.filter(
     pro =>
       ['concessions', 'associations', 'relais'].includes(
         pro.collection
       ) &&
-      pro.departement === code
+      isFrenchSeoPro(pro) && pro.departement === code
   ).length;
 }
 
 async function getProsForDepartment(
   code: string
 ): Promise<Pro[]> {
-  const allPros = await loadSeoPros();
+  const allPros = await loadDepartmentIndex();
 
   return allPros
     .filter(
@@ -101,7 +104,7 @@ async function getProsForDepartment(
         ['concessions', 'associations', 'relais'].includes(
           pro.collection
         ) &&
-        pro.departement === code
+        isFrenchSeoPro(pro) && pro.departement === code
     )
     .map(pro => ({
       id: pro.id,
@@ -134,13 +137,13 @@ function ProCard({ pro }: { pro: Pro }) {
     <div className="bg-white rounded-2xl border border-border/50 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5 flex flex-col gap-3 p-4 md:p-5">
       <div className="flex items-start justify-between gap-2">
         <div className="flex-1 min-w-0">
-          <Link href={href} className="font-black text-foreground hover:text-brand transition-colors line-clamp-1 text-sm uppercase tracking-tight">
+          <Link prefetch={false} href={href} className="font-black text-foreground hover:text-brand transition-colors line-clamp-1 text-sm uppercase tracking-tight">
             {pro.title}
           </Link>
           <p className="text-[10px] font-bold text-brand uppercase tracking-widest mt-0.5">{pro.category}</p>
           <p className="text-xs text-muted-foreground mt-1 line-clamp-2 font-medium">{pro.address}</p>
         </div>
-        {pro.rating !== null && (
+        {typeof pro.rating === 'number' && Number.isFinite(pro.rating) && pro.rating > 0 && pro.rating <= 5 && (
           <div className="text-right shrink-0 bg-brand/10 rounded-xl px-2 py-1">
             <p className="text-sm font-black text-brand">★ {pro.rating.toFixed(1)}</p>
             {pro.reviewCount !== null && (
@@ -150,7 +153,7 @@ function ProCard({ pro }: { pro: Pro }) {
         )}
       </div>
       <div className="flex flex-wrap gap-2">
-        <Link href={href} className="text-[10px] px-4 py-2 rounded-full bg-brand hover:bg-brand/90 text-white font-black uppercase tracking-widest transition-all hover:scale-105 active:scale-95 shadow-md">
+        <Link prefetch={false} href={href} className="text-[10px] px-4 py-2 rounded-full bg-brand hover:bg-brand/90 text-white font-black uppercase tracking-widest transition-all hover:scale-105 active:scale-95 shadow-md">
           Voir la fiche
         </Link>
         {pro.phoneNumber && (
@@ -235,25 +238,25 @@ export default async function GaragesMotoDepartement({ params }: PageProps) {
               Retrouvez les professionnels moto autour de quatre villes de La Réunion, dans un rayon de 10 km.
             </p>
             <nav aria-label="Professionnels moto par ville" className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <Link
+              <Link prefetch={false}
                 href="/garages-moto/saint-denis-974"
                 className="rounded-xl border border-border/60 bg-background px-4 py-4 text-center text-sm font-bold text-foreground hover:border-brand hover:text-brand transition-colors"
               >
                 Saint-Denis
               </Link>
-              <Link
+              <Link prefetch={false}
                 href="/garages-moto/saint-pierre-974"
                 className="rounded-xl border border-border/60 bg-background px-4 py-4 text-center text-sm font-bold text-foreground hover:border-brand hover:text-brand transition-colors"
               >
                 Saint-Pierre
               </Link>
-              <Link
+              <Link prefetch={false}
                 href="/garages-moto/saint-paul-974"
                 className="rounded-xl border border-border/60 bg-background px-4 py-4 text-center text-sm font-bold text-foreground hover:border-brand hover:text-brand transition-colors"
               >
                 Saint-Paul
               </Link>
-              <Link
+              <Link prefetch={false}
                 href="/garages-moto/le-port-974"
                 className="rounded-xl border border-border/60 bg-background px-4 py-4 text-center text-sm font-bold text-foreground hover:border-brand hover:text-brand transition-colors"
               >
@@ -310,7 +313,7 @@ export default async function GaragesMotoDepartement({ params }: PageProps) {
             </h2>
             <div className="flex flex-wrap gap-2">
               {samRegion.map(d => (
-                <Link
+                <Link prefetch={false}
                   key={d.slug}
                   href={`/garages-moto/departement/${d.slug}`}
                   className="text-[10px] px-4 py-2 rounded-full border-2 border-border/50 hover:border-brand text-muted-foreground hover:text-brand font-black uppercase tracking-widest transition-all hover:scale-105"
