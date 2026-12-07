@@ -1,6 +1,11 @@
 import { Metadata } from 'next';
+import { cache } from 'react';
+// Une fiche retiree ne doit jamais etre servie depuis une page prerendue.
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 import { getAdminFirestore } from '@/lib/firebase-admin';
 import { getCityBySlug } from '@/app/lib/cities';
+import { getSeoCountryCode } from '@/app/lib/seo-country';
 import { notFound, permanentRedirect } from 'next/navigation';
 import Script from 'next/script';
 import DealershipDetailClient from '@/components/app/dealership-detail-client';
@@ -17,7 +22,7 @@ function sanitizeFirestoreData(data: any): any {
 /**
  * Récupère un établissement via Firebase Admin (Server-side uniquement).
  */
-async function getDealership(idOrSlug: string): Promise<{ data: Dealership | null; type: 'id' | 'slug' | null }> {
+const getDealership = cache(async (idOrSlug: string): Promise<{ data: Dealership | null; type: 'id' | 'slug' | null }> => {
   const db = getAdminFirestore();
 
   try {
@@ -63,7 +68,7 @@ async function getDealership(idOrSlug: string): Promise<{ data: Dealership | nul
   }
 
   return { data: null, type: null };
-}
+});
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id: idOrSlug } = await params;
@@ -110,7 +115,12 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     openGraph: {
       title: title,
       description: description,
+      url: `/concessions/${pro.slug || pro.id}`,
       images: [pro.imageUrl || pro.imgUrl || "/images/logo-moto.webp"],
+    },
+    twitter: {
+      card: "summary_large_image", title, description,
+      images: [pro.imageUrl || pro.imgUrl || "/images/og-image.webp"],
     }
   };
 }
@@ -193,7 +203,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   }
 
   const openingHours = buildOpeningHours(pro);
-  // MotorcycleDealer (sous-type d'AutoDealer, plus précis pour les rich results moto)
+  // Types AutomotiveBusiness spécialisés moto.
   const proType = pro.appSection === 'service'
     ? 'MotorcycleRepair'
     : pro.appSection === 'association'
@@ -212,7 +222,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       "streetAddress": addr.streetAddress,
       "postalCode": addr.postalCode,
       "addressLocality": addr.addressLocality,
-      "addressCountry": pro.country === 'Belgique' ? 'BE' : pro.country === 'Suisse' ? 'CH' : pro.country === 'Luxembourg' ? 'LU' : 'FR'
+      "addressCountry": getSeoCountryCode(pro)
     },
     "image": pro.imageUrl || pro.imgUrl || pro.img_url || "https://labelmoto.fr/images/logo-moto.webp",
     "geo": { "@type": "GeoCoordinates", "latitude": pro.latitude, "longitude": pro.longitude },
@@ -222,17 +232,9 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   if (openingHours.length > 0) localBusinessLd["openingHours"] = openingHours;
   if (pro.brands?.length) {
     localBusinessLd["brand"] = pro.brands.map((b: string) => ({ "@type": "Brand", "name": b }));
-    localBusinessLd["makesOffer"] = pro.brands.map((b: string) => ({
-      "@type": "Offer",
-      "itemOffered": { "@type": "Product", "name": `Motos ${b}` }
-    }));
   }
-  if (pro.rating) localBusinessLd["aggregateRating"] = {
-    "@type": "AggregateRating",
-    "ratingValue": pro.rating,
-    "reviewCount": pro.reviewCount || pro.ratingNumber || 1,
-    "bestRating": "5"
-  };
+  // Pas de Product générique ni de note importée/non visible dans les données enrichies.
+  // Les avis utilisateurs et leurs données restent intacts.
 
   return (
     <>

@@ -1,0 +1,23 @@
+'use client';
+import {useState,useRef} from 'react';
+import {doc,getDocFromServer} from 'firebase/firestore';
+import {useFirebase} from '@/firebase/client';
+import {getCommercialReportData,getCommercialSelection,type CommercialRow} from './admin-commercial';
+import {METRICS,validTarget,monthsEnding,readMetrics,type MonthStats} from './commercial-detail-data';
+import {reportLines,drawReport} from './professional-report-core';
+import styles from './admin-commercial.module.css';
+export default function AdminReports(){
+ const {firestore,user,profile}=useFirebase();
+ const [data]=useState(getCommercialReportData),[selection]=useState(getCommercialSelection);
+ const [query,setQuery]=useState(''),[chosen,setChosen]=useState<CommercialRow|null>(selection.length===1?selection[0]:null),[stats,setStats]=useState<MonthStats[]>([]),[busy,setBusy]=useState(false),[error,setError]=useState('');
+ const lock=useRef(false);
+ const allowed=!!firestore&&!!user&&profile?.role==='admin';
+ const rows=data?.rows??[];
+ const normalize=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const choices=(query.trim()?rows.filter(r=>normalize(r.title+' '+r.address).includes(normalize(query.trim()))):selection).slice(0,30);
+ function choose(r:CommercialRow){if(lock.current)return;setChosen(r);setStats([]);setError('');}
+ async function load(history:boolean){if(!allowed||!firestore||!chosen||!data||lock.current||!validTarget(chosen.collection,chosen.id,data.month))return;lock.current=true;setBusy(true);setError('');try{const missing=(history?monthsEnding(data.month):[data.month]).filter(m=>!stats.some(s=>s.month===m));const results=await Promise.allSettled(missing.map(async m=>readMetrics(m,(await getDocFromServer(doc(firestore,'pro_stats_monthly',m,'pros',`${chosen.collection}__${chosen.id}`))).data())));setStats(old=>[...old,...results.flatMap(r=>r.status==='fulfilled'?[r.value]:[])]);if(results.some(r=>r.status==='rejected'))setError('Certaines lectures ont échoué. Réessaye uniquement les données manquantes.');}finally{lock.current=false;setBusy(false);}}
+ const lines=chosen&&data?reportLines(chosen,data.month,stats):[];
+ async function exportPng(){try{const canvas=document.createElement('canvas');if(!chosen||!data)return;const logo=new Image();await new Promise<void>((resolve,reject)=>{logo.onload=()=>resolve();logo.onerror=()=>reject(new Error('Logo officiel indisponible'));logo.src='/images/logo-moto.webp';});drawReport(canvas,chosen,data.month,stats,logo);canvas.toBlob(blob=>{if(!blob){setError('Export PNG impossible.');return;}const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`labelmoto-rapport-${chosen?.id.replace(/[^a-zA-Z0-9_-]/g,'-')}-${data?.month}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);},'image/png');}catch{setError('Export PNG impossible.');}}
+ return <section className={styles.root}><header className={styles.hero}><small>MARKETING · RAPPORTS</small><h2>Rapports professionnels</h2><p>Préparer un bilan individuel de visibilité, sans envoi automatique.</p></header>{!allowed?<p className={styles.notice}>Connexion administrateur nécessaire.</p>:!data?<p className={styles.notice}>Importe d’abord le rapport dans Base commerciale.</p>:<><section className={styles.panel}><label>Rechercher un professionnel<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Nom ou adresse…" disabled={busy}/></label><p>{query?'Résultats (30 maximum)':'Professionnels sélectionnés dans la base commerciale (30 maximum)'}</p>{choices.map(r=><div key={JSON.stringify([r.collection,r.id])}><button disabled={busy} onClick={()=>choose(r)} aria-pressed={chosen?.collection===r.collection&&chosen.id===r.id}>{r.title} · {r.address||r.collection}</button></div>)}</section>{chosen&&<section className={styles.panel}><h3>{chosen.title}</h3><p>Période Google : {data.month}</p><div className={styles.actions}><button disabled={busy||stats.some(s=>s.month===data.month)} onClick={()=>void load(false)}>Charger les interactions du mois (1 lecture)</button><button disabled={busy||stats.length===6} onClick={()=>void load(true)}>Charger jusqu’à 6 mois (6 lectures maximum)</button><button disabled={busy} onClick={()=>void exportPng()}>Télécharger le rapport PNG</button></div><p className={styles.notice}>Lectures explicites sur le Firebase configuré (production possible). Aucun changement des données. Les données Google concernent uniquement le mois sélectionné.</p>{error&&<p role="alert">{error}</p>}{lines.map((l,i)=>l.kind==='heading'?<h3 key={i}>{l.text}</h3>:<p key={i}>{l.text}</p>)}</section>}</>}</section>;
+}

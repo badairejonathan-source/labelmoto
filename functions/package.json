@@ -19,6 +19,7 @@
     "resend": "^6.12.4"
   },
   "devDependencies": {
+    "@types/react": "^19.3.3",
     "firebase-functions-test": "^3.4.1",
     "typescript": "^5.7.3"
   },

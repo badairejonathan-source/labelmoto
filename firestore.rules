@@ -9,8 +9,8 @@ service cloud.firestore {
 
     function isAdmin() {
       return isSignedIn() && (
-        request.auth.uid in ["A36FqeWBHjQBLKQMaMSiFVBzGV22", "A366V1X8Hqf1pA63nU3N8B7l8fD3", "f7xVfH8R8mS5v8H7N3nU3N8B7l8f"]
-        || request.auth.token.email == "badjoe950@hotmail.com"
+        (request.auth.token.email_verified == true && request.auth.uid in ["A36FqeWBHjQBLKQMaMSiFVBzGV22", "A366V1X8Hqf1pA63nU3N8B7l8fD3", "f7xVfH8R8mS5v8H7N3nU3N8B7l8f"])
+        || (request.auth.token.email_verified == true && request.auth.token.email == "badjoe950@hotmail.com")
         || (exists(/databases/$(database)/documents/users/$(request.auth.uid)) && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "admin")
       );
     }
@@ -24,12 +24,14 @@ service cloud.firestore {
     match /concessions/{id} { 
       allow read: if true; 
       allow write: if isAdmin();
-      // Stats publiques (clics téléphone, site web)
-      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stats_tel','stats_web','stats_vues']); 
+      // Compteurs reserves a l'API serveur Firebase Admin.
       match /comments/{commentId} {
-        allow read: if true;
-        allow create: if isSignedIn();
-        allow write: if isAdmin();
+        // Une sous-collection subsiste après la suppression du document parent.
+        // Les avis de cette fiche ne doivent alors plus être lisibles publiquement.
+        allow read: if exists(/databases/$(database)/documents/concessions/$(id));
+        allow create: if isSignedIn() &&
+          exists(/databases/$(database)/documents/concessions/$(id));
+        allow update, delete: if isAdmin();
       }
     }
     match /associations/{id} { allow read: if true; allow write: if isAdmin(); }
@@ -49,6 +51,18 @@ service cloud.firestore {
     match /cache/{id} { allow read: if true; allow write: if isAdmin(); }
     // Prospection B2B — lecture/écriture admin uniquement
     match /prospection/{id} { allow read, write: if isAdmin(); }
+    // Espace prive de communication MOTARO, aucune lecture publique.
+    match /motaro_communication/{id} {
+      allow read: if isAdmin() && id == 'workspace';
+      allow create, update: if isAdmin() && id == 'workspace'
+        && request.resource.data.keys().hasOnly(['revision','groups','models','history'])
+        && request.resource.data.revision is int
+        && request.resource.data.groups is list && request.resource.data.groups.size() <= 100
+        && request.resource.data.models is list && request.resource.data.models.size() <= 100
+        && request.resource.data.history is list && request.resource.data.history.size() <= 1000
+        && (resource == null ? request.resource.data.revision == 1 : request.resource.data.revision == resource.data.revision + 1);
+      allow delete: if false;
+    }
     // Demandes d'images — pros authentifiés peuvent créer, admin peut tout
     match /image_requests/{id} {
       allow read: if isAdmin() || (isSignedIn() && request.auth.uid == resource.data.userId);

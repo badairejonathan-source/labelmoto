@@ -1,11 +1,13 @@
+// Revalidation bornee : evite de servir indefiniment des fiches retirees.
+export const revalidate = 30;
+
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getCityBySlug } from '@/app/lib/cities';
 import { getAllBrandSlugs, getBrandBySlug } from '@/app/lib/brands';
-import { professionalMatchesCategory } from '@/app/lib/professional-categories';
-import fsNode from 'fs';
-import pathNode from 'path';
+import { scopeCitySeoPros } from '@/lib/seo-city-scope';
+import { isFrenchSeoPro } from '@/app/lib/seo-country';
 import { loadSeoPros, type SeoPro } from '@/lib/seo-pros';
 
 interface PageProps {
@@ -41,372 +43,18 @@ const BRAND_SLUGS: Record<string, string> = {
   'docbiker': "Doc'Biker", 'teamaxe': 'TeamAxe', 'cardy': 'Cardy',
 };
 
-type GarageCity =
-  NonNullable<ReturnType<typeof getCityBySlug>>;
-
-interface GeoPoint {
-  id: string;
-  lat: number;
-  lng: number;
-  t: string;
-  s: string;
-  a: string;
-  c: string;
-  r?: string;
-  d?: string;
-  b?: string[];
-}
-
-let _cachedPoints: GeoPoint[] | null = null;
-
-let _cachedCoords:
-  Record<
-    string,
-    { lat: number; lng: number }
-  > | null = null;
-
-function loadPointsData(): GeoPoint[] {
-  if (!_cachedPoints) {
-    const filePath =
-      pathNode.join(
-        process.cwd(),
-        'public',
-        'points.json'
-      );
-
-    _cachedPoints =
-      JSON.parse(
-        fsNode.readFileSync(
-          filePath,
-          'utf8'
-        )
-      );
-  }
-
-  return _cachedPoints!;
-}
-
-function loadCityCoordsData():
-  Record<
-    string,
-    { lat: number; lng: number }
-  > {
-  if (!_cachedCoords) {
-    const filePath =
-      pathNode.join(
-        process.cwd(),
-        'src',
-        'app',
-        'lib',
-        'cities-coords.json'
-      );
-
-    _cachedCoords =
-      JSON.parse(
-        fsNode.readFileSync(
-          filePath,
-          'utf8'
-        )
-      );
-  }
-
-  return _cachedCoords!;
-}
-
-function haversineKm(
-  lat1: number,
-  lng1: number,
-  lat2: number,
-  lng2: number
-): number {
-  const R = 6371;
-
-  const dLat =
-    (lat2 - lat1) *
-    Math.PI /
-    180;
-
-  const dLng =
-    (lng2 - lng1) *
-    Math.PI /
-    180;
-
-  const a =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos(lat1 * Math.PI / 180) *
-      Math.cos(lat2 * Math.PI / 180) *
-      Math.sin(dLng / 2) ** 2;
-
-  return (
-    R *
-    2 *
-    Math.atan2(
-      Math.sqrt(a),
-      Math.sqrt(1 - a)
-    )
-  );
-}
-
-const RADIUS_KM_DEFAULT = 25;
-const RADIUS_KM_FALLBACK = 50;
-const MIN_RESULTS_BEFORE_FALLBACK = 5;
-
-function normalizeParisSeoText(
-  value: unknown
-): string {
-  return String(value || '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim();
-}
-
-function isParisGarageSeoPoint(
-  p: GeoPoint
-): boolean {
-  const source = {
-    title: p.t,
-    category: p.c,
-    appSection: p.a,
-    collection: 'concessions' as const,
-  };
-
-  if (
-    professionalMatchesCategory(
-      source,
-      'ateliers-mecaniciens'
-    ) ||
-    professionalMatchesCategory(
-      source,
-      'concessionnaires-revendeurs'
-    )
-  ) {
-    return true;
-  }
-
-  const category =
-    normalizeParisSeoText(p.c);
-
-  const title =
-    normalizeParisSeoText(p.t);
-
-  const brands =
-    Array.isArray(p.b)
-      ? p.b.filter(Boolean)
-      : [];
-
-  if (
-    category === 'concession' &&
-    (
-      brands.length > 0 ||
-      /(moto|scoot|2 roues|deux roues)/.test(title)
-    )
-  ) {
-    return true;
-  }
-
-  if (
-    category === 'magasin' &&
-    /(moto|scoot)/.test(title)
-  ) {
-    return true;
-  }
-
-  if (
-    category ===
-      'atelier de mecanique automobile' &&
-    brands.length > 0 &&
-    /(moto|scoot|harley|workshop|2 roues|deux roues)/.test(title)
-  ) {
-    return true;
-  }
-
-  return false;
-}
-
-function getPointsNearCity(
-  city: GarageCity
-): GeoPoint[] {
-  const coordsMap =
-    loadCityCoordsData();
-
-  const cityCoord =
-    coordsMap[city.slug];
-
-  const points =
-    loadPointsData();
-
-  /*
-   * Paris garde exactement le perimetre SEO
-   * valide aujourd'hui : departement 75 +
-   * garages / ateliers / concessions pertinents.
-   */
-  if (city.slug === 'paris') {
-    const parisPoints =
-      points.filter(
-        p =>
-          p.d === city.departement &&
-          isParisGarageSeoPoint(p)
-      );
-
-    if (!cityCoord) {
-      return parisPoints;
-    }
-
-    return parisPoints.sort(
-      (a, b) =>
-        haversineKm(
-          cityCoord.lat,
-          cityCoord.lng,
-          a.lat,
-          a.lng
-        ) -
-        haversineKm(
-          cityCoord.lat,
-          cityCoord.lng,
-          b.lat,
-          b.lng
-        )
-    );
-  }
-
-  /*
-   * Comportement historique de secours :
-   * si la ville n'a pas de coordonnees,
-   * garder le departement.
-   */
-  if (!cityCoord) {
-    return points.filter(
-      p =>
-        p.d === city.departement
-    );
-  }
-
-  let radius =
-    RADIUS_KM_DEFAULT;
-
-  let nearby =
-    points.filter(
-      p =>
-        haversineKm(
-          cityCoord.lat,
-          cityCoord.lng,
-          p.lat,
-          p.lng
-        ) <= radius
-    );
-
-  if (
-    nearby.length <
-    MIN_RESULTS_BEFORE_FALLBACK
-  ) {
-    radius =
-      RADIUS_KM_FALLBACK;
-
-    nearby =
-      points.filter(
-        p =>
-          haversineKm(
-            cityCoord.lat,
-            cityCoord.lng,
-            p.lat,
-            p.lng
-          ) <= radius
-      );
-  }
-
-  return nearby.sort(
-    (a, b) =>
-      haversineKm(
-        cityCoord.lat,
-        cityCoord.lng,
-        a.lat,
-        a.lng
-      ) -
-      haversineKm(
-        cityCoord.lat,
-        cityCoord.lng,
-        b.lat,
-        b.lng
-      )
-  );
-}
-
-function collectionForPoint(
-  p: GeoPoint
-): SeoPro['collection'] {
-  if (p.a === 'association') {
-    return 'associations';
-  }
-
-  if (p.a === 'relais') {
-    return 'relais';
-  }
-
-  if (p.a === 'creator') {
-    return 'creators';
-  }
-
-  return 'concessions';
-}
-
-async function getCityScopedPros(
-  ville: string
-): Promise<SeoPro[]> {
-  const allPros =
-    await loadSeoPros();
-
-  const city =
-    getCityBySlug(ville);
-
-  /*
-   * Important :
-   * les anciennes pages ville+marque de communes
-   * qui n'ont pas de page ville dediee continuent
-   * de fonctionner avec leur logique historique.
-   */
+async function getCityScopedPros(ville: string): Promise<SeoPro[]> {
+  const allPros = await loadSeoPros();
+  const city = getCityBySlug(ville);
   if (!city) {
-    return allPros.filter(
-      pro =>
-        pro.collection === 'concessions' &&
-        extractCity(
-          pro.address || ''
-        ).slug === ville
-    );
+    // Garder les anciennes pages ville+marque françaises réellement alimentées,
+    // même si la commune n'a pas de page générale.
+    return allPros.filter(pro =>
+      pro.collection === 'concessions' &&
+      isFrenchSeoPro(pro) &&
+      extractCity(pro.address || '').slug === ville);
   }
-
-  const nearby =
-    getPointsNearCity(city);
-
-  if (nearby.length === 0) {
-    return [];
-  }
-
-  const byKey =
-    new Map(
-      allPros.map(
-        pro => [
-          pro.collection +
-            '/' +
-            pro.id,
-          pro,
-        ]
-      )
-    );
-
-  return nearby
-    .map(
-      point =>
-        byKey.get(
-          collectionForPoint(point) +
-            '/' +
-            point.id
-        )
-    )
-    .filter(
-      (pro): pro is SeoPro =>
-        Boolean(pro)
-    );
+  return scopeCitySeoPros(city, allPros);
 }
 
 function resolveBrandName(
@@ -490,28 +138,11 @@ function resolveNationalBrandSlug(
 }
 
 
-export async function generateStaticParams() {
-  const pros = await loadSeoPros();
-  const combos = new Set<string>();
-
-  pros
-    .filter(pro => pro.collection === 'concessions')
-    .forEach(pro => {
-      const city = extractCity(pro.address || '');
-
-      if (!city.slug || !pro.brands.length) return;
-
-      pro.brands.forEach(brand => {
-        combos.add(
-          city.slug + '|' + toSlug(brand)
-        );
-      });
-    });
-
-  return Array.from(combos).map(key => {
-    const [ville, marque] = key.split('|');
-    return { ville, marque };
-  });
+// Les combinaisons sont résolues à la demande : pas de génération massive
+// de slugs extraits d'adresses (ni téléchargement d'index pendant le build ici).
+export const dynamicParams = true;
+export function generateStaticParams() {
+  return [];
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -592,7 +223,7 @@ export default async function MarqueVillePage({ params }: PageProps) {
       <nav className="flex items-center gap-2 text-[10px] font-black uppercase text-muted-foreground mb-8">
         <Link href="/" className="hover:text-brand">Accueil</Link>
         <span>›</span>
-        <Link href={`/garages-moto/${ville}`} className="hover:text-brand">{villeDisplay}</Link>
+        {city ? <Link href={`/garages-moto/${city.slug}`} className="hover:text-brand">{villeDisplay}</Link> : <span>{villeDisplay}</span>}
         <span>›</span>
         <span className="text-foreground">{brandName}</span>
       </nav>
@@ -608,7 +239,7 @@ export default async function MarqueVillePage({ params }: PageProps) {
       {/* Liste des pros */}
       <div className="space-y-4 mb-12">
         {pros.map((pro: any) => (
-          <Link key={pro.id} href={`/concessions/${pro.slug || pro.id}`}
+          <Link prefetch={false} key={pro.id} href={`/concessions/${pro.slug || pro.id}`}
             className="block bg-white rounded-2xl border-2 hover:border-brand p-6 transition-all group shadow-sm">
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -637,8 +268,8 @@ export default async function MarqueVillePage({ params }: PageProps) {
       <div className="grid md:grid-cols-2 gap-4 p-6 bg-muted/30 rounded-2xl border">
         <div>
           <h3 className="font-black uppercase text-xs tracking-widest mb-3 text-muted-foreground">Toutes les marques à {villeDisplay}</h3>
-          <Link href={`/garages-moto/${ville}`} className="text-brand font-black text-sm hover:underline">
-            → Voir tous les pros moto à {villeDisplay}
+          <Link href={city ? `/garages-moto/${city.slug}` : `/map?search=${encodeURIComponent(villeDisplay)}`} className="text-brand font-black text-sm hover:underline">
+            → {city ? `Voir tous les pros moto à ${villeDisplay}` : `Rechercher les pros moto à ${villeDisplay} sur la carte`}
           </Link>
         </div>
         <div>

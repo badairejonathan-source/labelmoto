@@ -1,5 +1,7 @@
 'use client';
 
+import { legacyFicheTarget } from '@/lib/seo-legacy-article-targets';
+
 import { getMotorcycleProductImage } from '@/data/motorcycle-product-images';
 
 import React, { useState, useMemo, useEffect } from 'react';
@@ -1024,6 +1026,8 @@ export default function ArticleClient({
         )
       : "/map";
 
+    const legacyTarget = legacyFicheTarget(normalizedTarget.replace(/^\/info\//, ''));
+    if (legacyTarget) href = legacyTarget;
     if (targetSlug === 'carte-associations-moto') {
         href = "/map?filter=association";
     } else if (targetSlug === 'carte-relais-motards') {

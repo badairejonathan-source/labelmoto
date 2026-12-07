@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import UnifiedSiteHeader from '@/components/app/unified-site-header';
 import LabelMotoLogo from '@/components/app/logo';
 import { Button } from '@/components/ui/button';
@@ -9,13 +9,14 @@ import { MapPin, Phone, Globe, Clock, Home, ChevronRight, Star, MessageSquare, U
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import type { Dealership } from '@/lib/types';
-import { useFirestore, useCollection, useMemoFirebase, useUser, useDoc, addDocumentNonBlocking } from '@/firebase/client';
+import { useFirestore, useCollection, useMemoFirebase, useDoc, addDocumentNonBlocking } from '@/firebase/client';
 import { DEPARTMENTS } from '@/app/lib/departments';
 import { collection, query, orderBy, serverTimestamp, doc, updateDoc, increment, getDocs, where, limit, setDoc, deleteDoc } from 'firebase/firestore';
 import { formatDistanceToNow } from 'date-fns';
 import { fr } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
-import { trackEvent, trackBeacon } from '@/lib/analytics';
+import { trackEvent } from '@/lib/analytics';
+import { trackProfessionalAction, trackProfessionalView, useProfessionalStatsIdentity, type ProfessionalStatsField, type ProfessionalStatsCollection } from '@/lib/pro-stats-tracking';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
 import { useForm } from 'react-hook-form';
@@ -151,8 +152,7 @@ function isClosedHourValue(
 }
 
 export default function DealershipDetailClient({ pro, hasCityPage = false }: DealershipDetailClientProps) {
-  const { user, isUserLoading } = useUser();
-  const viewTrackedRef = useRef<string | null>(null);
+  const { user, isUserLoading, isAdmin } = useProfessionalStatsIdentity();
   const firestore = useFirestore();
   const [descExpanded, setDescExpanded] = useState(false);
   const [nearby, setNearby] = useState<Array<{id:string;title:string;slug?:string;category?:string;address?:string}>>([]);
@@ -196,31 +196,15 @@ export default function DealershipDetailClient({ pro, hasCityPage = false }: Dea
       setNearby(results);
     }).catch(() => {});
   }, [firestore, pro]);
-  const getProCollection = () => pro.appSection === 'association' ? 'associations' : (pro.appSection === 'relais' ? 'relais' : (pro.appSection === 'creator' ? 'creators' : 'concessions'));
-  const ADMIN_EMAILS = ['badjoe950@hotmail.com', 'badaire.jonathan@gmail.com'];
-  const isAdmin = user?.email && ADMIN_EMAILS.includes(user.email);
-  const trackStat = (field: string) => {
-    if (isAdmin) return;
-    if (!pro.id) return;
-
-    const colName =
-      getProCollection();
-
-    void fetch('/api/track-stat', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        collection: colName,
-        id: pro.id,
-        field,
-        title: pro.title || '',
-        departement:
-          (pro as any).departement || '',
-      }),
-      keepalive: true,
-    }).catch(() => {});
+  const getProCollection = (): ProfessionalStatsCollection => pro.appSection === 'association' ? 'associations' : (pro.appSection === 'relais' ? 'relais' : (pro.appSection === 'creator' ? 'creators' : 'concessions'));
+  const trackStat = (field: Exclude<ProfessionalStatsField, 'stats_vues'>) => {
+    if (isUserLoading || isAdmin || !pro.id) return;
+    void trackProfessionalAction({
+      collection: getProCollection(),
+      id: pro.id,
+      title: pro.title || '',
+      departement: (pro as any).departement || '',
+    }, field, user);
   };
   const { toast } = useToast();
   const router = useRouter();
@@ -607,57 +591,18 @@ export default function DealershipDetailClient({ pro, hasCityPage = false }: Dea
   }, [customHeroImage]);
 
   useEffect(() => {
-    if (
-      isUserLoading ||
-      isAdmin ||
-      !pro.id
-    ) {
-      return;
-    }
-
-    const colName =
-      getProCollection();
-
-    const storageKey =
-      `labelmoto:profile-view:${colName}:${pro.id}`;
-
-    if (viewTrackedRef.current === storageKey) {
-      return;
-    }
-
-    try {
-      if (sessionStorage.getItem(storageKey)) {
-        viewTrackedRef.current = storageKey;
-        return;
-      }
-
-      sessionStorage.setItem(
-        storageKey,
-        '1'
-      );
-    } catch {
-      // Le ref React protège toujours contre un double comptage
-      // pendant le cycle de vie courant.
-    }
-
-    viewTrackedRef.current = storageKey;
-
-    trackStat('stats_vues');
-
-    trackEvent(
-      'vue_fiche_pro',
-      {
-        pro: pro.title,
-        source: 'fiche',
-      }
-    );
-  }, [
-    isUserLoading,
-    isAdmin,
-    pro.id,
-    pro.appSection,
-    pro.title,
-  ]);
+    if (isUserLoading || isAdmin || !pro.id) return;
+    const target = {
+      collection: getProCollection(), id: pro.id,
+      title: pro.title || '', departement: (pro as any).departement || '',
+    };
+    const record = () => {
+      void trackProfessionalView(target, user);
+    };
+    record();
+    window.addEventListener('online', record);
+    return () => window.removeEventListener('online', record);
+  }, [isUserLoading, isAdmin, user, pro.id, pro.appSection, pro.title]);
   const reviewsRef = useMemoFirebase(() => {
     if (!firestore || !pro.id) return null;
     return query(collection(firestore, 'concessions', pro.id, 'comments'), orderBy('date', 'desc'));
@@ -1121,13 +1066,15 @@ export default function DealershipDetailClient({ pro, hasCityPage = false }: Dea
                         Modifier cette fiche
                       </Link>
                     </Button>
+                    <Link href={`/admin?statsCollection=${getProCollection()}&statsId=${encodeURIComponent(pro.id)}`}
+                      className="mt-2 block text-sm font-bold text-brand hover:underline">Voir les statistiques de ce pro</Link>
                   </div>
                 )}
                 <div className="flex items-start gap-3 p-6 bg-muted/30 rounded-2xl border-2 border-dashed">
                   <MapPin className="h-6 w-6 text-brand shrink-0" />
                   <div>
-                    <p className="font-black text-lg uppercase tracking-tight">{pro.address}</p>
-                    <Button asChild variant="link" className="p-0 h-auto text-brand font-black uppercase text-[10px]"><a href={`https://www.google.com/maps/dir/?api=1&destination=${pro.latitude},${pro.longitude}`} target="_blank" rel="noopener noreferrer" onClick={() => { trackBeacon('clic_itineraire', { pro: pro.title, source: 'fiche', slug: pro.slug || pro.id || '' }); trackEvent('clic_itineraire', { pro: pro.title, source: 'fiche' }); trackStat('stats_itineraire'); }}>Calculer l'itinéraire</a></Button>
+                    <p className="font-black text-lg uppercase tracking-tight">{pro.locationMode === 'city' ? (pro.city || pro.address) : pro.address}</p>
+                    {pro.locationMode !== 'city' && <Button asChild variant="link" className="p-0 h-auto text-brand font-black uppercase text-[10px]"><a href={`https://www.google.com/maps/dir/?api=1&destination=${pro.latitude},${pro.longitude}`} target="_blank" rel="noopener noreferrer" onClick={() => { if (!isUserLoading && !isAdmin && process.env.NODE_ENV === 'production') trackEvent('clic_itineraire', { pro: pro.title, source: 'fiche' }); trackStat('stats_itineraire'); }}>Calculer l'itinéraire</a></Button>}
                   </div>
                 </div>
               </div>
@@ -1135,7 +1082,7 @@ export default function DealershipDetailClient({ pro, hasCityPage = false }: Dea
               <div className="grid grid-cols-2 gap-4">
                 {pro.phoneNumber && (
                   <Button asChild className="h-16 rounded-2xl bg-white border-2 border-muted hover:border-brand shadow-lg text-foreground transition-all">
-                    <a href={`tel:${pro.phoneNumber}`} className="flex items-center gap-2 sm:gap-4 px-2 sm:px-6" onClick={() => { trackBeacon('clic_telephone', { pro: pro.title, source: 'fiche', slug: pro.slug || pro.id || '' }); trackEvent('clic_telephone', { pro: pro.title, source: 'fiche' }); trackStat('stats_tel'); }}>
+                    <a href={`tel:${pro.phoneNumber}`} className="flex items-center gap-2 sm:gap-4 px-2 sm:px-6" onClick={() => { if (!isUserLoading && !isAdmin && process.env.NODE_ENV === 'production') trackEvent('clic_telephone', { pro: pro.title, source: 'fiche' }); trackStat('stats_tel'); }}>
                       <Phone className="h-5 w-5 sm:h-6 sm:w-6 text-brand shrink-0" />
                       <div className="text-left min-w-0">
                         <p className="text-[8px] sm:text-[9px] font-black uppercase tracking-widest opacity-50">Appeler</p>
@@ -1146,7 +1093,7 @@ export default function DealershipDetailClient({ pro, hasCityPage = false }: Dea
                 )}
                 {pro.website && (
                   <Button asChild className="h-16 rounded-2xl bg-white border-2 border-muted hover:border-brand shadow-lg text-foreground transition-all">
-                    <a href={pro.website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 sm:gap-4 px-2 sm:px-6" onClick={() => { trackBeacon('clic_site_web', { pro: pro.title, source: 'fiche', slug: pro.slug || pro.id || '' }); trackEvent('clic_site_web', { pro: pro.title, source: 'fiche' }); trackStat('stats_web'); }}>
+                    <a href={pro.website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 sm:gap-4 px-2 sm:px-6" onClick={() => { if (!isUserLoading && !isAdmin && process.env.NODE_ENV === 'production') trackEvent('clic_site_web', { pro: pro.title, source: 'fiche' }); trackStat('stats_web'); }}>
                       <Globe className="h-5 w-5 sm:h-6 sm:w-6 text-brand shrink-0" />
                       
                 <div className="text-left min-w-0">
@@ -1179,7 +1126,7 @@ export default function DealershipDetailClient({ pro, hasCityPage = false }: Dea
 
                   <div className="space-y-2 border-t border-brand/10 px-4 py-4">
                     {professionalRecommendations.map(item => (
-                      <Link
+                      <Link prefetch={false}
                         key={item.relationId}
                         href={item.href}
                         className="flex items-center gap-3 rounded-xl bg-white p-3 transition-colors hover:bg-brand/5"
@@ -1221,7 +1168,7 @@ export default function DealershipDetailClient({ pro, hasCityPage = false }: Dea
                   {(pro as any).instagramUrl && (
                     <a href={(pro as any).instagramUrl} target="_blank" rel="noopener noreferrer"
                       className="flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 text-white text-xs font-black uppercase tracking-widest hover:opacity-90 transition-opacity"
-                      onClick={() => { trackBeacon('clic_instagram', { pro: pro.title, source: 'fiche', slug: pro.slug || pro.id || '' }); trackEvent('clic_instagram', { pro: pro.title, source: 'fiche' }); trackStat('stats_instagram'); }}
+                      onClick={() => { if (!isUserLoading && !isAdmin && process.env.NODE_ENV === 'production') trackEvent('clic_instagram', { pro: pro.title, source: 'fiche' }); trackStat('stats_instagram'); }}
                     >
                       <Instagram className="h-4 w-4" /> Instagram
                     </a>
@@ -1229,7 +1176,7 @@ export default function DealershipDetailClient({ pro, hasCityPage = false }: Dea
                   {(pro as any).facebookUrl && (
                     <a href={(pro as any).facebookUrl} target="_blank" rel="noopener noreferrer"
                       className="flex items-center gap-2 px-4 py-2 rounded-full bg-blue-600 text-white text-xs font-black uppercase tracking-widest hover:opacity-90 transition-opacity"
-                      onClick={() => { trackBeacon('clic_facebook', { pro: pro.title, source: 'fiche', slug: pro.slug || pro.id || '' }); trackEvent('clic_facebook', { pro: pro.title, source: 'fiche' }); trackStat('stats_facebook'); }}
+                      onClick={() => { if (!isUserLoading && !isAdmin && process.env.NODE_ENV === 'production') trackEvent('clic_facebook', { pro: pro.title, source: 'fiche' }); trackStat('stats_facebook'); }}
                     >
                       <Globe className="h-4 w-4" /> Facebook
                     </a>
@@ -1413,7 +1360,7 @@ export default function DealershipDetailClient({ pro, hasCityPage = false }: Dea
 
                 <div className="space-y-2">
                   {professionalRecommendations.map(item => (
-                    <Link
+                    <Link prefetch={false}
                       key={item.relationId}
                       href={item.href}
                       className="flex items-center gap-3 rounded-2xl border border-border/60 p-3 transition-all hover:border-brand/40 hover:bg-brand/5"

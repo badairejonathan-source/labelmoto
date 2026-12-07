@@ -6,7 +6,7 @@ import dynamic from 'next/dynamic';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from '@/components/ui/dropdown-menu';
 import DealershipCardItem from '@/components/app/dealership-card';
-import type { MapPoint, Dealership } from '@/lib/types';
+import { mapPointKey, mapPointMatchesSelection, type MapPoint, type Dealership } from '@/lib/types';
 import Header from '@/components/app/header';
 const UserMenu = dynamic(() => import('@/components/app/user-menu'), {
   ssr: false,
@@ -18,12 +18,13 @@ import useWindowSize from '@/hooks/use-window-size';
 import { cn, normalizeText, getItemDepartment } from "@/lib/utils";
 import { loadPublicMapPoints } from '@/lib/public-map-points';
 import { extractValidCoordinates } from "@/lib/geohash";
-import { useFirebase, useMemoFirebase, useDoc, useUser } from '@/firebase/client';
+import { useFirebase, useMemoFirebase, useDoc } from '@/firebase/client';
 import { initializeFirebaseClient } from '@/firebase/config-client';
 import { collection, getDocs, query, limit, doc, getDoc, getFirestore, where } from "firebase/firestore";
 import { Skeleton } from '@/components/ui/skeleton';
 import Link from 'next/link';
 import locationsData from '@/data/locations.json';
+import { trackProfessionalAction, trackProfessionalView, useProfessionalStatsIdentity, type ProfessionalStatsField, type ProfessionalStatsCollection } from '@/lib/pro-stats-tracking';
 import {
   professionalMatchesCategory,
   type ProfessionalCategorySlug,
@@ -235,9 +236,9 @@ const MapComponent = dynamic(
 
 const SidebarDetailView = ({ dealershipId, point, onBack }: { dealershipId: string, point?: MapPoint, onBack: () => void }) => {
   const { firestore } = useFirebase();
-  const { user } = useUser();
+  const { user, isUserLoading, isAdmin } = useProfessionalStatsIdentity();
 
-  const col = point?.appSection === 'association' ? 'associations' : (point?.appSection === 'relais' ? 'relais' : (point?.appSection === 'creator' ? 'creators' : 'concessions'));
+  const col: ProfessionalStatsCollection = point?.sourceCollection || (point?.appSection === 'association' ? 'associations' : (point?.appSection === 'relais' ? 'relais' : (point?.appSection === 'creator' ? 'creators' : 'concessions')));
 
   const docRef = useMemoFirebase(() => {
     if (!firestore || !dealershipId) return null;
@@ -246,65 +247,26 @@ const SidebarDetailView = ({ dealershipId, point, onBack }: { dealershipId: stri
 
   const { data: pro, isLoading } = useDoc<Dealership>(docRef);
 
-  const ADMIN_EMAILS = [
-    'badjoe950@hotmail.com',
-    'badaire.jonathan@gmail.com',
-  ];
-
-  const isAdmin = Boolean(
-    typeof user?.email === 'string' &&
-    ADMIN_EMAILS.includes(user.email)
-  );
+  useEffect(() => {
+    if (isUserLoading || isAdmin || isLoading || !pro || !dealershipId) return;
+    const target = {
+      collection: col, id: dealershipId,
+      title: pro.title || '', departement: (pro as any).departement || '',
+    };
+    const record = () => { void trackProfessionalView(target, user); };
+    record();
+    window.addEventListener('online', record);
+    return () => window.removeEventListener('online', record);
+  }, [isAdmin, isUserLoading, user, isLoading, col, dealershipId, pro?.title]);
 
   const trackSidebarStat = (
-    field:
-      | 'stats_tel'
-      | 'stats_web'
-      | 'stats_itineraire'
-      | 'stats_instagram'
+    field: Exclude<ProfessionalStatsField, 'stats_vues'>
   ) => {
-    if (
-      isAdmin ||
-      !pro ||
-      !dealershipId
-    ) {
-      return;
-    }
-
-    void fetch('/api/track-stat', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        collection: col,
-        id: dealershipId,
-        field,
-        title: pro.title || '',
-        departement:
-          (pro as any).departement || '',
-      }),
-      keepalive: true,
-    })
-      .then(response => {
-        if (!response.ok) {
-          console.warn(
-            '[MAP SIDEBAR] track-stat refusé',
-            {
-              status: response.status,
-              collection: col,
-              id: dealershipId,
-              field,
-            }
-          );
-        }
-      })
-      .catch(error => {
-        console.warn(
-          '[MAP SIDEBAR] track-stat indisponible',
-          error
-        );
-      });
+    if (isUserLoading || isAdmin || !pro || !dealershipId) return;
+    void trackProfessionalAction({
+      collection: col, id: dealershipId,
+      title: pro.title || '', departement: (pro as any).departement || '',
+    }, field, user);
   };
 
   if (isLoading) return <div className="p-8 space-y-6"><Skeleton className="h-48 w-full rounded-3xl" /><Skeleton className="h-8 w-3/4" /></div>;
@@ -663,6 +625,7 @@ const SidebarDetailView = ({ dealershipId, point, onBack }: { dealershipId: stri
               {creatorEmail && (
                 <a
                   href={`mailto:${creatorEmail}`}
+                  onClick={() => trackSidebarStat('stats_email')}
                   className="inline-flex h-10 items-center gap-2 rounded-full border border-brand/15 bg-white/50 px-4 text-[9px] font-black uppercase tracking-widest text-foreground transition hover:border-brand/35 hover:bg-white"
                 >
                   <Mail className="h-3.5 w-3.5 text-brand" />
@@ -672,6 +635,12 @@ const SidebarDetailView = ({ dealershipId, point, onBack }: { dealershipId: stri
             </div>
           )}
 
+          {isAdmin && (
+            <Link href={`/admin?statsCollection=${col}&statsId=${encodeURIComponent(dealershipId)}`}
+              className="mt-3 inline-block text-xs font-bold text-brand">
+              Voir les statistiques de ce pro
+            </Link>
+          )}
           <div className="relative mt-4 border-t border-brand/10 pt-3">
             <Link
               href={`/creators/${pro.slug || pro.id}`}
@@ -696,7 +665,24 @@ const SidebarDetailView = ({ dealershipId, point, onBack }: { dealershipId: stri
           <h3 className="text-3xl font-black uppercase tracking-tighter leading-none mb-2">{pro.title}</h3>
           <p className="text-sm font-black uppercase text-brand italic">{pro.category || 'Expert moto'}</p>
         </div>
+        {isAdmin && (
+          <Link href={`/admin?statsCollection=${col}&statsId=${encodeURIComponent(dealershipId)}`}
+            className="text-xs font-bold text-brand">
+            Voir les statistiques de ce pro
+          </Link>
+        )}
         
+        {pro.locationMode === 'city' ? (
+          <div className="block bg-muted/30 p-5 rounded-3xl border-2 border-dashed">
+            <div className="flex items-start gap-3">
+              <MapPin className="h-5 w-5 text-brand shrink-0 mt-0.5" />
+              <div className="min-w-0">
+                <p className="text-sm font-bold leading-snug">{pro.city || pro.address || 'Ville de rattachement'}</p>
+                <p className="text-xs text-muted-foreground mt-1">Professionnel sans accueil du public</p>
+              </div>
+            </div>
+          </div>
+        ) : (
         <a
           href={`https://www.google.com/maps/dir/?api=1&destination=${pro.latitude},${pro.longitude}`}
           target="_blank"
@@ -716,6 +702,7 @@ const SidebarDetailView = ({ dealershipId, point, onBack }: { dealershipId: stri
             </div>
           </div>
         </a>
+        )}
         <div className="grid grid-cols-3 gap-2">
           {pro.phoneNumber && (
             <Button asChild variant="outline" className="h-14 rounded-2xl font-black uppercase text-[8px] md:text-[9px] border-2 px-1">
@@ -1101,6 +1088,9 @@ function MapPageComponent() {
                   String(
                     data.id || ''
                   ),
+                sourceCollection: ['concessions', 'associations', 'relais', 'creators'].includes(data.sourceCollection)
+                  ? data.sourceCollection
+                  : undefined,
                 latitude,
                 longitude,
                 title:
@@ -1139,6 +1129,10 @@ function MapPageComponent() {
                     data.address ||
                     ''
                   ),
+                departement: String(data.d || data.departement || ''),
+                country: String(data.country || ''),
+                locationMode:
+                  data.lm === 'city' ? 'city' : (data.lm === 'physical' ? 'physical' : undefined),
                 brands:
                   Array.isArray(data.b)
                     ? data.b
@@ -1187,10 +1181,7 @@ function MapPageComponent() {
           const point
           of staticPoints as MapPoint[]
         ) {
-          merged.set(
-            point.id,
-            point
-          );
+          merged.set(mapPointKey(point), point);
         }
 
         for (
@@ -1203,10 +1194,7 @@ function MapPageComponent() {
            * modification récente avant la
            * prochaine reconstruction du JSON.
            */
-          merged.set(
-            point.id,
-            point
-          );
+          merged.set(mapPointKey(point), point);
         }
 
         return Array.from(
@@ -3086,7 +3074,7 @@ function MapPageComponent() {
     if (appliedSearchTerm.trim()) return;
 
     if (!selectedId || points.length === 0) return;
-    const target = points.find(p => p.id === selectedId);
+    const target = points.find(p => mapPointMatchesSelection(p, selectedId));
     if (!target) return;
     const filter =
       primaryMapDirectoryFilterForPoint(
@@ -3954,8 +3942,8 @@ function MapPageComponent() {
   const listPoints = useMemo(() => {
     return [...effectiveFilteredPoints]
       .sort((a, b) => {
-        if (a.id === selectedId) return -1;
-        if (b.id === selectedId) return 1;
+        if (mapPointMatchesSelection(a, selectedId)) return -1;
+        if (mapPointMatchesSelection(b, selectedId)) return 1;
         const distA = Math.pow(a.latitude - mapCenter[0], 2) + Math.pow(a.longitude - mapCenter[1], 2);
         const distB = Math.pow(b.latitude - mapCenter[0], 2) + Math.pow(b.longitude - mapCenter[1], 2);
         return distA - distB;
@@ -4034,7 +4022,7 @@ function MapPageComponent() {
     const selected =
       filteredPoints.find(
         point =>
-          point.id === selectedId
+          mapPointMatchesSelection(point, selectedId)
       );
 
     if (selected) {
@@ -4064,8 +4052,7 @@ function MapPageComponent() {
       filteredPoints
         .filter(point => {
           if (
-            point.id ===
-            selectedId
+            mapPointMatchesSelection(point, selectedId)
           ) {
             return false;
           }
@@ -4170,7 +4157,7 @@ function MapPageComponent() {
     mapBounds,
   ]);
   const handleMarkerClick = useCallback((id: string) => {
-    const p = points.find(x => x.id === id);
+    const p = points.find(x => mapPointMatchesSelection(x, id));
     if (p) {
       setMapCenter([p.latitude, p.longitude]);
       setSelectionSource('marker');
@@ -4940,7 +4927,7 @@ function MapPageComponent() {
         );
 
         setSelectedId(
-          resolvedProfessional.id
+          mapPointKey(resolvedProfessional)
         );
 
         // RESULTAT PROFESSIONNEL FINAL
@@ -6135,7 +6122,7 @@ function MapPageComponent() {
           </div>
           <div ref={listScrollRef} className="flex-1 min-w-0 overflow-x-hidden overflow-y-auto pr-1 custom-scrollbar">
             {isDetailView && selectedId ? (
-              <SidebarDetailView dealershipId={selectedId} point={points.find(p => p.id === selectedId)} onBack={() => setIsDetailView(false)} />
+              <SidebarDetailView dealershipId={points.find(p => mapPointMatchesSelection(p, selectedId))?.id || ''} point={points.find(p => mapPointMatchesSelection(p, selectedId))} onBack={() => setIsDetailView(false)} />
             ) : (
               <div className="space-y-4">
                 {activeFilters.length === 0 &&
@@ -6186,12 +6173,12 @@ function MapPageComponent() {
                   )}
 
                 {listPoints.map(p => (
-                  <div key={p.id} ref={el => { cardRefs.current[p.id] = el; }}>
+                  <div key={mapPointKey(p)} ref={el => { cardRefs.current[mapPointKey(p)] = el; }}>
                     <DealershipCardItem
                       className="w-full min-w-0 max-w-full"
                       point={p}
-                      isSelected={p.id === selectedId}
-                      onClick={() => handleMarkerClick(p.id)}
+                      isSelected={mapPointMatchesSelection(p, selectedId)}
+                      onClick={() => handleMarkerClick(mapPointKey(p))}
                       onOpenDetails={(id) => { setSelectedId(id); setIsDetailView(true); }}
                     />
                   </div>
@@ -6385,7 +6372,7 @@ function MapPageComponent() {
               }}
             >
               {isDetailView && selectedId ? (
-                <SidebarDetailView dealershipId={selectedId} point={points.find(p => p.id === selectedId)} onBack={() => { setIsDetailView(false); setDrawerHeight('collapsed'); }} />
+                <SidebarDetailView dealershipId={points.find(p => mapPointMatchesSelection(p, selectedId))?.id || ''} point={points.find(p => mapPointMatchesSelection(p, selectedId))} onBack={() => { setIsDetailView(false); setDrawerHeight('collapsed'); }} />
               ) : (
                 <div className="space-y-4">
                   {activeFilters.length === 0 &&
@@ -6428,12 +6415,12 @@ function MapPageComponent() {
                   )}
 
                 {listPoints.map(p => (
-                    <div key={p.id} ref={el => { cardRefs.current[p.id] = el; }}>
+                    <div key={mapPointKey(p)} ref={el => { cardRefs.current[mapPointKey(p)] = el; }}>
                       <DealershipCardItem
                         className="w-full min-w-0 max-w-full"
                         point={p}
-                        isSelected={p.id === selectedId}
-                        onClick={() => handleMarkerClick(p.id)}
+                        isSelected={mapPointMatchesSelection(p, selectedId)}
+                        onClick={() => handleMarkerClick(mapPointKey(p))}
                         onOpenDetails={(id) => { setSelectedId(id); setIsDetailView(true); setDrawerHeight('full'); }}
                       />
                     </div>

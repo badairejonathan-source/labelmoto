@@ -150,3 +150,5 @@ export const sendFicheEtablissementEmail = onCall(
     return {success: true};
   }
 );
+
+export {motaroGoogleDaily} from './motaro-google-sync';

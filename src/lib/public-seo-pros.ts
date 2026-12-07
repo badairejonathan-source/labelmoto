@@ -24,6 +24,8 @@ const PUBLIC_SEO_PROS_URL =
   'https://storage.googleapis.com/studio-4801889514-40ebd.firebasestorage.app/public/seo-pros.json';
 
 let publicSeoProsPromise: Promise<PublicSeoPro[]> | null = null;
+let publicSeoProsExpiresAt = 0;
+const PUBLIC_INDEX_TTL_MS = 30_000;
 
 function collectionFromSection(
   section: string
@@ -36,9 +38,7 @@ function collectionFromSection(
 }
 
 async function fetchSeoPros(): Promise<PublicSeoPro[]> {
-  const response = await fetch(PUBLIC_SEO_PROS_URL, {
-    cache: 'force-cache',
-  });
+  const response = await fetch(PUBLIC_SEO_PROS_URL, { cache: 'no-cache' });
 
   if (!response.ok) {
     throw new Error(
@@ -107,7 +107,7 @@ async function fallbackFromMapPoints(): Promise<PublicSeoPro[]> {
 
   return points.map(point => ({
     id: point.id,
-    collection: collectionFromSection(point.appSection),
+    collection: point.sourceCollection || collectionFromSection(point.appSection),
     title: point.title,
     slug: point.slug,
     address: point.address,
@@ -118,8 +118,8 @@ async function fallbackFromMapPoints(): Promise<PublicSeoPro[]> {
         : Number(point.rating),
     reviewCount: null,
     brands: point.brands,
-    departement: '',
-    country: '',
+    departement: point.departement || '',
+    country: point.country || '',
     appSection: point.appSection,
     latitude: point.latitude,
     longitude: point.longitude,
@@ -128,7 +128,8 @@ async function fallbackFromMapPoints(): Promise<PublicSeoPro[]> {
 }
 
 export function loadPublicSeoPros(): Promise<PublicSeoPro[]> {
-  if (!publicSeoProsPromise) {
+  if (!publicSeoProsPromise || Date.now() >= publicSeoProsExpiresAt) {
+    publicSeoProsExpiresAt = Date.now() + PUBLIC_INDEX_TTL_MS;
     publicSeoProsPromise = fetchSeoPros()
       .catch(() => fallbackFromMapPoints())
       .then(pros =>
@@ -140,6 +141,7 @@ export function loadPublicSeoPros(): Promise<PublicSeoPro[]> {
       )
       .catch(error => {
         publicSeoProsPromise = null;
+        publicSeoProsExpiresAt = 0;
         throw error;
       });
   }

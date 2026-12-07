@@ -53,6 +53,13 @@ const nextConfig: NextConfig = {
       { source: '/arrondissements/:path*', destination: 'https://storage.googleapis.com/studio-4801889514-40ebd.firebasestorage.app/public/arrondissements/:path*' },
     ];
   },
+  async redirects() {
+    return [
+      { source: '/marque/dafy-moto', destination: '/marque/dafy', permanent: true },
+    ];
+  },
+
+
   async headers() {
     return [
       // Cache long sur assets statiques Next.js

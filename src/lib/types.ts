@@ -1,6 +1,9 @@
 
 export interface MapPoint {
+  departement?: string;
+  country?: string;
   id: string;
+  sourceCollection?: 'concessions' | 'associations' | 'relais' | 'creators';
   latitude: number;
   longitude: number;
   category: string;
@@ -8,9 +11,23 @@ export interface MapPoint {
   title: string;
   slug?: string;
   geohash?: string;
+  locationMode?: 'physical' | 'city';
   imgUrl?: string;
   rating?: string | number;
   brands?: string[];
+}
+
+export function mapPointKey(point: MapPoint): string {
+  const collection = point.sourceCollection || (
+    point.appSection === 'association' ? 'associations' :
+    point.appSection === 'relais' ? 'relais' :
+    point.appSection === 'creator' ? 'creators' : 'concessions'
+  );
+  return `${collection}/${point.id}`;
+}
+
+export function mapPointMatchesSelection(point: MapPoint, selection: string | null): boolean {
+  return Boolean(selection && (mapPointKey(point) === selection || point.id === selection));
 }
 
 export interface Dealership {
@@ -25,6 +42,7 @@ export interface Dealership {
   description?: string;
   departement?: string;
   city?: string;
+  locationMode?: 'physical' | 'city';
   phoneNumber: string;
   pnoneNumber?: string;
   email: string;

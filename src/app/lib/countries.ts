@@ -12,6 +12,22 @@ export interface CountryData {
 
 export const COUNTRIES: CountryData[] = [
   {
+    slug: 'espagne', name: 'Espagne', code: 'ES',
+    metaTitle: 'Garages moto et concessionnaires en Espagne | LabelMoto',
+    metaDescription: 'Retrouvez les professionnels moto référencés en Espagne, leurs activités et leurs coordonnées sur LabelMoto.',
+    h1: 'Garages moto et professionnels en Espagne',
+    intro: ['Retrouvez les ateliers, concessions et autres professionnels moto référencés en Espagne. Consultez chaque fiche pour vérifier les services, les horaires et les coordonnées.'],
+    faq: [{ q: 'Comment trouver un professionnel moto en Espagne ?', a: 'Consultez les fiches ci-dessous ou recherchez une adresse sur la carte interactive LabelMoto.' }],
+  },
+  {
+    slug: 'italie', name: 'Italie', code: 'IT',
+    metaTitle: 'Garages moto et concessionnaires en Italie | LabelMoto',
+    metaDescription: 'Retrouvez les professionnels moto référencés en Italie, leurs activités et leurs coordonnées sur LabelMoto.',
+    h1: 'Garages moto et professionnels en Italie',
+    intro: ['Retrouvez les ateliers, concessions et autres professionnels moto référencés en Italie. Consultez chaque fiche pour vérifier les services, les horaires et les coordonnées.'],
+    faq: [{ q: 'Comment trouver un professionnel moto en Italie ?', a: 'Consultez les fiches ci-dessous ou recherchez une adresse sur la carte interactive LabelMoto.' }],
+  },
+  {
     slug: 'belgique',
     name: 'Belgique',
     code: 'BE',

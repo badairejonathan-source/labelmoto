@@ -1,0 +1,8 @@
+export const METRICS = [['stats_vues','Vues'],['stats_tel','Téléphone'],['stats_web','Site web'],['stats_itineraire','Itinéraires'],['stats_instagram','Instagram'],['stats_facebook','Facebook'],['stats_email','E-mail']] as const;
+export type MonthStats = { month:string; exists:boolean; values:(number|null)[] };
+export function validTarget(collection:string,id:string,month:string) {return ['concessions','associations','relais','creators'].includes(collection)&&!!id.trim()&&id.length<=200&&!id.includes('/')&&id!=='.'&&id!=='..'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(month);}
+export function monthsEnding(month:string) {const [y,m]=month.split('-').map(Number);return Array.from({length:6},(_,i)=>{const d=new Date(Date.UTC(y,m-1-i,1));return `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}`;});}
+export function readMetrics(month:string,data:Record<string,unknown>|undefined):MonthStats {return {month,exists:!!data,values:METRICS.map(([k])=>{const n=data?.[k];return typeof n==='number'&&Number.isSafeInteger(n)&&n>=0?n:null;})};}
+const str=(v:unknown)=>typeof v==='string'?v.trim():'';
+export function readContacts(data:Record<string,unknown>|undefined) {if(!data)return null;const emails=[str(data.email),...(Array.isArray(data.emails)?data.emails.map(str):[])].filter(v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));return {emails:Array.from(new Map(emails.map(v=>[v.toLowerCase(),v])).values()),facebook:str(data.facebookUrl),instagram:str(data.instagramUrl),claimed:typeof data.isClaimed==='boolean'?data.isClaimed:null};}
+export function safeWeb(s:string){try{const u=new URL(s);return ['http:','https:'].includes(u.protocol)?u.href:null;}catch{return null;}}
