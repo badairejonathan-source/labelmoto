@@ -1,4 +1,3 @@
-import { loadPublicMapPoints } from '@/lib/public-map-points';
 
 export interface PublicSeoPro {
   id: string;
@@ -102,36 +101,10 @@ async function fetchSeoPros(): Promise<PublicSeoPro[]> {
   }));
 }
 
-async function fallbackFromMapPoints(): Promise<PublicSeoPro[]> {
-  const points = await loadPublicMapPoints();
-
-  return points.map(point => ({
-    id: point.id,
-    collection: point.sourceCollection || collectionFromSection(point.appSection),
-    title: point.title,
-    slug: point.slug,
-    address: point.address,
-    category: point.category,
-    rating:
-      point.rating === null
-        ? null
-        : Number(point.rating),
-    reviewCount: null,
-    brands: point.brands,
-    departement: point.departement || '',
-    country: point.country || '',
-    appSection: point.appSection,
-    latitude: point.latitude,
-    longitude: point.longitude,
-    isMultibrand: point.brands.length >= 2,
-  }));
-}
-
 export function loadPublicSeoPros(): Promise<PublicSeoPro[]> {
   if (!publicSeoProsPromise || Date.now() >= publicSeoProsExpiresAt) {
     publicSeoProsExpiresAt = Date.now() + PUBLIC_INDEX_TTL_MS;
     publicSeoProsPromise = fetchSeoPros()
-      .catch(() => fallbackFromMapPoints())
       .then(pros =>
         pros
           .filter(pro => pro.id && pro.collection)

@@ -8,11 +8,18 @@ import { cn } from '@/lib/utils';
 interface Model {
   id: string;
   label: string;
+  category?: string;
 }
 
 interface BrandData {
   name: string;
   models: Model[];
+}
+
+type VehicleType = 'moto' | 'scooter';
+
+function modelVehicleType(model: Model): VehicleType {
+  return /scooter/i.test(model.category || '') ? 'scooter' : 'moto';
 }
 
 interface EntretienCatalogProps {
@@ -21,6 +28,7 @@ interface EntretienCatalogProps {
 
 export default function EntretienCatalog({ brandsData }: EntretienCatalogProps) {
   const [expandedBrands, setExpandedBrands] = useState<string[]>([]);
+  const [vehicleFilters, setVehicleFilters] = useState<Record<string, VehicleType>>({});
 
   const returnStateStorageKey =
     'labelmoto:entretien:return-state:v1';
@@ -49,6 +57,7 @@ export default function EntretienCatalog({ brandsData }: EntretienCatalogProps) 
         JSON.parse(rawState) as {
           expandedBrands?: unknown;
           scrollY?: unknown;
+          vehicleFilters?: unknown;
         };
 
       if (
@@ -69,6 +78,17 @@ export default function EntretienCatalog({ brandsData }: EntretienCatalogProps) 
         setExpandedBrands(
           validBrands
         );
+      }
+
+      if (parsed.vehicleFilters && typeof parsed.vehicleFilters === 'object' && !Array.isArray(parsed.vehicleFilters)) {
+        const validFilters: Record<string, VehicleType> = {};
+        for (const brand of brandsData) {
+          const type = (parsed.vehicleFilters as Record<string, unknown>)[brand.name];
+          if (type === 'moto' || type === 'scooter') {
+            validFilters[brand.name] = type;
+          }
+        }
+        setVehicleFilters(validFilters);
       }
 
       const savedScrollY =
@@ -119,6 +139,13 @@ export default function EntretienCatalog({ brandsData }: EntretienCatalogProps) 
     <div className="space-y-4">
       {brandsData.map((brand) => {
         const isExpanded = expandedBrands.includes(brand.name);
+        const hasMotos = brand.models.some(model => modelVehicleType(model) === 'moto');
+        const hasScooters = brand.models.some(model => modelVehicleType(model) === 'scooter');
+        const isMixed = hasMotos && hasScooters;
+        const activeType = vehicleFilters[brand.name] ?? 'moto';
+        const visibleModels = isMixed
+          ? brand.models.filter(model => modelVehicleType(model) === activeType)
+          : brand.models;
         return (
           <section
             key={brand.name}
@@ -166,14 +193,30 @@ export default function EntretienCatalog({ brandsData }: EntretienCatalogProps) 
 
             {isExpanded && (
               <div className="p-6 pt-0 animate-in fade-in slide-in-from-top-2 duration-300">
+                {isMixed && (
+                  <div className="mx-auto mb-4 mt-4 grid w-full max-w-[320px] grid-cols-2 gap-1 rounded-xl bg-[#ededed] p-1" role="group" aria-label={`Type de v├⌐hicule ${brand.name}`}>
+                    {(['moto', 'scooter'] as const).map(type => (
+                      <button
+                        type="button"
+                        key={type}
+                        aria-pressed={activeType === type}
+                        onClick={() => setVehicleFilters(current => ({ ...current, [brand.name]: type }))}
+                        className={cn('min-h-11 rounded-[9px] px-3 text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand', activeType === type ? 'bg-brand text-white shadow-sm' : 'text-[#4b4b4b] hover:bg-white/80')}
+                      >
+                        {type === 'moto' ? 'Motos' : 'Scooters'}
+                      </button>
+                    ))}
+                  </div>
+                )}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
-                  {brand.models.map((model) => (
+                  {visibleModels.map(model => (
+                    <div key={model.id} className="contents">
                     <Link
-                      key={model.id}
                       href={`/fiches/${model.id}`}
                       onClick={() => {
                         const returnState = {
                           expandedBrands,
+                          vehicleFilters: { ...vehicleFilters, [brand.name]: modelVehicleType(model) },
                           scrollY: window.scrollY,
                         };
 
@@ -209,6 +252,7 @@ export default function EntretienCatalog({ brandsData }: EntretienCatalogProps) 
                       </span>
                       <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-brand" />
                     </Link>
+                    </div>
                   ))}
                 </div>
               </div>
@@ -216,6 +260,27 @@ export default function EntretienCatalog({ brandsData }: EntretienCatalogProps) 
           </section>
         );
       })}
+      {/* CTA en fin de liste mobile, identique au lien desktop. */}
+        {process.env.NODE_ENV === "development" && (
+<Link
+          href="/entretien/consommables"
+          aria-label="Voir tous les consommables moto"
+          className="group block rounded-2xl border border-brand/25 bg-[#fff9f5] px-5 py-5 text-left shadow-sm transition-colors hover:bg-[#fff1e7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        >
+          <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-brand">
+            Consommables moto
+          </span>
+          <span className="mt-1 block text-base font-bold text-[#151515]">
+            Voir tous les consommables
+          </span>
+          <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
+            Filtres, bougies, plaquettes et entretien : choisissez votre moto.
+          </span>
+          <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand">
+            Accéder au catalogue <span aria-hidden="true">→</span>
+          </span>
+        </Link>
+)}
     </div>
   );
 }

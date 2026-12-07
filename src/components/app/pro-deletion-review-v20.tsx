@@ -141,8 +141,8 @@ export default function ProDeletionReviewV20({ title, collection, id, report, lo
             <input type="checkbox" checked={consentReads} onChange={e => setConsentReads(e.target.checked)} className="mt-0.5" />
             <span>J'autorise les lectures Firebase du pré-audit, susceptibles d'être facturées.</span>
           </label>
-          <Button type="button" variant="outline" className="w-full" disabled={!consentReads || loading} onClick={onPreview}>
-            {loading ? 'Contrôle en cours…' : report ? 'Actualiser le pré-audit' : 'Lancer le pré-audit'}
+          <Button type="button" variant="outline" className="w-full" disabled={true} onClick={onPreview}>
+            {loading ? 'Contrôle en cours…' : report ? 'Actualiser le pré-audit' : 'Pré-audit complet non inclus dans cette publication'}
           </Button>
           {error && <p role="alert" className="text-red-700 text-xs font-semibold">{error}</p>}
           {!report && !loading && <p className="text-xs text-muted-foreground">Aucun pré-audit affiché. Cela ne signifie pas qu'il n'y a aucune donnée associée.</p>}

@@ -173,7 +173,7 @@ export function sharedInIndexes(indexArrays:unknown[],items:MediaItem[]):boolean
   }
   return false;
 }
-/** 
+/**
  * Sauvegarde binaire privée : PAS de token download dans les métadonnées copie.
  * En cas d'échec après une première écriture, le verrou doit imposer review_required.
  */

@@ -114,6 +114,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/map',
     '/entretien',
     '/info',
+    '/info/entretien-moto-10-verifications',
     '/selection',
     '/terms',
     '/privacy',

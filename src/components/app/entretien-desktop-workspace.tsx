@@ -20,19 +20,26 @@ import {
 import LabelMotoLogo from '@/components/app/logo';
 import UserMenu from '@/components/app/user-menu';
 import EntretienRoadBackdrop from '@/components/app/entretien-road-backdrop';
+import { LabelMotoRoadHeaderEntry } from '@/components/app/labelmoto-road-finishes';
 import { useUser } from '@/firebase/client';
-import Footer from '@/components/app/footer';
 import FicheClient from '@/components/app/fiche-client';
 
 type SheetModel = {
   id: string;
   label: string;
+  category?: string;
 };
 
 type BrandGroup = {
   name: string;
   models: SheetModel[];
 };
+
+type VehicleType = 'moto' | 'scooter';
+
+function modelVehicleType(model: SheetModel): VehicleType {
+  return /scooter/i.test(model.category || '') ? 'scooter' : 'moto';
+}
 
 type Props = {
   catalog: BrandGroup[];
@@ -63,6 +70,8 @@ export default function EntretienDesktopWorkspace({
     setQuery,
   ] =
     useState('');
+
+  const [vehicleFilters, setVehicleFilters] = useState<Record<string, VehicleType>>({});
 
   const [
     openedBrand,
@@ -207,6 +216,8 @@ export default function EntretienDesktopWorkspace({
       setFrameHeight(
         1200
       );
+
+      setVehicleFilters(current => ({ ...current, [brand]: modelVehicleType(model) }));
 
       setSelectedSheet({
         id: model.id,
@@ -738,14 +749,13 @@ const closeSheet =
   return (
     <div
       className="
-        fixed
-        inset-0
+        relative
         z-[1900]
         hidden
         overflow-hidden
         bg-[#fbfcfc]
         lg:block
-          min-h-screen
+        min-h-screen
         "
     >
       {/* ==================================================
@@ -760,7 +770,7 @@ const closeSheet =
           inset-0
           z-0
           overflow-hidden
-          opacity-[0.34]
+          opacity-[1]
         "
       >
         <EntretienRoadBackdrop />
@@ -783,6 +793,7 @@ const closeSheet =
           backdrop-blur-xl
         "
       >
+        <LabelMotoRoadHeaderEntry />
         <div
           className="
             flex
@@ -908,7 +919,7 @@ const closeSheet =
           w-[394px]
           flex-col
           overflow-hidden
-          bg-transparent
+          bg-[#fbfcfc]
           pr-5
           sticky
           top-[104px]
@@ -1054,6 +1065,15 @@ const closeSheet =
                 const isOpen =
                   openedBrand ===
                   group.name;
+                const hasMotos = group.models.some(model => modelVehicleType(model) === 'moto');
+                const hasScooters = group.models.some(model => modelVehicleType(model) === 'scooter');
+                const isMixed = hasMotos && hasScooters;
+                const selectedModel = group.models.find(model => model.id === selectedSheet?.id);
+                const activeType = vehicleFilters[group.name] ?? (selectedModel ? modelVehicleType(selectedModel) : 'moto');
+                // Une recherche ne doit jamais masquer un mod├¿le ├á cause du s├⌐lecteur.
+                const visibleModels = isMixed && !query.trim()
+                  ? group.models.filter(model => modelVehicleType(model) === activeType)
+                  : group.models;
 
                 return (
                   <div
@@ -1150,18 +1170,27 @@ const closeSheet =
                           py-2
                         "
                       >
-                        {group.models.map(
-                          model => {
-                            const active =
-                              selectedSheet
-                                ?.id ===
-                              model.id;
-
-                            return (
+                        {isMixed && !query.trim() && (
+                          <div className="mx-2 mb-3 mt-1 grid grid-cols-2 gap-1 rounded-xl bg-[#ededed] p-1" role="group" aria-label={`Type de v├⌐hicule ${group.name}`}>
+                            {(['moto', 'scooter'] as const).map(type => (
                               <button
-                                key={
-                                  model.id
-                                }
+                                key={type}
+                                type="button"
+                                aria-pressed={activeType === type}
+                                onClick={() => setVehicleFilters(current => ({ ...current, [group.name]: type }))}
+                                className={`min-h-10 rounded-[9px] px-2 text-xs font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${activeType === type ? 'bg-brand text-white shadow-sm' : 'text-[#4b4b4b] hover:bg-white/80'}`}
+                              >
+                                {type === 'moto' ? 'Motos' : 'Scooters'}
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                        {visibleModels.map(
+                          model => {
+                            const active = selectedSheet?.id === model.id;
+                            return (
+                              <React.Fragment key={model.id}>
+                              <button
                                 type="button"
                                 onClick={() =>
                                   openSheet(
@@ -1214,6 +1243,7 @@ const closeSheet =
                                   "
                                 />
                               </button>
+                              </React.Fragment>
                             );
                           }
                         )}
@@ -1223,6 +1253,19 @@ const closeSheet =
                 );
               }
             )}
+            {/* Catalogue documentaire : avertissements de compatibilite conserves. */}
+              {process.env.NODE_ENV === "development" && (
+<a
+                href="/entretien/consommables"
+                aria-label="Voir tous les consommables moto"
+                className="group block rounded-[18px] border border-brand/25 bg-[#fff9f5] px-4 py-4 text-left shadow-[0_3px_14px_rgba(0,0,0,0.02)] transition-colors hover:bg-[#fff1e7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              >
+                <span className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-brand">Consommables moto</span>
+                <span className="mt-1 block text-[14px] font-bold text-[#151515]">Voir tous les consommables</span>
+                <span className="mt-1 block text-[12px] leading-relaxed text-muted-foreground">Filtres, bougies, plaquettes et entretien : choisissez votre moto.</span>
+                <span className="mt-3 inline-flex items-center gap-1 text-[12px] font-semibold text-brand">Acceder au catalogue <span aria-hidden="true">→</span></span>
+              </a>
+)}
           </div>
         </div>
       </aside>
@@ -1245,7 +1288,7 @@ const closeSheet =
           min-w-0
           w-full
           overflow-y-auto
-          overscroll-contain
+          overscroll-auto
           bg-transparent
           pb-16
           pr-2
@@ -1388,6 +1431,17 @@ const closeSheet =
                 .entretien-desktop-article td {
                   font-weight: 400 !important;
                 }
+
+                /* LABELMOTO V3.17 : surface de lecture uniforme et douce.
+                   Les petits caches individuels causaient les lignes fragmentees. */
+                /* LABELMOTO V3.19.8 : fond article transparent, halo typographique conserve. */
+                .entretien-desktop-article {
+                  position: relative;
+                  background-color: transparent;
+                }
+                .entretien-desktop-article .border-dashed {
+                  background-color: #f8f3ef !important;
+                }
               `}</style>
 
               <div className="entretien-desktop-article">
@@ -1401,20 +1455,6 @@ const closeSheet =
                   </main>
       </div>
 
-{/* ===============================================
-          FOOTER DESKTOP
-      ================================================ */}
-
-      <div
-        className="
-          mt-20
-          border-t
-          border-black/[0.06]
-          bg-white
-        "
-      >
-        <Footer />
-      </div>
     </div>
   );
 }

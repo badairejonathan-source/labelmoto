@@ -1,6 +1,9 @@
 'use client';
 import { DEPARTMENTS } from '@/app/lib/departments';
 
+import MapSidebarRoads from '@/components/app/map-sidebar-roads';
+import { LabelMotoRoadHeaderEntry } from '@/components/app/labelmoto-road-finishes';
+import MapDesktopSerpentine from '@/components/app/map-desktop-serpentine';
 import React, { useState, useEffect, useMemo, Suspense, useRef, useCallback } from 'react';
 import dynamic from 'next/dynamic';
 import { Button } from '@/components/ui/button';
@@ -5527,8 +5530,11 @@ function MapPageComponent() {
 
   return (
     <div className="relative w-full h-screen [height:100dvh] overflow-hidden bg-[#f7f7f5]">
+      {/* LABELMOTO_MAP_SKETCH_SERPENTINE_20261110 : tracé continu derrière la liste desktop. */}
+      {isViewportReady && !isMobile && <MapDesktopSerpentine />}
       {isViewportReady && !isMobile && (
         <header className="absolute inset-x-0 top-0 z-[1600] h-[80px] border-b border-black/[0.06] bg-white/95 backdrop-blur-xl">
+          <LabelMotoRoadHeaderEntry />
           <div className="flex h-full items-center px-8">
             <div className="flex w-[410px] shrink-0 items-center">
               <LabelMotoLogo
@@ -6120,7 +6126,7 @@ function MapPageComponent() {
             <div className="shrink-0"><LabelMotoLogo noBubble className="w-32 md:w-40 px-0 shadow-none border-none bg-transparent" /></div>
             <div className="shrink-0"><UserMenu /></div>
           </div>
-          <div ref={listScrollRef} className="flex-1 min-w-0 overflow-x-hidden overflow-y-auto pr-1 custom-scrollbar">
+          <div ref={listScrollRef} className="relative z-[1] flex-1 min-w-0 overflow-x-hidden overflow-y-auto pr-1 custom-scrollbar">
             {isDetailView && selectedId ? (
               <SidebarDetailView dealershipId={points.find(p => mapPointMatchesSelection(p, selectedId))?.id || ''} point={points.find(p => mapPointMatchesSelection(p, selectedId))} onBack={() => setIsDetailView(false)} />
             ) : (
@@ -6179,7 +6185,7 @@ function MapPageComponent() {
                       point={p}
                       isSelected={mapPointMatchesSelection(p, selectedId)}
                       onClick={() => handleMarkerClick(mapPointKey(p))}
-                      onOpenDetails={(id) => { setSelectedId(id); setIsDetailView(true); }}
+                      onOpenDetails={() => { setSelectedId(mapPointKey(p)); setIsDetailView(true); }}
                     />
                   </div>
                 ))}
@@ -6287,67 +6293,8 @@ function MapPageComponent() {
               false;
           }}
         >
-          {/* LABELMOTO DRAWER ROUTE BACKDROP */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 430 733"
-            preserveAspectRatio="none"
-            className="
-              pointer-events-none
-              absolute
-              inset-y-0
-              left-[8%]
-              z-0
-              h-full
-              w-[104%]
-            "
-          >
-            {/* halo blanc comme sur la homepage */}
-            <path
-              d="
-                M354 8
-                C365 102 290 111 313 195
-                C343 294 415 338 389 446
-                C369 528 285 549 210 566
-                C125 584 68 637 75 733
-              "
-              fill="none"
-              stroke="white"
-              strokeWidth="7"
-              strokeLinecap="round"
-              strokeOpacity="0.72"
-            />
-
-            {/* route orange LabelMoto */}
-            <path
-              d="
-                M354 8
-                C365 102 290 111 313 195
-                C343 294 415 338 389 446
-                C369 528 285 549 210 566
-                C125 584 68 637 75 733
-              "
-              fill="none"
-              stroke="#e75b00"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeOpacity="0.21"
-            />
-
-            {/* petite ligne secondaire légère */}
-            <path
-              d="
-                M430 132
-                C355 118 306 142 260 177
-                C218 209 175 219 126 207
-              "
-              fill="none"
-              stroke="#edf1f3"
-              strokeWidth="1"
-              strokeLinecap="round"
-              strokeOpacity="0.55"
-            />
-          </svg>
+          {/* LABELMOTO_MAP_ROAD_PAIR_20261110 */}
+          <MapSidebarRoads mobile />
 
           <div className="relative z-[1] h-full flex flex-col">
             <div className="shrink-0 flex justify-center pt-2.5 pb-1">
@@ -6421,7 +6368,7 @@ function MapPageComponent() {
                         point={p}
                         isSelected={mapPointMatchesSelection(p, selectedId)}
                         onClick={() => handleMarkerClick(mapPointKey(p))}
-                        onOpenDetails={(id) => { setSelectedId(id); setIsDetailView(true); setDrawerHeight('full'); }}
+                        onOpenDetails={() => { setSelectedId(mapPointKey(p)); setIsDetailView(true); setDrawerHeight('full'); }}
                       />
                     </div>
                   ))}

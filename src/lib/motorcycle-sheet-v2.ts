@@ -130,6 +130,7 @@ export interface MotorcycleMaintenanceDetail {
   title: string;
   summary: string;
   rows: MotorcycleMaintenanceRow[];
+  observed_price?: string;
   note?: string;
 }
 

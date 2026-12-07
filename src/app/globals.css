@@ -116,3 +116,171 @@
   text-align: center;
   line-height: 1.2;
 }
+
+/* LABELMOTO_ROAD_SURFACES_UNIFIED_V1
+ * Les deux chemins SVG sont conserves. La lisibilite est geree par des
+ * surfaces reelles (tableaux/cartes) et un halo de glyphes (textes libres).
+ * Aucun calque opaque de pleine page n'est ajoute. */
+
+/* Contextes de lecture. La variable est heritee par les titres et le texte. */
+[data-labelmoto-home-halo="true"],
+[data-labelmoto-home-pro-halo="true"] {
+  --lm-road-text-surface: #ffffff;
+}
+.entretien-desktop-article,
+.guides-desktop-article,
+[data-labelmoto-road-halo="info"],
+[data-labelmoto-mobile-road],
+[data-labelmoto-mobile-road-footer="true"] {
+  --lm-road-text-surface: #fbfcfc;
+}
+
+/* On reprend la teinte du support le plus proche, sans blanc force. */
+:is(.entretien-desktop-article, .guides-desktop-article,
+    [data-labelmoto-road-halo="info"], [data-labelmoto-home-halo="true"],
+    [data-labelmoto-home-pro-halo="true"], [data-labelmoto-mobile-road],
+    [data-labelmoto-mobile-road-footer="true"])
+  :is([class*="bg-muted"], [class*="bg-zinc-"], [class*="bg-gray-"],
+      [class*="bg-slate-"], [class*="bg-[#f1f"], [class*="bg-[#f3f"]) {
+  --lm-road-text-surface: #f1f3f5;
+}
+:is(.entretien-desktop-article, .guides-desktop-article,
+    [data-labelmoto-road-halo="info"], [data-labelmoto-home-halo="true"],
+    [data-labelmoto-home-pro-halo="true"], [data-labelmoto-mobile-road],
+    [data-labelmoto-mobile-road-footer="true"])
+  :is([class*="bg-brand/5"], [class*="bg-[#f8f3ef]"],
+      [class*="bg-[#faf8f5]"], [class*="bg-[#f8f7f5]"]) {
+  --lm-road-text-surface: #f8f3ef;
+}
+:is(.entretien-desktop-article, .guides-desktop-article,
+    [data-labelmoto-road-halo="info"], [data-labelmoto-home-halo="true"],
+    [data-labelmoto-home-pro-halo="true"], [data-labelmoto-mobile-road])
+  :is([class*="bg-white"], [class*="bg-card"]) {
+  --lm-road-text-surface: #ffffff;
+}
+
+/* Le halo suit seulement le contour des lettres. Ni panneau, ni rectangle.
+   Le fond explicite des cartes existantes ne doit pas etre supprime. */
+@media (min-width: 1024px) {
+  [data-labelmoto-home-halo="true"] {
+    isolation: isolate;
+  }
+  [data-labelmoto-home-halo="true"] svg[data-labelmoto-home-road-segment] {
+    z-index: 0;
+  }
+  [data-labelmoto-home-halo="true"] > div.relative.z-10 {
+    z-index: 10;
+  }
+}
+
+:is(.entretien-desktop-article, .guides-desktop-article,
+    [data-labelmoto-road-halo="info"], [data-labelmoto-home-halo="true"],
+    [data-labelmoto-home-pro-halo="true"], [data-labelmoto-mobile-road],
+    [data-labelmoto-mobile-road-footer="true"])
+  :is(h1, h2, h3, h4, h5, h6, p, li, dt, dd, blockquote,
+      nav a, nav span, small, summary) {
+  text-shadow:
+    -2.4px 0 var(--lm-road-text-surface),
+    2.4px 0 var(--lm-road-text-surface),
+    0 -2.4px var(--lm-road-text-surface),
+    0 2.4px var(--lm-road-text-surface),
+    0 0 5px var(--lm-road-text-surface);
+}
+
+:is(.entretien-desktop-article, .guides-desktop-article,
+    [data-labelmoto-road-halo="info"], [data-labelmoto-home-halo="true"],
+    [data-labelmoto-home-pro-halo="true"], [data-labelmoto-mobile-road])
+  :is(h1, h2, h3, h4, h5, h6) {
+  -webkit-text-stroke: 1.5px var(--lm-road-text-surface);
+  paint-order: stroke fill;
+}
+
+/* Leurs fonds restent opaques uniquement sur la zone qu'ils occupent.
+   La route continue derriere eux et reapparait immediatement sur les cotes. */
+:is(.entretien-desktop-article, .guides-desktop-article,
+    [data-labelmoto-mobile-road])
+  :is([data-labelmoto-table-surface="true"],
+      div.my-6:has(> .overflow-x-auto > table)) {
+  position: relative;
+  isolation: isolate;
+  z-index: 5;
+  background-color: #fbfcfc;
+}
+:is(.entretien-desktop-article, .guides-desktop-article,
+    [data-labelmoto-mobile-road]) table {
+  position: relative;
+  background-color: var(--lm-road-text-surface, #fbfcfc);
+}
+:is(.entretien-desktop-article, .guides-desktop-article,
+    [data-labelmoto-mobile-road]) table :is(th, td) {
+  background-color: var(--lm-road-text-surface, #fbfcfc);
+}
+
+/* Carte de conclusion : l'ancien bg-brand/5 translucide laissait passer le trait. */
+[data-labelmoto-mobile-road] [data-labelmoto-conclusion-surface="true"] {
+  position: relative;
+  isolation: isolate;
+  background-color: #f8f3ef;
+  --lm-road-text-surface: #f8f3ef;
+}
+
+/* Les fonds des boutons et les illustrations doivent rester intacts. */
+:is([data-labelmoto-home-halo="true"], [data-labelmoto-home-pro-halo="true"],
+    .entretien-desktop-article, .guides-desktop-article)
+  :is(button, [class*="bg-brand"], [class*="bg-orange"]) :is(span, small) {
+  text-shadow: none;
+  -webkit-text-stroke: 0;
+}
+
+/* LABELMOTO_BREADCRUMB_MOBILE_FICHE_ROAD_20261106: protection des lettres, sans bande opaque. */
+[data-labelmoto-breadcrumb-halo="true"] {
+  position: relative;
+  z-index: 20;
+  --lm-breadcrumb-surface: #fbfcfc;
+}
+[data-labelmoto-breadcrumb-halo="true"] :is(a, span) {
+  -webkit-text-stroke: 2.3px var(--lm-breadcrumb-surface);
+  paint-order: stroke fill;
+  text-shadow: 0 0 3px var(--lm-breadcrumb-surface), 0 0 6px var(--lm-breadcrumb-surface);
+}
+
+/* LABELMOTO_BREADCRUMB_READABILITY_20261109
+   Protection locale des caracteres uniquement; couleur adaptee au fond clair de lecture. */
+[data-labelmoto-breadcrumb-halo="true"] {
+  --lm-breadcrumb-surface: #fbfcfc;
+  position: relative;
+  z-index: 30;
+  isolation: isolate;
+}
+[data-labelmoto-breadcrumb-halo="true"] :is(a, span) {
+  position: relative;
+  z-index: 1;
+  -webkit-text-stroke: 3.4px var(--lm-breadcrumb-surface) !important;
+  paint-order: stroke fill;
+  text-shadow: 0 0 4px var(--lm-breadcrumb-surface), 0 0 7px var(--lm-breadcrumb-surface) !important;
+}
+
+/* LABELMOTO_GUIDES_FOOTER_VISIBILITE_CIBLEE_20261109 */
+/* Le fond des articles Guides n'efface plus 97% de la courbe mobile.
+   Le halo reste exclusivement typographique, sans cache de page entier. */
+@media (max-width: 1023px) {
+  .guides-desktop-article {
+    --lm-road-text-surface: #fbfcfc;
+    --lm-road-halo-surface: #fbfcfc;
+  }
+  .guides-desktop-article :is(h1,h2,h3,h4,h5,h6,p,li,blockquote,nav a,nav span) {
+    text-shadow: -2.2px 0 #fbfcfc, 2.2px 0 #fbfcfc,
+                 0 -2.2px #fbfcfc, 0 2.2px #fbfcfc,
+                 0 0 4px #fbfcfc !important;
+  }
+  /* Le footer est gris tres clair : aucune bande opaque, uniquement les lettres. */
+  footer[data-labelmoto-mobile-road-footer="true"] {
+    --lm-road-text-surface: #f7f8f9;
+    --lm-road-halo-surface: #f7f8f9;
+  }
+  footer[data-labelmoto-mobile-road-footer="true"] :is(h1,h2,h3,h4,p,li,small,summary,a) {
+    text-shadow: -2.2px 0 #f7f8f9, 2.2px 0 #f7f8f9,
+                 0 -2.2px #f7f8f9, 0 2.2px #f7f8f9,
+                 0 0 4px #f7f8f9 !important;
+  }
+}

@@ -5,6 +5,7 @@ import { getAdminApp, getAdminAuth, getAdminFirestore } from '@/lib/firebase-adm
 import { isServerAdmin } from '@/lib/server-admin-permissions';
 import { withSharedIndexLock } from '@/lib/pro-index-coordination-v23';
 import { preparePublicIndexUpsert, validIndexTarget } from '@/lib/pro-public-index-upsert';
+import { verifyAnonymousIndexRead } from '@/lib/pro-public-index-verification';
 
 export const runtime = 'nodejs';
 const BUCKET = 'studio-4801889514-40ebd.firebasestorage.app';
@@ -71,17 +72,32 @@ export async function POST(request: NextRequest) {
       const outputs = [Buffer.from(JSON.stringify(transformed.points)), Buffer.from(JSON.stringify(transformed.seo))];
       if (outputs.some(x => x.length > MAX_BYTES)) throw Error('INDEX_SYNC_OUTPUT_TOO_LARGE');
 
-      // Sauvegardes privées AVANT d'écraser un seul octet public.
-      // Le préfixe admin-index-sync-backups n'est pas servi par l'annuaire.
+      // Sauvegardes privées, créées à partir des octets contrôlés.
+      // Un original manquant, divergent ou déjà sauvegardé bloque l'opération.
+      // Le marqueur persistant interdit toute nouvelle écriture si une étape échoue.
       await guard.markWriteStarted();
       for (let i = 0; i < original.length; i++) {
         await guard.assertHeld();
         const destination = bucket.file(`admin-index-sync-backups/${historyId}/${i === 0 ? 'points' : 'seo-pros'}.json`);
-        const [already] = await destination.exists();
-        if (already) throw Error('INDEX_SYNC_BACKUP_ALREADY_EXISTS_REVIEW_REQUIRED');
-        await original[i].file.copy(destination);
+        await destination.save(original[i].bytes, {
+          contentType: 'application/json', resumable: false,
+          preconditionOpts: { ifGenerationMatch: 0 }, // création uniquement, jamais d'écrasement
+          metadata: { metadata: {
+            sourcePath: original[i].path,
+            sourceGeneration: String(original[i].generation),
+            sourceSha256: digest(original[i].bytes),
+            plannedSha256: digest(outputs[i]),
+          } },
+        });
         await destination.makePrivate();
+        const [savedBackup] = await destination.download();
+        if (digest(savedBackup) !== digest(original[i].bytes)) {
+          throw Error('INDEX_SYNC_BACKUP_VERIFY_FAILED');
+        }
       }
+      // Pas de restauration automatique : les deux index ne constituent pas une
+      // transaction Storage. Un échec laisse le verrou review_required jusqu'à
+      // inspection ciblée et réparation manuelle à partir des deux sauvegardes.
       for (let i = 0; i < original.length; i++) {
         await guard.assertHeld();
         await original[i].file.save(outputs[i], {
@@ -89,12 +105,27 @@ export async function POST(request: NextRequest) {
           metadata: { cacheControl: 'public, max-age=60' },
           preconditionOpts: { ifGenerationMatch: original[i].generation },
         });
-        // La suppression antérieure avait perdu cet ACL : le rétablir explicitement.
         await original[i].file.makePublic();
       }
+      // Double contrôle : octets via Storage authentifié ET lecture HTTP anonyme
+      // de la génération réellement écrite. Un 403 ou un contenu périmé bloque
+      // la validation de l'historique et conserve le verrou en revue manuelle.
       for (let i = 0; i < original.length; i++) {
+        await guard.assertHeld();
+        const [metadata] = await original[i].file.getMetadata();
+        const publishedGeneration = String(metadata.generation ?? '');
+        if (!/^[1-9][0-9]*$/.test(publishedGeneration) ||
+            publishedGeneration === String(original[i].generation)) {
+          throw Error('INDEX_SYNC_PUBLISHED_GENERATION_INVALID');
+        }
         const [actual] = await original[i].file.download();
         if (digest(actual) !== digest(outputs[i])) throw Error('INDEX_SYNC_VERIFY_FAILED');
+        await verifyAnonymousIndexRead({
+          bucket: BUCKET,
+          path: original[i].path,
+          generation: publishedGeneration,
+          expected: outputs[i],
+        });
       }
       await guard.assertHeld();
       await historyRef.update({

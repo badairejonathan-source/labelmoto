@@ -24,7 +24,7 @@ export async function GET(req: NextRequest) {
   if (!collections.has(collection) || !validId(id)) return error('Cible invalide', 400);
   try {
     const db = getAdminFirestore();
-    
+
     if (!(await isServerAdmin(db, caller))) return error('Droits administrateur requis', 403);
     const key = `${collection}__${id}`;
     // Exactly three targeted document reads after the admin-role read.

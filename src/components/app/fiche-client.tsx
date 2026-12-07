@@ -41,6 +41,7 @@ import {
 
 import LabelMotoLogo from '@/components/app/logo';
 import UnifiedSiteHeader from '@/components/app/unified-site-header';
+import EntretienRoadBackdrop from '@/components/app/entretien-road-backdrop';
 import {
   Table,
   TableBody,
@@ -208,7 +209,20 @@ export default function FicheClient({
       year: fiche.year_range || "2020+",
       category: fiche.category || "Moto",
       introduction: sg.intro || fiche.intro || "",
-      imageUrl: productImageUrl || fiche.imageUrl || "/images/motard-entretien-page.webp",
+      imageUrl:
+        modelId === 'honda-pcx-125-2026'
+          ? '/images/scooter-fiches/honda-pcx-125-2026-detoure.webp'
+          : modelId === 'honda-forza-125-2026'
+            ? '/images/scooter-fiches/honda-forza-125-2026-detoure.webp'
+            : modelId === 'honda-forza-350-2026'
+              ? '/images/motorcycles/forza-350-2026.webp'
+              : modelId === 'honda-adv350-2026'
+                ? '/images/motorcycles/adv350-2026.webp'
+                : modelId === 'honda-forza-750-2026'
+                  ? '/images/motorcycles/forza-750-2026.webp'
+                  : modelId === 'honda-x-adv-750-2026'
+                    ? '/images/motorcycles/xadv-750-2026.webp'
+                    : productImageUrl || fiche.imageUrl || "/images/motard-entretien-page.webp",
       hasVariants: variants.length > 1,
       variants: variants,
       engine: {
@@ -428,14 +442,20 @@ export default function FicheClient({
   };
 
   if ((!initialFiche && isLoading) || !displayData) return (
-    <div className={embedded ? "bg-background" : "min-h-screen bg-background"}>
+    <div className={embedded ? "bg-transparent" : "min-h-screen bg-background"}>
         {!embedded && <UnifiedSiteHeader />}
         <main className="container mx-auto px-4 py-8"><div className="max-w-5xl mx-auto space-y-8 pt-4"><Skeleton className="h-4 w-40" /><Skeleton className="h-12 w-full rounded-full" /><Skeleton className="aspect-video w-full rounded-[2.5rem]" /></div></main>
     </div>
   );
 
   return (
-    <div className={embedded ? "bg-background" : "min-h-screen bg-background"}>
+    <div className={embedded ? "bg-transparent" : "relative isolate min-h-screen overflow-x-clip bg-background"}>
+      {/* LABELMOTO_BREADCRUMB_MOBILE_FICHE_ROAD_20261106 : tracé existant, uniquement fiches autonomes en mobile. */}
+      {!embedded && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 lg:hidden">
+          <EntretienRoadBackdrop variant="entretien" />
+        </div>
+      )}
       {!embedded && <UnifiedSiteHeader />}
       {!embedded && breadcrumbLd && <Script id="breadcrumb-fiche-ld" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />}
       
@@ -448,6 +468,7 @@ export default function FicheClient({
       >
         <div className="max-w-5xl mx-auto">
           <nav
+            data-labelmoto-breadcrumb-halo="true"
             className={`flex items-center gap-2 text-muted-foreground text-[10px] font-black uppercase mb-6 ${
               embedded ? 'hidden' : ''
             }`}
