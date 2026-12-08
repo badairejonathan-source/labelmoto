@@ -151,7 +151,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const villeDisplay = ville.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
 
   return {
-    title: `Concessionnaire ${brandName} à ${villeDisplay} — adresses vérifiées | LabelMoto`,
+    title: `Concessionnaire ${brandName} à ${villeDisplay} — adresses vérifiées`,
     description: `Trouvez un concessionnaire ${brandName} à ${villeDisplay} : horaires, contacts et services vérifiés sur LabelMoto, l'annuaire national des professionnels moto.`,
     alternates: { canonical: `https://labelmoto.fr/garages-moto/${ville}/${marque}` },
     openGraph: {

@@ -46,6 +46,8 @@ export async function POST(request: NextRequest) {
       }
       const target = validIndexTarget(history.get('targetCollection'), history.get('targetId'));
       if (!target) throw Error('INDEX_SYNC_HISTORY_TARGET_INVALID');
+      const retired = await db.collection('admin_public_withdrawal_backups').doc(`${target.collection}__${target.id}`).get();
+      if (retired.exists) throw Error('INDEX_SYNC_WITHDRAWN_TARGET_REFUSED');
       const listingDoc = await db.collection(target.collection).doc(target.id).get();
       if (!listingDoc.exists) throw Error('INDEX_SYNC_LISTING_MISSING_REFUSED');
       const data = (listingDoc.data() || {}) as Record<string, unknown>;
@@ -102,7 +104,7 @@ export async function POST(request: NextRequest) {
         await guard.assertHeld();
         await original[i].file.save(outputs[i], {
           contentType: 'application/json', resumable: false,
-          metadata: { cacheControl: 'public, max-age=60' },
+          metadata: { cacheControl: i === 0 ? 'public, max-age=60' : 'public, max-age=30' },
           preconditionOpts: { ifGenerationMatch: original[i].generation },
         });
         await original[i].file.makePublic();

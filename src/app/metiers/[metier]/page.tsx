@@ -48,7 +48,7 @@ interface CategoryProInternal
 }
 
 export const dynamicParams = true;
-export function generateStaticParams() { return []; }
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({
   params,

@@ -49,6 +49,7 @@ export async function POST(req:NextRequest){
     }
     return NextResponse.json({...result,revalidationIncomplete},{status:207,headers:noStore});
   }catch(e){
+    if(e instanceof Error && e.message==='PUBLIC_REMOVAL_STORAGE_PERMISSIONS_UNCONFIRMED') return err('Permissions Storage non confirmees : aucun retrait lance.',403);
     console.error('[RETRAIT PUBLIC] Opération arrêtée, vérification manuelle requise',e);
     return err('Opération non certifiée. Vérifier le verrou, la sauvegarde et les index avant toute nouvelle tentative.',409);
   }
