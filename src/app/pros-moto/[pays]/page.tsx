@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const country = getCountryBySlug(pays);
   if (!country) return { title: 'Page introuvable | LabelMoto' };
   return {
-    title: country.metaTitle,
+    title: country.metaTitle.replace(/\s*\|\s*Label\s*Moto\s*$/i, ""),
     description: country.metaDescription,
     alternates: { canonical: `https://labelmoto.fr/pros-moto/${country.slug}` },
     openGraph: {

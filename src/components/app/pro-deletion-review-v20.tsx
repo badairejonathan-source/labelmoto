@@ -36,7 +36,7 @@ type Props = Readonly<{
   publicPreview: {
     fichePresente:boolean;cacheLivePresente:boolean;cacheLiveConflit:boolean;
     indexes:{path:string;entreesRetirables:number}[];
-    urlsImagesPossibles:number;nonVerifies:string[];actionAutorisee:boolean;
+    urlsImagesPossibles:number;nonVerifies:string[];actionAutorisee:boolean;blockers?:string[];
     mediaAudit?:{urlsFiche:number;urlsSousControleLabelMoto:number;demandesImagesLiees:number;
       demandesActivesAExaminer:number;verificationIncomplete:boolean;retraitBloque:boolean};
   } | null;
@@ -66,7 +66,7 @@ export default function ProDeletionReviewV20({ title, collection, id, report, lo
   const [consentPublicReads,setConsentPublicReads] = useState(false);
   const [ackRemaining,setAckRemaining] = useState(false);
   const [confirmation,setConfirmation] = useState('');
-  const [reason,setReason] = useState<'owner_request'|'other'>('owner_request');
+  const [reason,setReason] = useState<'owner_request'|'other'>('other');
   const confirmationExpected=`RETIRER_PUBLIC:${collection}/${id}`;
   const counts = report?.counts;
   const claims = counts?.demandesModification;
@@ -96,7 +96,7 @@ export default function ProDeletionReviewV20({ title, collection, id, report, lo
 
         <div role="status" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-red-900 text-xs mb-3">
           <p className="font-bold">Retrait public contrôlé</p>
-          <p>La suppression réelle reste bloquée par défaut côté serveur. Le retrait des sources ne garantit pas la disparition des médias et des copies Google.</p>
+          <p>Le retrait nécessite un contrôle ciblé et une confirmation explicite. Le retrait des sources ne garantit pas la disparition des médias et des copies Google.</p>
         </div>
 
         {report && (
@@ -198,8 +198,7 @@ export default function ProDeletionReviewV20({ title, collection, id, report, lo
           </p>
           <label className="flex items-start gap-2 text-xs">
             <input type="checkbox" checked={consentPublicReads} onChange={e=>setConsentPublicReads(e.target.checked)} className="mt-0.5" />
-            J'autorise les lectures Firebase ciblées : fiche, cache live, deux index Storage et
-            jusqu’à 21 demandes d’images liées au slug (opérations éventuellement facturables).
+            J'autorise les lectures Firebase ciblées : fiche, cache live, registre de retrait, verrou V23, deux index Storage et demandes d’images ciblées (opérations éventuellement facturables).
           </label>
           <Button type="button" variant="outline" className="w-full" onClick={onPublicPreview}
             disabled={!consentPublicReads || publicPreviewLoading || publicApplying || !!publicResult}>
@@ -218,7 +217,7 @@ export default function ProDeletionReviewV20({ title, collection, id, report, lo
                 {publicPreview.mediaAudit.verificationIncomplete && <p className="font-semibold">Plus de 20 demandes : inventaire incomplet, STOP.</p>}
                 {publicPreview.mediaAudit.retraitBloque && <p className="font-semibold">Média public potentiel : suppression suspendue, aucun fichier partagé ne sera touché.</p>}
               </div>}
-              {!publicPreview.actionAutorisee && <p className="font-semibold text-amber-900">Écriture désactivée, cache ambigu ou médias à examiner. Aucun retrait possible actuellement.</p>}
+              {!publicPreview.actionAutorisee && <div className="font-semibold text-amber-900" role="alert"><p>Retrait bloqué :</p>{(publicPreview.blockers?.length ? publicPreview.blockers : ['Motif non confirmé par le serveur']).map((message,i)=><p key={i}>• {message}</p>)}</div>}
               {publicPreview.actionAutorisee && (
                 <div className="space-y-2 border-t pt-3">
                   <p className="font-semibold text-red-700">Action irréversible sur les sources principales. Une sauvegarde privée et un historique sont créés.</p>
