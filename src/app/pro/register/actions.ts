@@ -2,6 +2,7 @@
 
 import { resolveProfessionalGeography } from '@/lib/professional-geography';
 import { z } from 'zod';
+import { checkListingAbuse } from '@/lib/listing-abuse-guard';
 import { getAdminAuth, getAdminFirestore } from '@/lib/firebase-admin';
 import * as admin from 'firebase-admin';
 import { slugify } from '@/lib/utils';
@@ -142,7 +143,6 @@ export async function submitProAction(formData: FormData) {
       getFormString('imageUrl'),
   };
 
-  console.log('[SUBMIT-PRO] rawData reçu:', JSON.stringify(rawData));
   const validated = submissionSchema.safeParse(rawData);
 
   if (!validated.success) {
@@ -153,6 +153,9 @@ export async function submitProAction(formData: FormData) {
   if (validated.data.locationMode === 'physical' && validated.data.street.length < 3) {
     return { error: 'La rue ou le lieu-dit est requis pour une adresse physique.' };
   }
+  const abuseError = await checkListingAbuse(decodedToken.uid, verifiedEmail, validated.data);
+  if (abuseError) return { error: abuseError };
+
   const postalCode = validated.data.postalCode;
   const majorCityName = postalCode === '75000' || /^750(0[1-9]|1[0-9]|20)$/.test(postalCode)
       ? 'Paris'

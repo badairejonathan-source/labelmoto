@@ -707,67 +707,57 @@ export default function AdminPage() {
 
   const { data: pendingComments } = useCollection(commentsQuery);
 
-  const handleApproveComment = async (c: any) => {
-    if (!firestore) return;
-    const targetCollectionRef =
-      c.targetType === 'motorcycle_sheet'
-        ? collection(
-            firestore,
-            'motorcycle_sheets',
-            c.dealershipId,
-            'comments'
-          )
-        : collection(
-            firestore,
-            'concessions',
-            c.dealershipId,
-            'comments'
-          );
-
+  const moderateComment = async (c: any, approve: boolean) => {
+    if (!firestore || !isAdmin || !user?.uid) return;
+    const actorUid = user.uid;
     try {
-      addDocumentNonBlocking(targetCollectionRef, {
-        userId: c.userId,
-        userName: c.userName,
-        rating: c.rating,
-        content: c.content,
-        date: c.date,
+      const pendingRef = doc(firestore, 'pending_comments', c.id);
+      const result = await runTransaction(firestore, async (tx) => {
+        const snapshot = await tx.get(pendingRef);
+        if (!snapshot.exists()) return null;
+        const review = snapshot.data();
+        const targetCollection = review.targetType === 'motorcycle_sheet' ? 'motorcycle_sheets' : 'concessions';
+        if (approve) {
+          const targetRef = doc(firestore, targetCollection, review.dealershipId);
+          if (!(await tx.get(targetRef)).exists()) throw new Error('Fiche introuvable');
+          tx.set(doc(collection(firestore, targetCollection, review.dealershipId, 'comments')), {
+            userId: review.userId,
+            userName: review.userName,
+            rating: review.rating,
+            content: review.content,
+            date: review.date,
+          });
+        }
+        tx.set(doc(collection(firestore, 'listing_history')), {
+          listingKey: `${targetCollection}/${review.dealershipId}`,
+          targetCollection,
+          targetId: review.dealershipId,
+          eventType: approve ? 'review_published' : 'review_rejected',
+          summary: `Avis ${approve ? 'publié' : 'refusé'} : ${review.rating}/5 par ${review.userName}`,
+          reviewId: c.id,
+          rating: review.rating,
+          actorType: 'admin',
+          actorUid,
+          createdAt: new Date(),
+        });
+        tx.delete(pendingRef);
+        return { userName: review.userName };
       });
-      deleteDocumentNonBlocking(doc(firestore, 'pending_comments', c.id));
-      addDocumentNonBlocking(collection(firestore, 'listing_history'), {
-        listingKey: `${c.targetType === 'motorcycle_sheet' ? 'motorcycle_sheets' : 'concessions'}/${c.dealershipId}`,
-        targetCollection: c.targetType === 'motorcycle_sheet' ? 'motorcycle_sheets' : 'concessions',
-        targetId: c.dealershipId,
-        eventType: 'review_published',
-        summary: `Avis publié : ${c.rating}/5 par ${c.userName}`,
-        reviewId: c.id,
-        rating: c.rating,
-        actorType: 'admin',
-        actorUid: user?.uid || '',
-        createdAt: new Date(),
+      if (!result) {
+        toast({ title: 'Avis déjà traité', description: 'Cet avis ne figure plus dans la file de modération.' });
+        return;
+      }
+      toast({
+        title: approve ? 'Avis publié' : 'Avis rejeté',
+        description: approve ? `L'avis de ${result.userName} est maintenant visible.` : `L'avis de ${result.userName} a été supprimé.`,
       });
-      toast({ title: 'Avis publié', description: `L'avis de ${c.userName} est maintenant visible.` });
     } catch (e) {
-      toast({ variant: 'destructive', title: 'Erreur', description: "Impossible de publier l'avis." });
+      toast({ variant: 'destructive', title: 'Erreur', description: "Impossible de traiter l'avis. Vérifiez la file de modération avant de réessayer." });
     }
   };
 
-  const handleRejectComment = (c: any) => {
-    if (!firestore) return;
-    addDocumentNonBlocking(collection(firestore, 'listing_history'), {
-      listingKey: `${c.targetType === 'motorcycle_sheet' ? 'motorcycle_sheets' : 'concessions'}/${c.dealershipId}`,
-      targetCollection: c.targetType === 'motorcycle_sheet' ? 'motorcycle_sheets' : 'concessions',
-      targetId: c.dealershipId,
-      eventType: 'review_rejected',
-      summary: `Avis refusé : ${c.rating}/5 par ${c.userName}`,
-      reviewId: c.id,
-      rating: c.rating,
-      actorType: 'admin',
-      actorUid: user?.uid || '',
-      createdAt: new Date(),
-    });
-    deleteDocumentNonBlocking(doc(firestore, 'pending_comments', c.id));
-    toast({ title: 'Avis rejeté', description: `L'avis de ${c.userName} a été supprimé.` });
-  };
+  const handleApproveComment = (c: any) => moderateComment(c, true);
+  const handleRejectComment = (c: any) => moderateComment(c, false);
 
   const modifsQuery = useMemoFirebase(() => {
     if (!firestore || !isAdmin || activeTab !== 'modifs') return null;

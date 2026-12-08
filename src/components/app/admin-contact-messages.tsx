@@ -42,6 +42,7 @@ import {
 
 interface ContactMessage {
   id: string;
+  adminSpam?: boolean;
   source?: 'support' | 'legacy';
   name?: string;
   email?: string;
@@ -197,6 +198,55 @@ export default function AdminContactMessages() {
   const [creating, setCreating] = useState(false);
   /* LABELMOTO_ADMIN_SUPPRESSION_V2 : suppression individuelle confirmee */
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [mailView, setMailView] = useState<'inbox' | 'spam' | 'blocklist'>('inbox');
+  const [securityBusy, setSecurityBusy] = useState(false);
+  const [blockEntries, setBlockEntries] = useState<Array<{kind:'domain'|'email';value:string}>>([]);
+  const [fixedDomains, setFixedDomains] = useState<string[]>([]);
+  const [blockKind, setBlockKind] = useState<'domain'|'email'>('domain');
+  const [blockValue, setBlockValue] = useState('');
+  const [securityListReady, setSecurityListReady] = useState(false);
+  const [messagesReady, setMessagesReady] = useState(false);
+  const spamCount = messages.filter(item => item.adminSpam === true).length;
+  const domainCount = new Set([...fixedDomains, ...blockEntries.filter(item => item.kind === 'domain').map(item => item.value)]).size;
+  const emailCount = new Set(blockEntries.filter(item => item.kind === 'email').map(item => item.value)).size;
+  const visibleMessages = messages.filter(item => mailView === 'spam' ? item.adminSpam === true : item.adminSpam !== true);
+  const securityRequest = async (body?: Record<string, unknown>) => {
+    if (!user) throw Error('Connexion requise.');
+    const token = await user.getIdToken(true);
+    const response = await fetch('/api/admin/support-messages' + (body ? '' : '?blocklist=1'), {
+      method: body ? 'PATCH' : 'GET', headers:{Authorization:'Bearer ' + token, 'Content-Type':'application/json'},
+      cache:'no-store', ...(body ? {body:JSON.stringify(body)} : {}),
+    });
+    const data = await response.json();
+    if (!response.ok) throw Error(data?.error || 'Action impossible.');
+    return data;
+  };
+  const showBlocklist = async () => {
+    if (securityBusy) return;
+    setMailView('blocklist'); setSecurityBusy(true); setSecurityListReady(false);
+    try { const data = await securityRequest(); setBlockEntries(data.entries); setFixedDomains(data.fixedDomains); setSecurityListReady(true); }
+    catch (error: any) { toast({variant:'destructive',title:'Liste noire indisponible',description:error.message}); }
+    finally {setSecurityBusy(false);}
+  };
+  const editBlocklist = async (action:'block_add'|'block_remove',kind:'domain'|'email',value:string) => {
+    if (securityBusy || !value.trim()) return;
+    if (action === 'block_add' && !window.confirm('Bloquer les nouveaux messages correspondant à ' + value + ' ?')) return;
+    setSecurityBusy(true);
+    try { const data = await securityRequest({action,kind,value}); setBlockEntries(data.entries); setFixedDomains(data.fixedDomains); setBlockValue(''); toast({title:'Liste noire mise à jour'}); }
+    catch (error: any) { toast({variant:'destructive',title:'Action impossible',description:error.message}); }
+    finally {setSecurityBusy(false);}
+  };
+  const classifySpam = async (contact:ContactMessage) => {
+    if (securityBusy) return;
+    setSecurityBusy(true);
+    try {
+      await securityRequest({action:contact.adminSpam ? 'spam_restore' : 'spam_mark',messageId:contact.id,source:contact.source || 'support'});
+      await loadMessages();
+      window.dispatchEvent(new Event('labelmoto:admin-support-unread-changed'));
+      toast({title:contact.adminSpam ? 'Message restauré' : 'Message classé comme spam'});
+    } catch (error: any) {toast({variant:'destructive',title:'Action impossible',description:error.message});}
+    finally {setSecurityBusy(false);}
+  };
 
   const toggleComposer = async () => {
     if (composerOpen) { setComposerOpen(false); return; }
@@ -366,10 +416,12 @@ export default function AdminContactMessages() {
       async () => {
         if (!user) {
           setLoading(false);
+          setMessagesReady(false);
           return;
         }
 
         setLoading(true);
+        setMessagesReady(false);
 
         try {
           const token =
@@ -408,6 +460,7 @@ export default function AdminContactMessages() {
           setMessages(
             loadedMessages
           );
+          setMessagesReady(true);
         } catch (error: any) {
           toast({
             variant:
@@ -724,11 +777,46 @@ export default function AdminContactMessages() {
         </div>
       )}
 
-      {loading ? (
+      <div className="flex flex-wrap items-center gap-2">
+        <Button size="sm" variant={mailView === 'inbox' ? 'default' : 'outline'} onClick={() => setMailView('inbox')}>Messages ({messages.filter(item => !item.adminSpam).length})</Button>
+        <Button size="sm" variant={mailView === 'spam' ? 'default' : 'outline'} onClick={() => setMailView('spam')}>Spams ({messages.filter(item => item.adminSpam).length})</Button>
+        <Button size="sm" variant={mailView === 'blocklist' ? 'default' : 'outline'} disabled={securityBusy} onClick={() => void showBlocklist()}>Liste noire</Button>
+      </div>
+      {mailView === 'blocklist' ? (
+        <section className="space-y-3 rounded-xl border bg-white p-4">
+          <h3 className="font-bold">Expéditeurs et domaines bloqués</h3>
+          <p className="text-xs text-muted-foreground">La liste noire s’applique aux nouveaux messages de contact et aux demandes professionnelles et créateurs. Le changement peut prendre jusqu’à une minute sur les autres instances du serveur.</p>
+          {/* LABELMOTO_SECURITY_SUMMARY_V1I : données déjà chargées, sans lecture supplémentaire */}
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            <div className="rounded-xl border p-3">
+              <p className="text-xs text-muted-foreground">Spams classés (messages chargés)</p>
+              <p className="text-xl font-black">{messagesReady && !loading ? spamCount : '—'}</p>
+            </div>
+            <div className="rounded-xl border p-3">
+              <p className="text-xs text-muted-foreground">Domaines bloqués (dont intégrés)</p>
+              <p className="text-xl font-black">{securityListReady && !securityBusy ? domainCount : '—'}</p>
+            </div>
+            <div className="rounded-xl border p-3">
+              <p className="text-xs text-muted-foreground">Adresses e-mail bloquées</p>
+              <p className="text-xl font-black">{securityListReady && !securityBusy ? emailCount : '—'}</p>
+            </div>
+          </div>
+          <p className="text-xs text-muted-foreground">Le nombre de spams porte uniquement sur les conversations chargées (100 maximum), et non sur l’historique complet. Les tentatives rejetées avant enregistrement ne sont pas comptabilisées ici. Consultez Turnstile dans Cloudflare pour les statistiques de vérification anti-robots.</p>
+          <div className="flex flex-wrap gap-2">
+            <select aria-label="Type de blocage" className="rounded-lg border p-2 text-sm" value={blockKind} onChange={e => setBlockKind(e.target.value === 'email' ? 'email' : 'domain')}><option value="domain">Domaine</option><option value="email">Adresse e-mail</option></select>
+            <input aria-label="Adresse ou domaine à bloquer" className="min-w-0 flex-1 rounded-lg border p-2 text-sm" maxLength={254} placeholder={blockKind === 'domain' ? 'exemple.fr' : 'contact@exemple.fr'} value={blockValue} onChange={e => setBlockValue(e.target.value)} />
+            <Button size="sm" disabled={securityBusy || !securityListReady || !blockValue.trim()} onClick={() => void editBlocklist('block_add',blockKind,blockValue)}>Bloquer</Button>
+          </div>
+          {securityBusy && <p className="text-sm">Traitement…</p>}
+          {!securityBusy && !securityListReady && <p className="text-sm text-muted-foreground">Liste indisponible. Cliquez de nouveau sur Liste noire pour réessayer.</p>}
+          {securityListReady && fixedDomains.map(value => <div key={value} className="flex justify-between gap-2 border-t py-2 text-sm"><span className="break-all">{value}</span><Badge variant="secondary">Protection intégrée</Badge></div>)}
+          {securityListReady && blockEntries.map(entry => <div key={entry.kind + ':' + entry.value} className="flex items-center justify-between gap-2 border-t py-2 text-sm"><span className="break-all">{entry.value}</span><Button size="sm" variant="outline" disabled={securityBusy} onClick={() => void editBlocklist('block_remove',entry.kind,entry.value)}>Débloquer</Button></div>)}
+        </section>
+      ) : loading ? (
         <div className="flex justify-center py-20">
           <Loader2 className="h-8 w-8 animate-spin text-brand" />
         </div>
-      ) : messages.length === 0 ? (
+      ) : visibleMessages.length === 0 ? (
         <div className="rounded-3xl border bg-white p-10 text-center">
           <MessageSquare className="mx-auto mb-4 h-10 w-10 text-muted-foreground/30" />
 
@@ -738,7 +826,7 @@ export default function AdminContactMessages() {
         </div>
       ) : (
         <div className="space-y-2">
-          {messages.map(
+          {visibleMessages.map(
             contact => {
               const email =
                 String(
@@ -849,6 +937,8 @@ export default function AdminContactMessages() {
                           : 'Réponse espace client'}
                       </Badge>
 
+                      {isExpanded && <Button type="button" variant="outline" size="sm" disabled={securityBusy || deletingId !== null || sendingId !== null} onClick={() => void classifySpam(contact)} className="h-8 rounded-full px-3 text-[10px]">{contact.adminSpam ? 'Restaurer' : 'Marquer comme spam'}</Button>}
+                      {isExpanded && !contact.adminSpam && email && <Button type="button" variant="outline" size="sm" disabled={securityBusy} onClick={() => void editBlocklist('block_add','email',email)} className="h-8 rounded-full px-3 text-[10px]">Bloquer cet e-mail</Button>}
                       {isExpanded && (
                         <Button
                           type="button"
@@ -955,7 +1045,7 @@ export default function AdminContactMessages() {
                         )}
                       </div>
 
-                      <div className="mt-5 space-y-3 border-t pt-4">
+                      {contact.adminSpam ? <p className="mt-4 text-sm text-muted-foreground">Message isolé. Restaurez-le pour répondre. Les liens restent affichés en texte brut.</p> : <div className="mt-5 space-y-3 border-t pt-4">
                         <p className="text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground">
                           Répondre
                         </p>
@@ -1009,7 +1099,7 @@ export default function AdminContactMessages() {
                             ? 'Envoyer par e-mail'
                             : 'Envoyer dans son espace'}
                         </Button>
-                      </div>
+                      </div>}
                     </>
                   )}
                 </article>

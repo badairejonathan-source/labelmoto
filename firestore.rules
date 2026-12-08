@@ -29,7 +29,7 @@ service cloud.firestore {
         // Une sous-collection subsiste après la suppression du document parent.
         // Les avis de cette fiche ne doivent alors plus être lisibles publiquement.
         allow read: if exists(/databases/$(database)/documents/concessions/$(id));
-        allow create: if isSignedIn() &&
+        allow create: if isAdmin() &&
           exists(/databases/$(database)/documents/concessions/$(id));
         allow update, delete: if isAdmin();
       }
@@ -42,7 +42,7 @@ service cloud.firestore {
       allow write: if isAdmin();
       match /comments/{commentId} {
         allow read: if true;
-        allow create: if isSignedIn();
+        // Publication exclusivement apres moderation administrative.
         allow write: if isAdmin();
       }
     }
@@ -66,7 +66,9 @@ service cloud.firestore {
     // Demandes d'images — pros authentifiés peuvent créer, admin peut tout
     match /image_requests/{id} {
       allow read: if isAdmin() || (isSignedIn() && request.auth.uid == resource.data.userId);
-      allow create: if isSignedIn();
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'pending';
       allow update, delete: if isAdmin();
     }
 
@@ -110,7 +112,8 @@ service cloud.firestore {
 
     // --- SOUMISSIONS & CONTACT ---
     match /listing_submissions/{id} {
-      allow create: if true; 
+      // Les formulaires publics passent par Firebase Admin SDK.
+      allow create: if isAdmin(); 
       allow read, update, delete: if isAdmin();
     }
     
@@ -129,12 +132,19 @@ service cloud.firestore {
     }
 
     match /pending_comments/{id} {
-      allow create: if isSignedIn(); 
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.content is string
+        && request.resource.data.content.size() >= 10;
       allow read, update, delete: if isAdmin();
     }
 
     match /contact_messages/{id} {
-      allow create: if true;
+      // Ancienne collection : plus aucune creation directe depuis le client.
+      allow create: if false;
       allow read, delete: if isAdmin();
     }
     

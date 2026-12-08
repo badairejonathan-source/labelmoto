@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import * as admin from 'firebase-admin';
+import { readBlocklist, changeBlocklist, parseBlockEntry, fixedDomains } from '@/lib/support-blocklist';
 
 import {
   getAdminAuth,
@@ -78,6 +79,7 @@ function serializeMessage(
   return {
     id: snapshot.id,
     source,
+    adminSpam: data.adminSpam === true,
     name: cleanText(data.name, 160),
     email: cleanText(data.email, 320),
     subject: cleanText(data.subject, 300),
@@ -180,6 +182,10 @@ export async function GET(request: NextRequest) {
     await requireAdmin(request);
 
     const db = getAdminFirestore();
+
+    if (request.nextUrl.searchParams.get('blocklist') === '1') {
+      return NextResponse.json({ok:true, entries:await readBlocklist(true), fixedDomains});
+    }
 
     // Liste de comptes uniquement pour un administrateur authentifie.
     if (request.nextUrl.searchParams.get('recipients') === '1') {
@@ -319,6 +325,28 @@ export async function PATCH(request: NextRequest) {
 
     const body =
       await request.json();
+
+    if (body?.action === 'block_add' || body?.action === 'block_remove') {
+      const entry = parseBlockEntry(body.kind, body.value);
+      if (!entry) return NextResponse.json({ok:false,error:'Adresse ou domaine invalide, ou déjà protégé.'},{status:400});
+      try {
+        const entries = await changeBlocklist(body.action === 'block_add' ? 'add' : 'remove', entry);
+        return NextResponse.json({ok:true,entries,fixedDomains});
+      } catch (error: any) {
+        if (error?.message === 'BLOCKLIST_FULL') return NextResponse.json({ok:false,error:'Liste limitée à 100 entrées.'},{status:409});
+        throw error;
+      }
+    }
+    if (body?.action === 'spam_mark' || body?.action === 'spam_restore') {
+      const id = typeof body.messageId === 'string' ? body.messageId : '';
+      if (!id || id.length > 256 || id.includes('/') || !['support','legacy'].includes(body.source)) return NextResponse.json({ok:false,error:'Message invalide.'},{status:400});
+      const ref = getAdminFirestore().collection(body.source === 'legacy' ? 'contact_messages' : 'support_messages').doc(id);
+      const snapshot = await ref.get();
+      if (!snapshot.exists) return NextResponse.json({ok:false,error:'Message introuvable.'},{status:404});
+      const spam = body.action === 'spam_mark';
+      await ref.update({adminSpam:spam, ...(body.source === 'support' ? {adminUnread: !spam && (snapshot.data()?.conversationState === 'waiting_labelmoto' || snapshot.data()?.status === 'new')} : {})});
+      return NextResponse.json({ok:true});
+    }
 
     const rawIds =
       Array.isArray(body?.messageIds)
@@ -527,6 +555,8 @@ export async function POST(request: NextRequest) {
 
     const data =
       snapshot.data() || {};
+
+    if (data.adminSpam === true) return NextResponse.json({ok:false,error:'Restaurez le message avant de répondre.'},{status:409});
 
     const senderUid =
       cleanText(

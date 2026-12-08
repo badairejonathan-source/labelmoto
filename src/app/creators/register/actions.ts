@@ -2,6 +2,7 @@
 
 import { resolveProfessionalGeography } from '@/lib/professional-geography';
 import { z } from 'zod';
+import { checkListingAbuse } from '@/lib/listing-abuse-guard';
 import { getAdminAuth, getAdminFirestore } from '@/lib/firebase-admin';
 import { slugify } from '@/lib/utils';
 import { resolveFrenchCommune } from '@/lib/france-commune';
@@ -360,6 +361,9 @@ export async function submitCreatorAction(
         'L’adresse du studio ou local public est requise.',
     };
   }
+
+  const abuseError = await checkListingAbuse(decodedToken.uid, verifiedEmail, validated.data);
+  if (abuseError) return { error: abuseError };
 
   try {
     /*

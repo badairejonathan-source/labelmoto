@@ -1,5 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import * as admin from 'firebase-admin';
+import { verifyContactTurnstile } from '@/lib/contact-turnstile';
+import { readBlocklist, matchesBlocklist } from '@/lib/support-blocklist';
+import { hasBlockedDomain, validEmail, takeQuota, readSupportBody, validFields } from '@/lib/support-abuse-guard';
+
+function rejectSupport(status: number, error: string) {
+  return NextResponse.json({ ok: false, error }, { status, ...(status === 429 ? { headers: { 'Retry-After': '600' } } : {}) });
+}
 
 import {
   getAdminAuth,
@@ -159,12 +166,19 @@ async function requireIdentity(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
+    let body: Record<string, unknown>;
+    try { body = await readSupportBody(request); }
+    catch (error) {
+      return rejectSupport(error instanceof Error && error.message === 'BODY_TOO_LARGE' ? 413 : 400, 'Format du message invalide.');
+    }
+    if (body.hp_field !== undefined && body.hp_field !== '') return rejectSupport(400, 'Envoi refusé.');
 
     const messageId =
       cleanText(body?.messageId, 256);
 
+    if (body.messageId !== undefined && !validFields(body, { messageId: 256 })) return rejectSupport(400, 'Conversation invalide.');
     if (messageId) {
+      if (messageId.includes('/') || !validFields(body, { reply: 12000 })) return rejectSupport(400, 'Réponse invalide.');
       const reply =
         cleanText(body?.reply, 12000);
 
@@ -181,6 +195,7 @@ export async function POST(request: NextRequest) {
         );
       }
 
+      if (hasBlockedDomain(reply)) return rejectSupport(400, 'Ce message contient un domaine non autorisé.');
       let identity;
 
       try {
@@ -199,6 +214,7 @@ export async function POST(request: NextRequest) {
         );
       }
 
+      if (!takeQuota('reply', identity.uid, 10, 600000)) return rejectSupport(429, 'Trop de messages. Réessayez dans quelques minutes.');
       const db =
         getAdminFirestore();
 
@@ -249,6 +265,7 @@ export async function POST(request: NextRequest) {
         conversationState:
           'waiting_labelmoto',
         adminUnread: true,
+        adminSpam: false, // Une nouvelle réponse réouvre la conversation pour l'administrateur.
         userUnread: false,
         updatedAt:
           admin.firestore.FieldValue.serverTimestamp(),
@@ -271,6 +288,7 @@ export async function POST(request: NextRequest) {
       });
     }
 
+    if (!validFields(body, { name: 160, email: 320, subject: 300, message: 12000 })) return rejectSupport(400, 'Les informations du formulaire sont invalides.');
     const name =
       cleanText(body?.name, 160);
     const email =
@@ -282,7 +300,7 @@ export async function POST(request: NextRequest) {
 
     if (
       name.length < 2 ||
-      !email.includes('@') ||
+      !validEmail(email) ||
       subject.length < 5 ||
       message.length < 10
     ) {
@@ -298,6 +316,11 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if (hasBlockedDomain(name, email, subject, message)) return rejectSupport(400, 'Ce message contient un domaine non autorisé.');
+    const challenge = await verifyContactTurnstile(body.turnstileToken);
+    if (challenge === 'unavailable') return rejectSupport(503, 'Vérification de sécurité indisponible. Réessayez ou contactez-nous par e-mail.');
+    if (challenge !== 'ok') return rejectSupport(400, 'Vérification de sécurité invalide. Réessayez.');
+    if (!takeQuota('new-email', email, 5, 600000) || !takeQuota('duplicate', email + '\0' + subject.toLowerCase() + '\0' + message.toLowerCase(), 1, 600000)) return rejectSupport(429, 'Trop de messages. Réessayez dans quelques minutes.');
     let identity = null;
 
     try {
@@ -322,6 +345,11 @@ export async function POST(request: NextRequest) {
 
     const db = getAdminFirestore();
 
+    if (identity && (hasBlockedDomain(identity.email) || !takeQuota('new-user', identity.uid, 5, 600000))) return rejectSupport(429, 'Envoi refusé. Réessayez dans quelques minutes.');
+    // Vérifier la liste administrable après le CAPTCHA et les quotas.
+    try {
+      if (matchesBlocklist(await readBlocklist(), [email, identity?.email || ''], [name, subject, message])) return rejectSupport(400, 'Envoi refusé.');
+    } catch { return rejectSupport(503, 'Vérification de sécurité indisponible. Réessayez.'); }
     const saved =
       await db
         .collection('support_messages')

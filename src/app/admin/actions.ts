@@ -5,7 +5,7 @@
  * Implémente un tracing complet et une persistence des exécutions.
  */
 
-import { getAdminFirestore } from '@/lib/firebase-admin';
+import { getAdminAuth, getAdminFirestore } from '@/lib/firebase-admin';
 import * as admin from 'firebase-admin';
 import { revalidatePath } from 'next/cache';
 
@@ -37,7 +37,7 @@ export interface ReconciliationReport {
  * Exécute la réconciliation complète des comptes hérités côté serveur.
  * Procède par écritures individuelles pour une meilleure traçabilité et fiabilité.
  */
-export async function reconcileLegacyUsersAction(callerUid: string): Promise<ReconciliationReport> {
+export async function reconcileLegacyUsersAction(idToken: string): Promise<ReconciliationReport> {
   const startedAt = new Date();
   const report: ReconciliationReport = {
     success: false,
@@ -47,15 +47,23 @@ export async function reconcileLegacyUsersAction(callerUid: string): Promise<Rec
     details: []
   };
 
-  console.log(`[RECONCILE] 🚀 Démarrage par admin: ${callerUid}`);
 
   try {
+    // Authenticate before any Firestore access; never trust a caller-supplied UID.
+    if (typeof idToken !== 'string' || idToken.length > 16384 || idToken.split('.').length !== 3) {
+      return { ...report, message: 'Authentification requise.', success: false };
+    }
+    const caller = await getAdminAuth().verifyIdToken(idToken, true).catch(() => null);
+    if (!caller) return { ...report, message: 'Authentification requise.', success: false };
+    const callerUid = caller.uid;
     const db = getAdminFirestore();
 
     // 1. Vérification stricte des droits admin
     const callerDoc = await db.collection('users').doc(callerUid).get();
     const callerData = callerDoc.data();
-    const isMaster = ADMIN_UIDS.includes(callerUid) || (callerData?.email && ADMIN_EMAILS.includes(callerData.email));
+    const isMaster = caller.email_verified === true && (
+      ADMIN_UIDS.includes(callerUid) || ADMIN_EMAILS.includes(caller.email || '')
+    );
     
     if (!isMaster && callerData?.role !== 'admin') {
       console.error(`[RECONCILE] ❌ Accès refusé pour: ${callerUid}`);

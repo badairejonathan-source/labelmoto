@@ -16,6 +16,7 @@ import { useUser } from '@/firebase/client';
 import { Mail, MessageSquare, Send, ArrowLeft, Loader2, Info } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { ContactTurnstile } from '@/components/app/contact-turnstile';
 
 const contactSchema = z.object({
   name: z.string().min(2, "Le nom doit contenir au moins 2 caractères."),
@@ -31,6 +32,9 @@ export default function ContactPage() {
   const { toast } = useToast();
   const { user, profile } = useUser();
   const [searchTerm, setSearchTerm] = useState('');
+  const [honeypot, setHoneypot] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const [turnstileAttempt, setTurnstileAttempt] = useState(0);
   const [isSubmitted, setIsSubmitting] = useState(false);
 
   const form = useForm<ContactFormValues>({
@@ -70,6 +74,7 @@ export default function ContactPage() {
   ]);
 
   const onSubmit = async (data: ContactFormValues) => {
+    if (!turnstileToken) return;
     setIsSubmitting(true);
 
     try {
@@ -88,7 +93,7 @@ export default function ContactPage() {
           {
             method: 'POST',
             headers,
-            body: JSON.stringify(data),
+            body: JSON.stringify({ ...data, hp_field: honeypot, turnstileToken }),
           }
         );
 
@@ -134,6 +139,8 @@ export default function ContactPage() {
           "Une erreur est survenue lors de l'envoi.",
       });
     } finally {
+      setTurnstileToken('');
+      setTurnstileAttempt(value => value + 1);
       setIsSubmitting(false);
     }
   };
@@ -176,6 +183,10 @@ export default function ContactPage() {
             <CardContent className="p-8 md:p-12">
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                  <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
+                    <label htmlFor="contact-company-fax">Fax (laisser vide)</label>
+                    <input id="contact-company-fax" name="company_fax" tabIndex={-1} autoComplete="off" value={honeypot} onChange={e => setHoneypot(e.target.value)} />
+                  </div>
                   <div className="grid md:grid-cols-2 gap-6">
                     <FormField control={form.control} name="name" render={({ field }) => (
                       <FormItem>
@@ -206,7 +217,8 @@ export default function ContactPage() {
                       <FormMessage />
                     </FormItem>
                   )} />
-                  <Button type="submit" className="w-full bg-brand hover:bg-brand/90 font-black uppercase tracking-widest text-xs h-14 shadow-xl transition-all hover:scale-[1.02] active:scale-[0.98]" disabled={isSubmitted}>
+                  <ContactTurnstile key={turnstileAttempt} onToken={setTurnstileToken} />
+                  <Button type="submit" className="w-full bg-brand hover:bg-brand/90 font-black uppercase tracking-widest text-xs h-14 shadow-xl transition-all hover:scale-[1.02] active:scale-[0.98]" disabled={isSubmitted || !turnstileToken}>
                     {isSubmitted ? <Loader2 className="mr-2 h-5 w-5 animate-spin" /> : <Send className="mr-2 h-5 w-5" />}
                     Envoyer le message
                   </Button>
