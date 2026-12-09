@@ -718,8 +718,14 @@ export default function AdminPage() {
         const review = snapshot.data();
         const targetCollection = review.targetType === 'motorcycle_sheet' ? 'motorcycle_sheets' : 'concessions';
         if (approve) {
-          const targetRef = doc(firestore, targetCollection, review.dealershipId);
-          if (!(await tx.get(targetRef)).exists()) throw new Error('Fiche introuvable');
+          const parentCollections = targetCollection === 'motorcycle_sheets'
+            ? ['motorcycle_sheets'] : ['concessions', 'associations', 'relais'];
+          const parents = await Promise.all(parentCollections.map(async (name) => ({
+            name,
+            exists: (await tx.get(doc(firestore, name, review.dealershipId))).exists(),
+          })));
+          const matches = parents.filter(parent => parent.exists);
+          if (matches.length !== 1) throw new Error('Fiche introuvable ou identifiant ambigu');
           tx.set(doc(collection(firestore, targetCollection, review.dealershipId, 'comments')), {
             userId: review.userId,
             userName: review.userName,
