@@ -26,11 +26,16 @@ service cloud.firestore {
       allow write: if isAdmin();
       // Compteurs reserves a l'API serveur Firebase Admin.
       match /comments/{commentId} {
-        // Une sous-collection subsiste après la suppression du document parent.
-        // Les avis de cette fiche ne doivent alors plus être lisibles publiquement.
-        allow read: if exists(/databases/$(database)/documents/concessions/$(id));
-        allow create: if isAdmin() &&
-          exists(/databases/$(database)/documents/concessions/$(id));
+        // Stockage historique commun des avis professionnels.
+        // Autoriser seulement si une fiche publique existe, sans rouvrir les avis orphelins.
+        function hasPublicParent() {
+          let c = exists(/databases/$(database)/documents/concessions/$(id));
+          let a = exists(/databases/$(database)/documents/associations/$(id));
+          let r = exists(/databases/$(database)/documents/relais/$(id));
+          return (c && !a && !r) || (!c && a && !r) || (!c && !a && r);
+        }
+        allow read: if hasPublicParent();
+        allow create: if isAdmin() && hasPublicParent();
         allow update, delete: if isAdmin();
       }
     }
