@@ -106,6 +106,7 @@ const ArticleCard = ({ article, priority = false, eager = false, compact = false
             return '/images/entretien-moto-guide/controle-1082d06954213ab5.webp';
         }
 
+        if (id === 'meilleur-scooter-125-comparatif') return "/images/comparatif-scooters-125-2027.webp";
         if (id.includes('125') || title.includes('125')) return "/images/article-moto-125cc.webp";
         if (id.includes('association') || title.includes('association')) return "/images/article-motars-association.webp";
         if (id.includes('motogp') || id.includes('gp-france') || title.includes('motogp')) return "/images/article-lemans-motogp.webp";
@@ -118,7 +119,6 @@ const ArticleCard = ({ article, priority = false, eager = false, compact = false
         if (id.includes('budget') || title.includes('budget')) return "/images/motard-budget-reel.webp";
         if (id.includes('entretien') || id.includes('entretien') || title.includes('révision')) return "/images/motard-entretien-page.webp";
         if (id.includes('relais')) return "/images/article-relais-motards.webp";
-        if (id === 'meilleur-scooter-125-comparatif') return "/images/comparatif-scooters-125-2027.webp";
         if (id.includes('scooter')) return "/images/article-scooter-125.webp";
         if (id.includes('entree-de-gamme')) return "/images/casques-entree-de-gamme-2026.webp";
         if (id.includes('milieu-de-gamme')) return "/images/casques-milieu-de-gamme-2026.webp";
