@@ -3,6 +3,7 @@ import { cache } from 'react';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { getAdminFirestore } from '@/lib/firebase-admin';
 import FicheClient from '@/components/app/fiche-client';
+import { getScooterLocalPrepublication } from '@/lib/scooter-publication-v33';
 
 /**
  * Nettoie le modelId pour l'affichage naturel (Marque Modèle Année)
@@ -49,6 +50,8 @@ const getFicheMetadata = cache(async (modelId: string) => {
 
 export async function generateMetadata({ params }: { params: Promise<{ modelId: string }> }): Promise<Metadata> {
   const { modelId } = await params;
+  const staged = getScooterLocalPrepublication(modelId);
+  if (staged) return { title: `Prépublication locale — ${modelId}`, robots: { index: false, follow: false } };
   const data = await getFicheMetadata(modelId);
 
   if (!data) {
@@ -137,6 +140,8 @@ export default async function Page({
     permanentRedirect(`/fiches/${modelId}`);
   }
 
+  const staged = getScooterLocalPrepublication(modelId);
+  if (staged) return <FicheClient modelId={modelId} initialFiche={staged} localPrepublication />;
   const firestoreFicheData = await getFicheMetadata(modelId);
 
   // LABELMOTO_LOCAL_PREVIEW_ZONTES_703F

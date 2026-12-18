@@ -1,0 +1,4207 @@
+{
+  "date": "2026-12-14",
+  "products": [
+    {
+      "id": "honda:17210-K40-A00",
+      "designation": "Filtre à air origine Honda",
+      "reference": "17210-K40-A00",
+      "associations": [
+        {
+          "model_id": "honda-forza-125-2026",
+          "menu_id": "air",
+          "scope": "millésime 2026 uniquement; vérifier code modèle / VIN si doute",
+          "statut": "documenté_2026"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Pièces Honda Moto",
+          "url": "https://www.pieces-honda-moto.com/pieces-detachees/9567-element-comp-filtre-a-air-17210-k40-a00.html",
+          "prix_eur": 25.7,
+          "base_prix": "TTC",
+          "model_ids": [
+            "honda-forza-125-2026"
+          ],
+          "note": "Prix de page produit issue du cache; microfiche plus récente à 26,14 €; ne pas écraser le prix 26,14 €",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        },
+        {
+          "vendeur": "Forza125Shop",
+          "url": "https://www.forza125shop.com/fr/entretien/276-filtre-a-air-honda-v4.html",
+          "prix_eur": 21.58,
+          "base_prix": "TVA non explicite",
+          "model_ids": [
+            "honda-forza-125-2026"
+          ],
+          "note": "",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.pieces-honda-moto.com/nss125ad-PEARL-COOL-WHITE-NHA16-2026/nss125adt/531245-filtre-a-air/",
+        "https://www.hondastore.fr/entretien/forza-125-2026/"
+      ],
+      "note": "Microfiche 2026 : 26,14 €; Honda Store 26,50 € TTC. Conserver le prix documenté; aucune extrapolation 2027."
+    },
+    {
+      "id": "honda:17210-K1B-D00",
+      "designation": "Filtre à air origine Honda",
+      "reference": "17210-K1B-D00",
+      "associations": [
+        {
+          "model_id": "honda-adv350-2026",
+          "menu_id": "air",
+          "scope": "millésime 2026 uniquement; vérifier code modèle / VIN si doute",
+          "statut": "documenté_2026"
+        },
+        {
+          "model_id": "honda-forza-350-2026",
+          "menu_id": "air",
+          "scope": "millésime 2026 uniquement; vérifier code modèle / VIN si doute",
+          "statut": "documenté_2026"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Pièces Honda Moto",
+          "url": "https://www.pieces-honda-moto.com/pieces-detachees/47146-element-comp-filtre-a-air-17210-k1b-d00.html",
+          "prix_eur": null,
+          "base_prix": "TTC",
+          "model_ids": [
+            "honda-adv350-2026",
+            "honda-forza-350-2026"
+          ],
+          "note": "prix sur microfiches 26,14 €; vérifier prix sur fiche directe",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        },
+        {
+          "vendeur": "Forza125Shop",
+          "url": "https://www.forza125shop.com/fr/entretien/235-filtre-a-air-honda-350.html",
+          "prix_eur": 21.58,
+          "base_prix": "TVA non explicite",
+          "model_ids": [
+            "honda-forza-350-2026"
+          ],
+          "note": "",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.pieces-honda-moto.com/adv350a-MAT-PEARL-COOL-WHITE-NHB44-2026/adv350at/528996-filtre-a-air/",
+        "https://www.pieces-honda-moto.com/nss350a-PEARL-NIGHTSTAR-BLACK-NHA84-2026/nss350ast/533458-filtre-a-air/",
+        "https://www.hondastore.fr/entretien/adv350a-2026/",
+        "https://www.hondastore.fr/entretien/forza-350-2026/"
+      ],
+      "note": "26,14 € sur les deux microfiches; 26,50 € TTC Honda Store. Le prix 65,10 € correspond au boîtier, pas au filtre."
+    },
+    {
+      "id": "nypso:C2821NYP-0131",
+      "designation": "Filtre à air adaptable Nypso",
+      "reference": "C2821NYP-0131",
+      "associations": [
+        {
+          "model_id": "honda-adv350-2026",
+          "menu_id": "air",
+          "scope": "millésime 2026 uniquement; vérifier code modèle / VIN si doute",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "La Bécanerie",
+          "url": "https://www.la-becanerie.com/filtre-a-air-honda-sh-350-forza-350.html",
+          "prix_eur": 9.5,
+          "base_prix": "prix affiché",
+          "model_ids": [
+            "honda-adv350-2026"
+          ],
+          "note": "",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.la-becanerie.com/filtre-a-air-honda-sh-350-forza-350.html"
+      ],
+      "note": "Équivalent 17210-K1B-D00; ADV350 2022–2026 listé; Forza 350 seulement 2021–2022 chez ce vendeur, ne pas associer automatiquement au 2026."
+    },
+    {
+      "id": "honda:17210-MKT-D00",
+      "designation": "Filtre à air origine Honda",
+      "reference": "17210-MKT-D00",
+      "associations": [
+        {
+          "model_id": "honda-forza-750-2026",
+          "menu_id": "air",
+          "scope": "millésime 2026 uniquement; vérifier code modèle / VIN si doute",
+          "statut": "documenté_2026"
+        },
+        {
+          "model_id": "honda-x-adv-750-2026",
+          "menu_id": "air",
+          "scope": "millésime 2026 uniquement; vérifier code modèle / VIN si doute",
+          "statut": "documenté_2026"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Pièces Honda Moto",
+          "url": "https://www.pieces-honda-moto.com/pieces-detachees/18738-element-comp-filtre-a-air-17210-mkt-d00.html",
+          "prix_eur": null,
+          "base_prix": "TTC",
+          "model_ids": [
+            "honda-forza-750-2026",
+            "honda-x-adv-750-2026"
+          ],
+          "note": "microfiche X-ADV 2026 : 49,90 €",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        },
+        {
+          "vendeur": "Forza750Shop",
+          "url": "https://www.forza750shop.com/fr/filtres-a-air/31-filtre-a-air-origine-honda-17210-mkt-d00.html",
+          "prix_eur": 40.75,
+          "base_prix": "HT",
+          "model_ids": [
+            "honda-forza-750-2026"
+          ],
+          "note": "48,90 € TTC calculés à TVA 20 %",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.pieces-honda-moto.com/pieces-detachees-x-adv-750-nss750-MAT-DEEP-MUD-GRAY-NHD05-2026/adv750t/526355-filtre-a-air/",
+        "https://www.hondastore.fr/entretien/forza-750-2026/"
+      ],
+      "note": "HFA1716 incorrect pour cette génération. HFA1717 correspond à cet OEM mais le catalogue fabricant ne liste pas ces scooters millésime 2026. Ne pas activer Hiflofiltro avant contrôle complémentaire."
+    },
+    {
+      "id": "sifam:98H150",
+      "designation": "Filtre à air adaptable SIFAM",
+      "reference": "98H150",
+      "associations": [
+        {
+          "model_id": "honda-forza-750-2026",
+          "menu_id": "air",
+          "scope": "millésime 2026 uniquement; vérifier code modèle / VIN si doute",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "honda-x-adv-750-2026",
+          "menu_id": "air",
+          "scope": "millésime 2026 uniquement; vérifier code modèle / VIN si doute",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Pièces Racing",
+          "url": "https://www.piecesracing.com/filtre-a-air/6990-filtre-a-air-honda-forza-750-x-adv-750-21-25.html",
+          "prix_eur": 18,
+          "base_prix": "prix affiché",
+          "model_ids": [
+            "honda-forza-750-2026",
+            "honda-x-adv-750-2026"
+          ],
+          "note": "",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.piecesracing.com/filtre-a-air/6990-filtre-a-air-honda-forza-750-x-adv-750-21-25.html"
+      ],
+      "note": "Vendeur annonce E5+ dès 2025 pour les deux; équivalent OEM 17210-MKT-D00; validation fabricant non obtenue."
+    },
+    {
+      "id": "ngk:91131",
+      "designation": "Bougie NGK LMAR8L-9",
+      "reference": "91131",
+      "associations": [
+        {
+          "model_id": "honda-forza-125-2026",
+          "menu_id": "bougie",
+          "scope": "millésime 2026 uniquement; vérifier code modèle / VIN si doute",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "honda-pcx-125-2026",
+          "menu_id": "bougie",
+          "scope": "millésime 2026 uniquement; vérifier code modèle / VIN si doute",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "honda-sh125i-2026",
+          "menu_id": "bougie",
+          "scope": "millésime 2026 uniquement; vérifier code modèle / VIN si doute",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "honda-adv350-2026",
+          "menu_id": "bougie",
+          "scope": "millésime 2026 uniquement; vérifier code modèle / VIN si doute",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "honda-forza-350-2026",
+          "menu_id": "bougie",
+          "scope": "millésime 2026 uniquement; vérifier code modèle / VIN si doute",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "NRBike",
+          "url": "https://nrbike.fr/15436-bougie-ngk-standard-lmar8l-9.html",
+          "prix_eur": 13.61,
+          "base_prix": "TTC",
+          "model_ids": [
+            "honda-forza-125-2026",
+            "honda-pcx-125-2026",
+            "honda-sh125i-2026",
+            "honda-adv350-2026",
+            "honda-forza-350-2026"
+          ],
+          "note": "",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        },
+        {
+          "vendeur": "Cardy",
+          "url": "https://www.cardy.fr/196583-vente-bougie-ngk-lmar8l-9-moto.html",
+          "prix_eur": 14.7,
+          "base_prix": "prix public",
+          "model_ids": [],
+          "note": "Prix club 8,80 €; liste vendeur incomplète pour 2026",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        },
+        {
+          "vendeur": "Speedway",
+          "url": "https://www.speedway.fr/325474-bougies-ngk-lmar8l-9.html",
+          "prix_eur": 16.5,
+          "base_prix": "TTC",
+          "model_ids": [],
+          "note": "Page cache ancienne, stock 0 affiché; prix catalogue 18,30 €",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://nrbike.fr/15436-bougie-ngk-standard-lmar8l-9.html",
+        "https://www.hondastore.fr/entretien/adv350a-2026/",
+        "https://www.hondastore.fr/entretien/forza-350-2026/"
+      ],
+      "note": "NRBike liste les cinq modèles 2026. ADV125 2027 et SH Mode non déduits."
+    },
+    {
+      "id": "honda:23100-K1B-T02",
+      "designation": "Courroie CVT origine Honda",
+      "reference": "23100-K1B-T02",
+      "associations": [
+        {
+          "model_id": "honda-adv350-2026",
+          "menu_id": "courroie",
+          "scope": "millésime 2026 uniquement; vérifier code modèle / VIN si doute",
+          "statut": "documenté_2026"
+        },
+        {
+          "model_id": "honda-forza-350-2026",
+          "menu_id": "courroie",
+          "scope": "millésime 2026 uniquement; vérifier code modèle / VIN si doute",
+          "statut": "candidat_a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Pièces Honda Moto",
+          "url": "https://www.pieces-honda-moto.com/pieces-detachees/46607-courroie-de-commande-23100-k1b-t02.html",
+          "prix_eur": 50.64,
+          "base_prix": "TTC",
+          "model_ids": [
+            "honda-adv350-2026"
+          ],
+          "note": "ADV350 2026 microfiche confirmée; Forza 350 2026 à confirmer sur microfiche",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.pieces-honda-moto.com/adv350a-MAT-PEARL-COOL-WHITE-NHB44-2026/adv350at/528965-cote-mene/",
+        "https://www.hondastore.fr/entretien/adv350a-2026/",
+        "https://www.pieces-honda-moto.com/nss350a-PEARL-FALCON-GRAY-NHC61-2025/nss350as/521693-cote-mene-nss350a-as/"
+      ],
+      "note": "ADV350 : 50,64 € TTC, Honda Store 70 €. Association Forza 2026 candidate seulement (dossier V25 + microfiche 2025). Prix antérieur 90 € non substitué au budget atelier."
+    },
+    {
+      "id": "honda:15410-MFJ-D02",
+      "designation": "Filtre à huile moteur origine Honda",
+      "reference": "15410-MFJ-D02",
+      "associations": [
+        {
+          "model_id": "honda-adv350-2026",
+          "menu_id": "filtre-huile",
+          "scope": "millésime 2026 uniquement; vérifier code modèle / VIN si doute",
+          "statut": "documenté_2026"
+        },
+        {
+          "model_id": "honda-x-adv-750-2026",
+          "menu_id": "filtre-huile",
+          "scope": "millésime 2026 uniquement; vérifier code modèle / VIN si doute",
+          "statut": "documenté_2026"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Pièces Honda Moto",
+          "url": "https://www.pieces-honda-moto.com/pieces-detachees/6596-cartouche-de-filtre-a-huile-filtre-wako-15410-mfj-d02.html",
+          "prix_eur": 16.86,
+          "base_prix": "TTC",
+          "model_ids": [
+            "honda-adv350-2026",
+            "honda-x-adv-750-2026"
+          ],
+          "note": "",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.pieces-honda-moto.com/adv350a-MAT-COAL-BLACK-METALLIC-NHC81-2026/adv350at/528907-carter-moteur/",
+        "https://www.pieces-honda-moto.com/pieces-detachees-x-adv-750-nss750-MAT-PEARL-GLARE-WHITE-NHB54-2026/adv750t/526185-carter-d-huile-pompe-a-huile/"
+      ],
+      "note": "Microfiches ADV350 et X-ADV 2026 montrent MFJ-D02. Honda Store propose MCJ-505 pour ADV350/Forza350/Forza750; ne pas fusionner ces deux codes sans preuve de substitution."
+    },
+    {
+      "id": "honda:15412-MGS-D21",
+      "designation": "Filtre de transmission DCT Honda",
+      "reference": "15412-MGS-D21",
+      "associations": [
+        {
+          "model_id": "honda-forza-750-2026",
+          "menu_id": "filtre-dct",
+          "scope": "millésime 2026 uniquement; vérifier code modèle / VIN si doute",
+          "statut": "documenté_2026"
+        },
+        {
+          "model_id": "honda-x-adv-750-2026",
+          "menu_id": "filtre-dct",
+          "scope": "millésime 2026 uniquement; vérifier code modèle / VIN si doute",
+          "statut": "candidat_a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Forza750Shop",
+          "url": "https://www.forza750shop.com/en/drainage/58-automatic-transmission-oil-filter-for-honda-15412-mgs-d21.html",
+          "prix_eur": 14.08,
+          "base_prix": "HT",
+          "model_ids": [
+            "honda-forza-750-2026"
+          ],
+          "note": "16,90 € TTC calculés à TVA 20 %",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        },
+        {
+          "vendeur": "X-ADV Store",
+          "url": "https://xadvstore.com/fr/products/honda-dct-automatic-oliefilter-15412mgsd21",
+          "prix_eur": 6.98,
+          "base_prix": "TVA non explicite",
+          "model_ids": [],
+          "note": "Texte 2017–2026 mais métadonnées 2017–2025; ne pas publier comme offre 2026 avant clarification",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.hondastore.fr/entretien/forza-750-2026/",
+        "https://xadvstore.com/fr/products/honda-dct-automatic-oliefilter-15412mgsd21"
+      ],
+      "note": "Forza 750 2026 explicite; X-ADV 2026 à recouper. Joint distinct 91302-PA9-003."
+    },
+    {
+      "id": "yamaha:B6H-E4451-00",
+      "designation": "Filtre à air moteur origine",
+      "reference": "B6H-E4451-00",
+      "associations": [
+        {
+          "model_id": "yamaha-nmax-125-2026",
+          "menu_id": "admission",
+          "scope": "BPB3 2026, NMAX standard",
+          "statut": "documenté_2026"
+        },
+        {
+          "model_id": "yamaha-xmax-125-2026",
+          "menu_id": "admission",
+          "scope": "BXM6 2026, XMAX Tech MAX",
+          "statut": "documenté_2026"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Team Menduni",
+          "url": "https://www.team-menduni.com/consommables-d-origine-yamaha-et-produits-yamalube/filtre-a-air-b6he44510000-yamaha",
+          "prix_eur": 22,
+          "base_prix": "prix affiché EUR",
+          "model_ids": [
+            "yamaha-nmax-125-2026",
+            "yamaha-xmax-125-2026"
+          ],
+          "note": "",
+          "controle": "page ou résultat indexé consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://oem-bike-parts.at/en/parts/yamaha/motor-robogo/125cc-349cc/gpd-125-n-max-125/nmax-125-gpd125-a-bpb3-2026/intake",
+        "https://oem-bike-parts.at/en/parts/yamaha/motor-robogo/125cc-349cc/yp-125-x-max-125/xmax-125-tech-max-yp125r-da-bxm6-2026/periodic-maintenance-parts"
+      ],
+      "note": "Même OEM dans les deux microfiches; variantes supplémentaires à vérifier."
+    },
+    {
+      "id": "hiflofiltro:HFA4115",
+      "designation": "Filtre à air adaptable",
+      "reference": "HFA4115",
+      "associations": [
+        {
+          "model_id": "yamaha-nmax-125-2026",
+          "menu_id": "admission",
+          "scope": "BPB3 2026, NMAX standard; fabricant NMAX GPD125 A 2021–2026",
+          "statut": "documenté_2026"
+        },
+        {
+          "model_id": "yamaha-xmax-125-2026",
+          "menu_id": "admission",
+          "scope": "OEM identique mais fabricant XMAX 2021–2024 seulement",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Eco Motos Pièces",
+          "url": "https://ecomotospieces.com/p/368584-filtre-a-air-hiflofiltro-hfa4115-yamaha.html",
+          "prix_eur": 13.02,
+          "base_prix": "prix affiché EUR",
+          "model_ids": [
+            "yamaha-nmax-125-2026"
+          ],
+          "note": "Vendeur liste NMAX 2022–2025; fabricant couvre 2026. Vérifier au panier. Ne pas publier pour XMAX 2026 sans confirmation.",
+          "controle": "page ou résultat indexé consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.hiflofiltro.com/catalogue/filter/HFA4115",
+        "https://oem-bike-parts.at/en/parts/yamaha/motor-robogo/125cc-349cc/gpd-125-n-max-125/nmax-125-gpd125-a-bpb3-2026/intake",
+        "https://oem-bike-parts.at/en/parts/yamaha/motor-robogo/125cc-349cc/yp-125-x-max-125/xmax-125-tech-max-yp125r-da-bxm6-2026/periodic-maintenance-parts"
+      ],
+      "note": ""
+    },
+    {
+      "id": "yamaha:B8R-E7641-00",
+      "designation": "Courroie CVT origine NMAX",
+      "reference": "B8R-E7641-00",
+      "associations": [
+        {
+          "model_id": "yamaha-nmax-125-2026",
+          "menu_id": "transmission",
+          "scope": "BPB3 2026, NMAX standard et Tech MAX BUJ3 2026",
+          "statut": "documenté_2026"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Asian Scootparts",
+          "url": "https://www.asian-scootparts.com/fr/nmax-202526/8745-courroie-yamaha-nmax-2025-2026.html",
+          "prix_eur": 32,
+          "base_prix": "prix affiché EUR; fiscalité/import à confirmer",
+          "model_ids": [
+            "yamaha-nmax-125-2026"
+          ],
+          "note": "Offre import: ne pas utiliser comme prix France TTC. ",
+          "controle": "page ou résultat indexé consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://oem-bike-parts.si/en/parts/yamaha/motor-robogo/125cc-349cc/gpd-125-n-max-125/nmax-125-gpd125-a-bpb3-2026/clutch",
+        "https://oem-bike-parts.si/fr/parts/yamaha/motor-robogo/125cc-349cc/gpd-125-n-max-125/nmax-125-tech-max-gpd125d-a-buj3-2026/clutch"
+      ],
+      "note": "Origine 2026 confirmée; tarif France à relever."
+    },
+    {
+      "id": "yamaha:B9Y-E7641-00",
+      "designation": "Courroie CVT origine XMAX",
+      "reference": "B9Y-E7641-00",
+      "associations": [
+        {
+          "model_id": "yamaha-xmax-125-2026",
+          "menu_id": "transmission",
+          "scope": "BXM6 2026, XMAX Tech MAX",
+          "statut": "documenté_2026"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Team Menduni",
+          "url": "https://www.team-menduni.com/consommables-d-origine-yamaha-et-produits-yamalube/courroie-trapezoidale-b9ye76410000-yamaha",
+          "prix_eur": 56,
+          "base_prix": "prix affiché EUR",
+          "model_ids": [
+            "yamaha-xmax-125-2026"
+          ],
+          "note": "Cache ancien, stock à confirmer",
+          "controle": "page ou résultat indexé consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://oem-bike-parts.at/en/parts/yamaha/motor-robogo/125cc-349cc/yp-125-x-max-125/xmax-125-tech-max-yp125r-da-bxm6-2026/periodic-maintenance-parts"
+      ],
+      "note": ""
+    },
+    {
+      "id": "dayco:C2828DAY-0165",
+      "designation": "Courroie CVT Dayco Power",
+      "reference": "C2828DAY-0165",
+      "associations": [
+        {
+          "model_id": "yamaha-xmax-125-2026",
+          "menu_id": "transmission",
+          "scope": "Vendeur 2021–2025; OEM B9Y-E7641-00",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "La Bécanerie",
+          "url": "https://www.la-becanerie.com/courroie-dayco-power-yamaha-x-max-125-2020-25-remplace-l-oem-b9y-e7641-00.html",
+          "prix_eur": 37.9,
+          "base_prix": "prix affiché EUR",
+          "model_ids": [
+            "yamaha-xmax-125-2026"
+          ],
+          "note": "Ne pas afficher comme compatible 2026 tant que confirmation non obtenue.",
+          "controle": "page ou résultat indexé consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://oem-bike-parts.at/en/parts/yamaha/motor-robogo/125cc-349cc/yp-125-x-max-125/xmax-125-tech-max-yp125r-da-bxm6-2026/periodic-maintenance-parts",
+        "https://www.la-becanerie.com/courroie-dayco-power-yamaha-x-max-125-2020-25-remplace-l-oem-b9y-e7641-00.html"
+      ],
+      "note": ""
+    },
+    {
+      "id": "ngk:CPR8EA-9",
+      "designation": "Bougie NGK CPR8EA-9",
+      "reference": "CPR8EA-9",
+      "associations": [
+        {
+          "model_id": "yamaha-nmax-125-2026",
+          "menu_id": "allumage",
+          "scope": "BPB3 2026, NMAX standard",
+          "statut": "documenté_2026"
+        },
+        {
+          "model_id": "yamaha-xmax-125-2026",
+          "menu_id": "allumage",
+          "scope": "BXM6 2026, XMAX Tech MAX",
+          "statut": "documenté_2026"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Cardy",
+          "url": "https://www.cardy.fr/116942-vente-ngk-bougie-cpr8ea-9-moto.html",
+          "prix_eur": 19,
+          "base_prix": "prix public affiché EUR",
+          "model_ids": [
+            "yamaha-nmax-125-2026",
+            "yamaha-xmax-125-2026"
+          ],
+          "note": "Prix Club 11,40 €, à distinguer du prix public.",
+          "controle": "page ou résultat indexé consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://oem-bike-parts.fr/cz/parts/yamaha/motor-robogo/125cc-349cc/gpd-125-n-max-125/nmax-125-gpd125-a-bpb3-2026/cylinder",
+        "https://oem-bike-parts.at/en/parts/yamaha/motor-robogo/125cc-349cc/yp-125-x-max-125/xmax-125-tech-max-yp125r-da-bxm6-2026/periodic-maintenance-parts",
+        "https://www.yamahacenteramsterdam.nl/en/product-category-2/winkel/service-parts-spark-plugs/page/9/",
+        "https://www.asian-scootparts.com/fr/nmax-202024/6811-bougie-yamaha-nmax-20202026.html"
+      ],
+      "note": "OEM 94701-00415; équivalence 94700-00415 affichée par vendeur NMAX."
+    },
+    {
+      "id": "yamaha:BAL-E7632-00",
+      "designation": "Galet variateur NMAX",
+      "reference": "BAL-E7632-00",
+      "associations": [
+        {
+          "model_id": "yamaha-nmax-125-2026",
+          "menu_id": "transmission",
+          "scope": "BPB3 2026, NMAX standard",
+          "statut": "documenté_2026"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://oem-bike-parts.si/en/parts/yamaha/motor-robogo/125cc-349cc/gpd-125-n-max-125/nmax-125-gpd125-a-bpb3-2026/clutch"
+      ],
+      "note": "Lien Audemar historique à reconfirmer; prix ancien 26,82 €/6 non revalidé."
+    },
+    {
+      "id": "yamaha:44D-E7653-00",
+      "designation": "Patin variateur NMAX",
+      "reference": "44D-E7653-00",
+      "associations": [
+        {
+          "model_id": "yamaha-nmax-125-2026",
+          "menu_id": "transmission",
+          "scope": "BPB3 2026, NMAX standard",
+          "statut": "documenté_2026"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://oem-bike-parts.si/en/parts/yamaha/motor-robogo/125cc-349cc/gpd-125-n-max-125/nmax-125-gpd125-a-bpb3-2026/clutch"
+      ],
+      "note": "Prix ancien 6,20 €/unité non revalidé."
+    },
+    {
+      "id": "yamaha:B9Y-E7632-00",
+      "designation": "Galet variateur XMAX",
+      "reference": "B9Y-E7632-00",
+      "associations": [
+        {
+          "model_id": "yamaha-xmax-125-2026",
+          "menu_id": "transmission",
+          "scope": "BXM6 2026, XMAX Tech MAX",
+          "statut": "documenté_2026"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://oem-bike-parts.at/en/parts/yamaha/motor-robogo/125cc-349cc/yp-125-x-max-125/xmax-125-tech-max-yp125r-da-bxm6-2026/clutch"
+      ],
+      "note": "Lien Audemar historique à reconfirmer; prix ancien 26,82 €/6 non revalidé."
+    },
+    {
+      "id": "yamaha:B7J-E4450-00",
+      "designation": "Filtre à air moteur origine RayZR",
+      "reference": "B7J-E4450-00",
+      "associations": [
+        {
+          "model_id": "yamaha-rayzr",
+          "menu_id": "filtre_air",
+          "scope": "BUV8 2026; ne pas extrapoler 2027",
+          "statut": "documenté_2026"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Yamaha RAW",
+          "url": "https://www.yamaharaw.com/en/genuine-yamaha-spare-parts/1435806-element-filtre-a-ai-b7j-e4450-00.html",
+          "prix_eur": 16.67,
+          "base_prix": "prix affiché EUR; confirmer TTC France au panier",
+          "model_ids": [
+            "yamaha-rayzr"
+          ],
+          "note": "Approvisionnement Yamaha annoncé. Distinguer de B7J-E4451-00: prix 14,10 € historique ne correspond pas au même OEM; ne pas les déclarer interchangeables.",
+          "controle": "page ou résultat indexé consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.yamaharaw.com/en/oem-parts-finder-yamaha/2026/125/2004003-rayzr/e-daf00543b8ce4a6b30488718341733d2f73daa36305fdd45d2ee2e2f394e77bf-admission",
+        "https://www.team-menduni.com/consommables-scooter-yamaha-rayzr-sek81"
+      ],
+      "note": "Distinguer de B7J-E4451-00: prix 14,10 € historique ne correspond pas au même OEM; ne pas les déclarer interchangeables."
+    },
+    {
+      "id": "yamaha:B7J-E7641-00",
+      "designation": "Courroie CVT origine RayZR",
+      "reference": "B7J-E7641-00",
+      "associations": [
+        {
+          "model_id": "yamaha-rayzr",
+          "menu_id": "courroie",
+          "scope": "BUV8 2026; ne pas extrapoler 2027",
+          "statut": "documenté_2026"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Yamaha RAW",
+          "url": "https://www.yamaharaw.com/en/genuine-yamaha-spare-parts/1510948-courroie-trapezoidal-b7j-e7641-00.html",
+          "prix_eur": 29.58,
+          "base_prix": "prix affiché EUR; confirmer TTC France au panier",
+          "model_ids": [
+            "yamaha-rayzr"
+          ],
+          "note": "Approvisionnement Yamaha annoncé. ",
+          "controle": "page ou résultat indexé consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.yamaharaw.com/en/oem-parts-finder-yamaha/2026/125/2004003-rayzr/e-f86f23fe185b535ded1647d7b7c246d3a27786c9192cba00fc70e47c97991d8e-clucth",
+        "https://oem-bike-parts.fr/fr/parts/yamaha/motor-robogo/125cc-349cc/rayzr-125/rayzr-lcg125-buv8-2026/clutch"
+      ],
+      "note": ""
+    },
+    {
+      "id": "yamaha:B7J-E7632-10",
+      "designation": "Galet variateur RayZR",
+      "reference": "B7J-E7632-10",
+      "associations": [
+        {
+          "model_id": "yamaha-rayzr",
+          "menu_id": "galets",
+          "scope": "BUV8 2026; ne pas extrapoler 2027",
+          "statut": "documenté_2026"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Yamaha RAW",
+          "url": "https://www.yamaharaw.com/en/genuine-yamaha-spare-parts/1491787-poids-b7j-e7632-10.html",
+          "prix_eur": 3.88,
+          "base_prix": "prix affiché EUR; confirmer TTC France au panier",
+          "model_ids": [
+            "yamaha-rayzr"
+          ],
+          "note": "Approvisionnement Yamaha annoncé. 6 unités = 23,28 € au prix affiché; Neubert (DE) 7,50 €/unité, fiscalité à confirmer.",
+          "controle": "page ou résultat indexé consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.yamaharaw.com/en/oem-parts-finder-yamaha/2026/125/2004003-rayzr/e-f86f23fe185b535ded1647d7b7c246d3a27786c9192cba00fc70e47c97991d8e-clucth",
+        "https://www.neubert-racing.com/yamaha/2026/rayzrlcg125/kupplung"
+      ],
+      "note": "6 unités = 23,28 € au prix affiché; Neubert (DE) 7,50 €/unité, fiscalité à confirmer."
+    },
+    {
+      "id": "yamaha:1GC-E7653-01",
+      "designation": "Patin variateur RayZR",
+      "reference": "1GC-E7653-01",
+      "associations": [
+        {
+          "model_id": "yamaha-rayzr",
+          "menu_id": "guides",
+          "scope": "BUV8 2026; ne pas extrapoler 2027",
+          "statut": "documenté_2026"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Yamaha RAW",
+          "url": "https://www.yamaharaw.com/en/genuine-yamaha-spare-parts/1391673-potence-1gc-e7653-01.html",
+          "prix_eur": 2.55,
+          "base_prix": "prix affiché EUR; confirmer TTC France au panier",
+          "model_ids": [
+            "yamaha-rayzr"
+          ],
+          "note": "Approvisionnement Yamaha annoncé. 3 unités = 7,65 € au prix affiché; Neubert (DE) 4,60 €/unité.",
+          "controle": "page ou résultat indexé consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.yamaharaw.com/en/oem-parts-finder-yamaha/2026/125/2004003-rayzr/e-f86f23fe185b535ded1647d7b7c246d3a27786c9192cba00fc70e47c97991d8e-clucth",
+        "https://www.neubert-racing.com/yamaha/2026/rayzrlcg125/kupplung"
+      ],
+      "note": "3 unités = 7,65 € au prix affiché; Neubert (DE) 4,60 €/unité."
+    },
+    {
+      "id": "ngk:CR6HSA",
+      "designation": "Bougie NGK CR6HSA",
+      "reference": "CR6HSA",
+      "associations": [
+        {
+          "model_id": "yamaha-rayzr",
+          "menu_id": "bougie",
+          "scope": "BUV8 2026; ne pas extrapoler 2027",
+          "statut": "documenté_2026"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Speedway",
+          "url": "https://www.speedway.fr/259774-bougie-ngk-standard-cr6hsa.html",
+          "prix_eur": 7.25,
+          "base_prix": "TTC",
+          "model_ids": [
+            "yamaha-rayzr"
+          ],
+          "note": "Stock annoncé nul; ne pas afficher comme disponible.",
+          "controle": "page ou résultat indexé consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://oem-bike-parts.hr/en/parts/yamaha/motor-robogo/125cc-349cc/rayzr-125/rayzr-lcg125-buv8-2026/cylinder-head",
+        "https://www.kfm-motorraeder.de/en/item/yamaha-947010037200",
+        "https://www.yamaharaw.com/en/oem-parts-finder-yamaha/2024/125/2002726-rayzr/e-45927982b586d6e41df70705a9fd719b71f641cea9a543933a9eba84d85d1047-branch-holder"
+      ],
+      "note": "94701-00372; ancienne ref 94703-00894 remplacée selon catalogue 2024."
+    },
+    {
+      "id": "piaggio:CM309702",
+      "designation": "Galet origine Liberty",
+      "reference": "CM309702",
+      "associations": [
+        {
+          "model_id": "piaggio-liberty",
+          "menu_id": "transmission",
+          "scope": "E5+ EU 2025; millésime 2026/2027 à confirmer par catalogue/VIN",
+          "statut": "documenté_2025"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Aprilia Parts",
+          "url": "https://aprilia-parts.nl/en/parts-catalog/piaggio-liberty-125-i-get-e5-eu-125-2025/driving-pulley",
+          "prix_eur": 6.07,
+          "base_prix": "TVA France non confirmée",
+          "model_ids": [
+            "piaggio-liberty"
+          ],
+          "note": "Prix unitaire; quantité 6; total 36.42 EUR.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://aprilia-parts.nl/en/parts-catalog/piaggio-liberty-125-i-get-e5-eu-125-2025/driving-pulley"
+      ],
+      "note": "Quantité 6; ne pas confondre galets des deux modèles."
+    },
+    {
+      "id": "piaggio:1A015789",
+      "designation": "Guide variateur Liberty",
+      "reference": "1A015789",
+      "associations": [
+        {
+          "model_id": "piaggio-liberty",
+          "menu_id": "transmission",
+          "scope": "E5+ EU 2025; millésime 2026/2027 à confirmer par catalogue/VIN",
+          "statut": "documenté_2025"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Aprilia Parts",
+          "url": "https://aprilia-parts.nl/en/parts-catalog/piaggio-liberty-125-i-get-e5-eu-125-2025/driving-pulley",
+          "prix_eur": 2.25,
+          "base_prix": "TVA France non confirmée",
+          "model_ids": [
+            "piaggio-liberty"
+          ],
+          "note": "Prix unitaire; quantité 3; total 6.75 EUR.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://aprilia-parts.nl/en/parts-catalog/piaggio-liberty-125-i-get-e5-eu-125-2025/driving-pulley"
+      ],
+      "note": "Quantité 3; ne pas confondre galets des deux modèles."
+    },
+    {
+      "id": "piaggio:CM309802",
+      "designation": "Variateur complet Liberty",
+      "reference": "CM309802",
+      "associations": [
+        {
+          "model_id": "piaggio-liberty",
+          "menu_id": "transmission",
+          "scope": "E5+ EU 2025; millésime 2026/2027 à confirmer par catalogue/VIN",
+          "statut": "documenté_2025"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Aprilia Parts",
+          "url": "https://aprilia-parts.nl/en/parts-catalog/piaggio-liberty-125-i-get-e5-eu-125-2025/driving-pulley",
+          "prix_eur": 100.48,
+          "base_prix": "TVA France non confirmée",
+          "model_ids": [
+            "piaggio-liberty"
+          ],
+          "note": "Prix unitaire; quantité 1; total 100.48 EUR.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://aprilia-parts.nl/en/parts-catalog/piaggio-liberty-125-i-get-e5-eu-125-2025/driving-pulley"
+      ],
+      "note": "Quantité 1; ne pas confondre galets des deux modèles."
+    },
+    {
+      "id": "piaggio:CM308506",
+      "designation": "Galet origine Medley",
+      "reference": "CM308506",
+      "associations": [
+        {
+          "model_id": "piaggio-medley-125-2026",
+          "menu_id": "transmission",
+          "scope": "E5+ EU 2025; millésime 2026/2027 à confirmer par catalogue/VIN",
+          "statut": "documenté_2025"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Aprilia Parts",
+          "url": "https://aprilia-parts.nl/en/parts-catalog/piaggio-medley-125-e5-eu-125-2025/driving-pulley",
+          "prix_eur": 4.02,
+          "base_prix": "TVA France non confirmée",
+          "model_ids": [
+            "piaggio-medley-125-2026"
+          ],
+          "note": "Prix unitaire; quantité 6; total 24.12 EUR.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://aprilia-parts.nl/en/parts-catalog/piaggio-medley-125-e5-eu-125-2025/driving-pulley"
+      ],
+      "note": "Quantité 6; ne pas confondre galets des deux modèles."
+    },
+    {
+      "id": "piaggio:CM308502",
+      "designation": "Galet origine SR GT 19x17 mm 10 g",
+      "reference": "CM308502",
+      "associations": [
+        {
+          "model_id": "aprilia-sr-gt",
+          "menu_id": "transmission",
+          "scope": "E5+ EU 2025; millésime 2026/2027 à confirmer par catalogue/VIN",
+          "statut": "documenté_2025"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Aprilia Parts",
+          "url": "https://aprilia-parts.nl/en/parts-catalog/aprilia-sr-gt-125-e5-eu-125-2025/driving-pulley",
+          "prix_eur": 4.69,
+          "base_prix": "TVA France non confirmée",
+          "model_ids": [
+            "aprilia-sr-gt"
+          ],
+          "note": "Prix unitaire; quantité 6; total 28.14 EUR.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://aprilia-parts.nl/en/parts-catalog/aprilia-sr-gt-125-e5-eu-125-2025/driving-pulley"
+      ],
+      "note": "Quantité 6; ne pas confondre galets des deux modèles."
+    },
+    {
+      "id": "piaggio:1A015664",
+      "designation": "Guide variateur Medley / SR GT",
+      "reference": "1A015664",
+      "associations": [
+        {
+          "model_id": "piaggio-medley-125-2026",
+          "menu_id": "transmission",
+          "scope": "E5+ EU 2025; millésime 2026/2027 à confirmer par catalogue/VIN",
+          "statut": "documenté_2025"
+        },
+        {
+          "model_id": "aprilia-sr-gt",
+          "menu_id": "transmission",
+          "scope": "E5+ EU 2025; millésime 2026/2027 à confirmer par catalogue/VIN",
+          "statut": "documenté_2025"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Aprilia Parts",
+          "url": "https://aprilia-parts.nl/en/parts-catalog/piaggio-medley-125-e5-eu-125-2025/driving-pulley",
+          "prix_eur": 1.66,
+          "base_prix": "TVA France non confirmée",
+          "model_ids": [
+            "piaggio-medley-125-2026",
+            "aprilia-sr-gt"
+          ],
+          "note": "Prix unitaire; quantité 3; total 4.98 EUR.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://aprilia-parts.nl/en/parts-catalog/piaggio-medley-125-e5-eu-125-2025/driving-pulley",
+        "https://aprilia-parts.nl/en/parts-catalog/aprilia-sr-gt-125-e5-eu-125-2025/driving-pulley"
+      ],
+      "note": "Quantité 3; ne pas confondre galets des deux modèles."
+    },
+    {
+      "id": "piaggio:1A011455",
+      "designation": "Courroie origine Medley / SR GT",
+      "reference": "1A011455",
+      "associations": [
+        {
+          "model_id": "piaggio-medley-125-2026",
+          "menu_id": "transmission",
+          "scope": "E5+ EU 2025; millésime 2026/2027 à confirmer par catalogue/VIN",
+          "statut": "documenté_2025"
+        },
+        {
+          "model_id": "aprilia-sr-gt",
+          "menu_id": "transmission",
+          "scope": "E5+ EU 2025; millésime 2026/2027 à confirmer par catalogue/VIN",
+          "statut": "documenté_2025"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Velototal",
+          "url": "https://www.velototal.fr/scooter/entrainement-de-scooter/transmission-chaines-courroies/courroie-de-transmission/51713/courroie-trapezoidale/d-entrainement-originale-piaggio-1a011455-pour-piaggio-medley-125-150-vespa-lx-150-gts-125-150-primavera",
+          "prix_eur": 39.9,
+          "base_prix": "TVA incluse",
+          "model_ids": [
+            "piaggio-medley-125-2026"
+          ],
+          "note": "En stock sur page; application Medley annoncée.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        },
+        {
+          "vendeur": "Scooterpieces",
+          "url": "https://www.scooterpieces.fr/product/courroie-piaggio-125-medley-2016-125-vespa-gts-2016-125-aprilia-sr-gt-compact-2021-1a011455",
+          "prix_eur": 69.3,
+          "base_prix": "TVA France non confirmée",
+          "model_ids": [
+            "piaggio-medley-125-2026",
+            "aprilia-sr-gt"
+          ],
+          "note": "Rupture; ne pas recommander comme disponible.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://aprilia-parts.nl/en/parts-catalog/piaggio-medley-125-e5-eu-125-2025/driving-pulley",
+        "https://aprilia-parts.nl/en/parts-catalog/aprilia-sr-gt-125-e5-eu-125-2025/driving-pulley",
+        "https://www.scooterpieces.fr/product/courroie-piaggio-125-medley-2016-125-vespa-gts-2016-125-aprilia-sr-gt-compact-2021-1a011455"
+      ],
+      "note": ""
+    },
+    {
+      "id": "piaggio:1A018437",
+      "designation": "Filtre à air Liberty",
+      "reference": "1A018437",
+      "associations": [
+        {
+          "model_id": "piaggio-liberty",
+          "menu_id": "admission",
+          "scope": "E5+ EU 2025; millésime 2026/2027 à confirmer par catalogue/VIN",
+          "statut": "documenté_2025"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Aprilia Parts",
+          "url": "https://aprilia-parts.nl/en/parts-catalog/piaggio-liberty-125-i-get-e5-eu-125-2025/air-filter",
+          "prix_eur": 21.14,
+          "base_prix": "TVA France non confirmée",
+          "model_ids": [
+            "piaggio-liberty"
+          ],
+          "note": "",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://aprilia-parts.nl/en/parts-catalog/piaggio-liberty-125-i-get-e5-eu-125-2025/air-filter"
+      ],
+      "note": ""
+    },
+    {
+      "id": "piaggio:1A016566",
+      "designation": "Filtre à air Medley / SR GT",
+      "reference": "1A016566",
+      "associations": [
+        {
+          "model_id": "piaggio-medley-125-2026",
+          "menu_id": "admission",
+          "scope": "E5+ EU 2025; millésime 2026/2027 à confirmer par catalogue/VIN",
+          "statut": "a_confirmer"
+        },
+        {
+          "model_id": "aprilia-sr-gt",
+          "menu_id": "admission",
+          "scope": "E5+ EU 2025; millésime 2026/2027 à confirmer par catalogue/VIN",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://aprilia-parts.nl/en/parts-catalog/aprilia-sr-gt-125-e5-eu-125-2025",
+        "https://arnoroule.fr/accueil/236900289-filtre-a-air-origine-piaggio-125-sr-gt-2021-medley-2020-a-2021-1a016566-.html"
+      ],
+      "note": "SR GT E5+ 2025 documenté; Medley association historique à reconfirmer sur microfiche; ancien prix 14,81 EUR non revérifié dans ce lot."
+    },
+    {
+      "id": "piaggio:1A022356",
+      "designation": "Filtre à huile origine SR GT",
+      "reference": "1A022356",
+      "associations": [
+        {
+          "model_id": "aprilia-sr-gt",
+          "menu_id": "huile",
+          "scope": "E5+ EU 2025; millésime 2026/2027 à confirmer par catalogue/VIN",
+          "statut": "documenté_2025"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://aprilia-parts.nl/en/parts-catalog/aprilia-sr-gt-125-e5-eu-125-2025",
+        "https://aprilia-parts.nl/en/parts-catalog/aprilia-sr-gt-125-e5-eu-125-2024/flywheel-magneto-cover-oil-filter"
+      ],
+      "note": "Medley et Liberty associations historiques à reconfirmer avant mutualisation commerciale; ancien tarif 17,36 EUR non revérifié."
+    },
+    {
+      "id": "piaggio:1A023737",
+      "designation": "Courroie Liberty référence catalogue",
+      "reference": "1A023737",
+      "associations": [
+        {
+          "model_id": "piaggio-liberty",
+          "menu_id": "transmission",
+          "scope": "E5+ EU 2025; millésime 2026/2027 à confirmer par catalogue/VIN",
+          "statut": "documenté_2025"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://aprilia-parts.nl/en/parts-catalog/piaggio-liberty-125-i-get-e5-eu-125-2025/driving-pulley"
+      ],
+      "note": "Indisponible sur microfiche."
+    },
+    {
+      "id": "piaggio:1A028358",
+      "designation": "Courroie Liberty remplacement annoncé",
+      "reference": "1A028358",
+      "associations": [
+        {
+          "model_id": "piaggio-liberty",
+          "menu_id": "transmission",
+          "scope": "E5+ EU 2025; millésime 2026/2027 à confirmer par catalogue/VIN",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://www.piese.com.ro/curea-transmisie-20x785-originale-piaggio-liberty-125-iget-2426-vespa-sprint-125-26-4t-3v-ac-125cc-piesa-167773554.html",
+        "https://aprilia-parts.nl/en/parts-catalog/piaggio-liberty-125-i-get-e5-eu-125-2025/driving-pulley"
+      ],
+      "note": "Vendeur roumain annonce équivalence 1A023737 et 1A028358, prix 174 RON; aucune offre EUR France ni confirmation constructeur."
+    },
+    {
+      "id": "suzuki:27601-27L00-000",
+      "designation": "Courroie origine",
+      "reference": "27601-27L00-000",
+      "associations": [
+        {
+          "model_id": "suzuki-burgman-street",
+          "menu_id": "courroie",
+          "scope": "UB125LNM M4 P21 Europe 2024; 2027 non confirmé",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Pièces Suz",
+          "url": "https://www.pieces-suz.com/suzuki-moto/125-SCOOTER/BURGMAN/2024/UB125LNM-2024-M4-P21-/MOTEUR-TRANSMISSION/TRANSMISSION-1-/2884000000/2884319275/M/13086",
+          "prix_eur": 55.16,
+          "base_prix": "TTC",
+          "model_ids": [
+            "suzuki-burgman-street"
+          ],
+          "note": "Prix pièce",
+          "controle": "Consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.pieces-suz.com/suzuki-moto/125-SCOOTER/BURGMAN/2024/UB125LNM-2024-M4-P21-/MOTEUR-TRANSMISSION/TRANSMISSION-1-/2884000000/2884319275/M/13086"
+      ],
+      "note": "Prix pièce"
+    },
+    {
+      "id": "suzuki:21650-08K10-000",
+      "designation": "Galet origine",
+      "reference": "21650-08K10-000",
+      "associations": [
+        {
+          "model_id": "suzuki-burgman-street",
+          "menu_id": "galets",
+          "scope": "UB125LNM M4 P21 Europe 2024; 2027 non confirmé",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Pièces Suz",
+          "url": "https://www.pieces-suz.com/suzuki-moto/125-SCOOTER/BURGMAN/2024/UB125LNM-2024-M4-P21-/MOTEUR-TRANSMISSION/TRANSMISSION-1-/2884000000/2884319275/M/13086",
+          "prix_eur": 7.96,
+          "base_prix": "TTC",
+          "model_ids": [
+            "suzuki-burgman-street"
+          ],
+          "note": "Prix unitaire; 6 = 47,76 €",
+          "controle": "Consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.pieces-suz.com/suzuki-moto/125-SCOOTER/BURGMAN/2024/UB125LNM-2024-M4-P21-/MOTEUR-TRANSMISSION/TRANSMISSION-1-/2884000000/2884319275/M/13086"
+      ],
+      "note": "Prix unitaire; 6 = 47,76 €"
+    },
+    {
+      "id": "suzuki:21481-29L00-000",
+      "designation": "Guide variateur origine",
+      "reference": "21481-29L00-000",
+      "associations": [
+        {
+          "model_id": "suzuki-burgman-street",
+          "menu_id": "galets",
+          "scope": "UB125LNM M4 P21 Europe 2024; 2027 non confirmé",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Pièces Suz",
+          "url": "https://www.pieces-suz.com/suzuki-moto/125-SCOOTER/BURGMAN/2024/UB125LNM-2024-M4-P21-/MOTEUR-TRANSMISSION/TRANSMISSION-1-/2884000000/2884319275/M/13086",
+          "prix_eur": 6.01,
+          "base_prix": "TTC",
+          "model_ids": [
+            "suzuki-burgman-street"
+          ],
+          "note": "Remplace 21481-08K00-000 selon microfiche; prix unitaire",
+          "controle": "Consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.pieces-suz.com/suzuki-moto/125-SCOOTER/BURGMAN/2024/UB125LNM-2024-M4-P21-/MOTEUR-TRANSMISSION/TRANSMISSION-1-/2884000000/2884319275/M/13086"
+      ],
+      "note": "Remplace 21481-08K00-000 selon microfiche; prix unitaire"
+    },
+    {
+      "id": "suzuki:13700-02810-000",
+      "designation": "Filtre à air origine",
+      "reference": "13700-02810-000",
+      "associations": [
+        {
+          "model_id": "suzuki-burgman-street",
+          "menu_id": "filtre_air",
+          "scope": "UB125 EX 2023 et plus selon Suzuki France; 2027 à vérifier",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://accessoires-moto.suzuki.fr/burgman-street-ub-125-ex-2023-et-plus",
+        "https://accessoires-moto.suzuki.fr/suzuki-moto/1370002810000-filtre-a-air.html"
+      ],
+      "note": "Prix direct non relu; ne pas réutiliser prix historique comme actuel"
+    },
+    {
+      "id": "ngk:92474",
+      "designation": "Bougie MR7E-9",
+      "reference": "92474",
+      "associations": [
+        {
+          "model_id": "suzuki-burgman-street",
+          "menu_id": "bougie",
+          "scope": "UB125 EX 2023–2026 selon vendeur; 2027 non confirmé",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Motárea",
+          "url": "https://motarea.com/en/spark-plugs/146291-standard-spark-plug-mr7e-9-ngk-92474.html",
+          "prix_eur": 8.21,
+          "base_prix": "TVA France non explicite",
+          "model_ids": [
+            "suzuki-burgman-street"
+          ],
+          "note": "Prix promotionnel catalogue; vérifier au panier et compatibilité exacte avant commande",
+          "controle": "Consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://motarea.com/en/vehicles/suzuki/burgman-street-125/",
+        "https://motarea.com/en/spark-plugs/146291-standard-spark-plug-mr7e-9-ngk-92474.html"
+      ],
+      "note": "Prix promotionnel catalogue; vérifier au panier et compatibilité exacte avant commande"
+    },
+    {
+      "id": "ebc:S624",
+      "designation": "Mâchoires arrière",
+      "reference": "S624",
+      "associations": [
+        {
+          "model_id": "suzuki-burgman-street",
+          "menu_id": "freinage",
+          "scope": "UB125 EX 2023–2026 selon vendeur; 2027 non confirmé",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Motárea",
+          "url": "https://motarea.com/en/brake-pads-shoes/191049-carbon-graphite-x-brake-shoes-ebc-s624.html",
+          "prix_eur": 14.51,
+          "base_prix": "TVA France non explicite",
+          "model_ids": [
+            "suzuki-burgman-street"
+          ],
+          "note": "Prix promotionnel catalogue; vérifier au panier et compatibilité exacte avant commande",
+          "controle": "Consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://motarea.com/en/vehicles/suzuki/burgman-street-125/",
+        "https://motarea.com/en/brake-pads-shoes/191049-carbon-graphite-x-brake-shoes-ebc-s624.html"
+      ],
+      "note": "Prix promotionnel catalogue; vérifier au panier et compatibilité exacte avant commande"
+    },
+    {
+      "id": "ebc:SFA652",
+      "designation": "Plaquettes avant",
+      "reference": "SFA652",
+      "associations": [
+        {
+          "model_id": "suzuki-burgman-street",
+          "menu_id": "freinage",
+          "scope": "UB125 EX 2023–2026 selon vendeur; 2027 non confirmé",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Motárea",
+          "url": "https://motarea.com/en/brake-pads-shoes/192008-sfa-organic-front-brake-pads-ebc-sfa652.html",
+          "prix_eur": 6.09,
+          "base_prix": "TVA France non explicite",
+          "model_ids": [
+            "suzuki-burgman-street"
+          ],
+          "note": "Prix promotionnel catalogue; vérifier au panier et compatibilité exacte avant commande",
+          "controle": "Consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://motarea.com/en/vehicles/suzuki/burgman-street-125/",
+        "https://motarea.com/en/brake-pads-shoes/192008-sfa-organic-front-brake-pads-ebc-sfa652.html"
+      ],
+      "note": "Prix promotionnel catalogue; vérifier au panier et compatibilité exacte avant commande"
+    },
+    {
+      "id": "tvs:K2070230",
+      "designation": "Courroie origine",
+      "reference": "K2070230",
+      "associations": [
+        {
+          "model_id": "tvs-jupiter",
+          "menu_id": "courroie",
+          "scope": "Jupiter 125 catalogue export Inde; version France non confirmée",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://mintwellautotech.com/en/catalogue/tvs/tvs-jupiter-125/assembly/FIG.06",
+        "https://france.tvsmotor.com/fr/nos-mod%C3%A8les/jupiter-125"
+      ],
+      "note": "Aucun tarif France établi; ne pas publier comme compatible France"
+    },
+    {
+      "id": "tvs:KL070040",
+      "designation": "Galet origine",
+      "reference": "KL070040",
+      "associations": [
+        {
+          "model_id": "tvs-jupiter",
+          "menu_id": "galets",
+          "scope": "Jupiter 125 catalogue export Inde; version France non confirmée",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://mintwellautotech.com/en/catalogue/tvs/tvs-jupiter-125/assembly/FIG.06",
+        "https://france.tvsmotor.com/fr/nos-mod%C3%A8les/jupiter-125"
+      ],
+      "note": "Aucun tarif France établi; ne pas publier comme compatible France"
+    },
+    {
+      "id": "tvs:K2070040",
+      "designation": "Guide variateur",
+      "reference": "K2070040",
+      "associations": [
+        {
+          "model_id": "tvs-jupiter",
+          "menu_id": "galets",
+          "scope": "Jupiter 125 catalogue export Inde; version France non confirmée",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://mintwellautotech.com/en/catalogue/tvs/tvs-jupiter-125/assembly/FIG.06",
+        "https://france.tvsmotor.com/fr/nos-mod%C3%A8les/jupiter-125"
+      ],
+      "note": "Aucun tarif France établi; ne pas publier comme compatible France"
+    },
+    {
+      "id": "tvs:K2080280",
+      "designation": "Filtre à huile",
+      "reference": "K2080280",
+      "associations": [
+        {
+          "model_id": "tvs-ntorq",
+          "menu_id": "filtre_huile_crepine",
+          "scope": "XP Indonésie; Race Edition France non confirmée",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://shop-indonesia.tvsmotor.com/en/products/ntorq-xpref-22-oil-filter",
+        "https://france.tvsmotor.com/fr/nos-mod%C3%A8les/ntorq-125"
+      ],
+      "note": "Prix local 9000 IDR; non assimilable à un prix France, aucune offre EUR"
+    },
+    {
+      "id": "tvs:K2080170",
+      "designation": "Galet origine",
+      "reference": "K2080170",
+      "associations": [
+        {
+          "model_id": "tvs-ntorq",
+          "menu_id": "galets",
+          "scope": "XP Indonésie; Race Edition France non confirmée",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://shop-indonesia.tvsmotor.com/en/products/ntorq-xpref-26-roller-comp-movable-drive",
+        "https://france.tvsmotor.com/fr/nos-mod%C3%A8les/ntorq-125"
+      ],
+      "note": "Prix local 9000 IDR; non assimilable à un prix France, aucune offre EUR"
+    },
+    {
+      "id": "tvs:K2080030",
+      "designation": "Courroie origine",
+      "reference": "K2080030",
+      "associations": [
+        {
+          "model_id": "tvs-ntorq",
+          "menu_id": "courroie",
+          "scope": "CARB-FI Indonésie; Race Edition France non confirmée",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://shop-indonesia.tvsmotor.com/en/products/v-belt-3",
+        "https://france.tvsmotor.com/fr/nos-mod%C3%A8les/ntorq-125"
+      ],
+      "note": "Prix local 149000 IDR; non assimilable à un prix France, aucune offre EUR"
+    },
+    {
+      "id": "kymco:31500-GFY6-94A",
+      "designation": "Batterie Yuasa YTX7A-BS",
+      "reference": "31500-GFY6-94A",
+      "associations": [
+        {
+          "model_id": "kymco-sky-town",
+          "menu_id": "batterie",
+          "scope": "TH25AD CBS Euro 5+",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/pieces_kymco/125_KYMCO/vue-eclate-SKYTOWN_125_CBS_EURO5/1_CONSOMMABLES_REVISION.html",
+          "prix_eur": 57.9,
+          "base_prix": "TTC",
+          "model_ids": [
+            "kymco-sky-town"
+          ],
+          "note": "Prix de catalogue, hors pose et port; compatibilité millésime cible à confirmer.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/pieces_kymco/125_KYMCO/vue-eclate-SKYTOWN_125_CBS_EURO5/1_CONSOMMABLES_REVISION.html"
+      ],
+      "note": "Compatibilité documentée pour la version citée; ne pas extrapoler au millésime 2027."
+    },
+    {
+      "id": "kymco:1721A-BLB3-E10",
+      "designation": "Filtre à air",
+      "reference": "1721A-BLB3-E10",
+      "associations": [
+        {
+          "model_id": "kymco-sky-town",
+          "menu_id": "filtre_air",
+          "scope": "TH25AD CBS Euro 5+",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/pieces_kymco/125_KYMCO/vue-eclate-SKYTOWN_125_CBS_EURO5/1_CONSOMMABLES_REVISION.html",
+          "prix_eur": 18.9,
+          "base_prix": "TTC",
+          "model_ids": [
+            "kymco-sky-town"
+          ],
+          "note": "Prix de catalogue, hors pose et port; compatibilité millésime cible à confirmer.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/pieces_kymco/125_KYMCO/vue-eclate-SKYTOWN_125_CBS_EURO5/1_CONSOMMABLES_REVISION.html"
+      ],
+      "note": "Compatibilité documentée pour la version citée; ne pas extrapoler au millésime 2027."
+    },
+    {
+      "id": "kymco:15421-1G07-C00",
+      "designation": "Crépine",
+      "reference": "15421-1G07-C00",
+      "associations": [
+        {
+          "model_id": "kymco-sky-town",
+          "menu_id": "filtre_huile_crepine",
+          "scope": "TH25AD CBS Euro 5+",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/pieces_kymco/125_KYMCO/vue-eclate-SKYTOWN_125_CBS_EURO5/1_CONSOMMABLES_REVISION.html",
+          "prix_eur": 4,
+          "base_prix": "TTC",
+          "model_ids": [
+            "kymco-sky-town"
+          ],
+          "note": "Prix de catalogue, hors pose et port; compatibilité millésime cible à confirmer.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/pieces_kymco/125_KYMCO/vue-eclate-SKYTOWN_125_CBS_EURO5/1_CONSOMMABLES_REVISION.html"
+      ],
+      "note": "Compatibilité documentée pour la version citée; ne pas extrapoler au millésime 2027."
+    },
+    {
+      "id": "kymco:98059-AAC9-900",
+      "designation": "Bougie NGK LR7D",
+      "reference": "98059-AAC9-900",
+      "associations": [
+        {
+          "model_id": "kymco-sky-town",
+          "menu_id": "bougie",
+          "scope": "TH25AD CBS Euro 5+",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/pieces_kymco/125_KYMCO/vue-eclate-SKYTOWN_125_CBS_EURO5/1_CONSOMMABLES_REVISION.html",
+          "prix_eur": 10.5,
+          "base_prix": "TTC",
+          "model_ids": [
+            "kymco-sky-town"
+          ],
+          "note": "Prix de catalogue, hors pose et port; compatibilité millésime cible à confirmer.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/pieces_kymco/125_KYMCO/vue-eclate-SKYTOWN_125_CBS_EURO5/1_CONSOMMABLES_REVISION.html"
+      ],
+      "note": "Compatibilité documentée pour la version citée; ne pas extrapoler au millésime 2027."
+    },
+    {
+      "id": "kymco:23100-BLB3-900",
+      "designation": "Courroie",
+      "reference": "23100-BLB3-900",
+      "associations": [
+        {
+          "model_id": "kymco-sky-town",
+          "menu_id": "courroie",
+          "scope": "TH25AD CBS Euro 5+",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/pieces_kymco/125_KYMCO/vue-eclate-SKYTOWN_125_CBS_EURO5/1_CONSOMMABLES_REVISION.html",
+          "prix_eur": 69.9,
+          "base_prix": "TTC",
+          "model_ids": [
+            "kymco-sky-town"
+          ],
+          "note": "Prix de catalogue, hors pose et port; compatibilité millésime cible à confirmer.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/pieces_kymco/125_KYMCO/vue-eclate-SKYTOWN_125_CBS_EURO5/1_CONSOMMABLES_REVISION.html"
+      ],
+      "note": "Compatibilité documentée pour la version citée; ne pas extrapoler au millésime 2027."
+    },
+    {
+      "id": "kymco:22121-KFAF-305",
+      "designation": "Jeu de galets 18x14 10,5 g",
+      "reference": "22121-KFAF-305",
+      "associations": [
+        {
+          "model_id": "kymco-sky-town",
+          "menu_id": "galets",
+          "scope": "TH25AD CBS Euro 5+",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/pieces_kymco/125_KYMCO/vue-eclate-SKYTOWN_125_CBS_EURO5/1_CONSOMMABLES_REVISION.html",
+          "prix_eur": 16.9,
+          "base_prix": "TTC",
+          "model_ids": [
+            "kymco-sky-town"
+          ],
+          "note": "Prix de catalogue, hors pose et port; compatibilité millésime cible à confirmer.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/pieces_kymco/125_KYMCO/vue-eclate-SKYTOWN_125_CBS_EURO5/1_CONSOMMABLES_REVISION.html"
+      ],
+      "note": "Compatibilité documentée pour la version citée; ne pas extrapoler au millésime 2027."
+    },
+    {
+      "id": "kymco:22132-AFF8-305",
+      "designation": "Jeu de guides",
+      "reference": "22132-AFF8-305",
+      "associations": [
+        {
+          "model_id": "kymco-sky-town",
+          "menu_id": "guides",
+          "scope": "TH25AD CBS Euro 5+",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/pieces_kymco/125_KYMCO/vue-eclate-SKYTOWN_125_CBS_EURO5/1_CONSOMMABLES_REVISION.html",
+          "prix_eur": 7,
+          "base_prix": "TTC",
+          "model_ids": [
+            "kymco-sky-town"
+          ],
+          "note": "Prix de catalogue, hors pose et port; compatibilité millésime cible à confirmer.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/pieces_kymco/125_KYMCO/vue-eclate-SKYTOWN_125_CBS_EURO5/1_CONSOMMABLES_REVISION.html"
+      ],
+      "note": "Compatibilité documentée pour la version citée; ne pas extrapoler au millésime 2027."
+    },
+    {
+      "id": "kymco:45105-ACC1-305",
+      "designation": "Plaquettes avant",
+      "reference": "45105-ACC1-305",
+      "associations": [
+        {
+          "model_id": "kymco-sky-town",
+          "menu_id": "freinage",
+          "scope": "TH25AD CBS Euro 5+",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/pieces_kymco/125_KYMCO/vue-eclate-SKYTOWN_125_CBS_EURO5/1_CONSOMMABLES_REVISION.html",
+          "prix_eur": 34.9,
+          "base_prix": "TTC",
+          "model_ids": [
+            "kymco-sky-town"
+          ],
+          "note": "Prix de catalogue, hors pose et port; compatibilité millésime cible à confirmer.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/pieces_kymco/125_KYMCO/vue-eclate-SKYTOWN_125_CBS_EURO5/1_CONSOMMABLES_REVISION.html"
+      ],
+      "note": "Compatibilité documentée pour la version citée; ne pas extrapoler au millésime 2027."
+    },
+    {
+      "id": "kymco:43105-LHJ8-305",
+      "designation": "Plaquettes arrière",
+      "reference": "43105-LHJ8-305",
+      "associations": [
+        {
+          "model_id": "kymco-sky-town",
+          "menu_id": "freinage",
+          "scope": "TH25AD CBS Euro 5+",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/pieces_kymco/125_KYMCO/vue-eclate-SKYTOWN_125_CBS_EURO5/1_CONSOMMABLES_REVISION.html",
+          "prix_eur": 29.9,
+          "base_prix": "TTC",
+          "model_ids": [
+            "kymco-sky-town"
+          ],
+          "note": "Prix de catalogue, hors pose et port; compatibilité millésime cible à confirmer.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/pieces_kymco/125_KYMCO/vue-eclate-SKYTOWN_125_CBS_EURO5/1_CONSOMMABLES_REVISION.html"
+      ],
+      "note": "Compatibilité documentée pour la version citée; ne pas extrapoler au millésime 2027."
+    },
+    {
+      "id": "kymco:91302-0A01-C00",
+      "designation": "Joint torique",
+      "reference": "91302-0A01-C00",
+      "associations": [
+        {
+          "model_id": "kymco-sky-town",
+          "menu_id": "filtre_huile_crepine",
+          "scope": "TH25AD CBS Euro 5+",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/pieces_kymco/125_KYMCO/vue-eclate-SKYTOWN_125_CBS_EURO5/1_CONSOMMABLES_REVISION.html",
+          "prix_eur": 1.3,
+          "base_prix": "TTC",
+          "model_ids": [
+            "kymco-sky-town"
+          ],
+          "note": "Prix de catalogue, hors pose et port; compatibilité millésime cible à confirmer.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/pieces_kymco/125_KYMCO/vue-eclate-SKYTOWN_125_CBS_EURO5/1_CONSOMMABLES_REVISION.html"
+      ],
+      "note": "Compatibilité documentée pour la version citée; ne pas extrapoler au millésime 2027."
+    },
+    {
+      "id": "kymco:90474-3C33-C00",
+      "designation": "Joint vidange transmission",
+      "reference": "90474-3C33-C00",
+      "associations": [
+        {
+          "model_id": "kymco-sky-town",
+          "menu_id": "huile_pont",
+          "scope": "TH25AD CBS Euro 5+",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/pieces_kymco/125_KYMCO/vue-eclate-SKYTOWN_125_CBS_EURO5/1_CONSOMMABLES_REVISION.html",
+          "prix_eur": 0.9,
+          "base_prix": "TTC",
+          "model_ids": [
+            "kymco-sky-town"
+          ],
+          "note": "Prix de catalogue, hors pose et port; compatibilité millésime cible à confirmer.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/pieces_kymco/125_KYMCO/vue-eclate-SKYTOWN_125_CBS_EURO5/1_CONSOMMABLES_REVISION.html"
+      ],
+      "note": "Compatibilité documentée pour la version citée; ne pas extrapoler au millésime 2027."
+    },
+    {
+      "id": "nitro:172837",
+      "designation": "Batterie Nitro NTX7A SLA",
+      "reference": "172837",
+      "associations": [
+        {
+          "model_id": "kymco-sky-town",
+          "menu_id": "batterie",
+          "scope": "TH25AD CBS Euro 5+; référence vendeur",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/pieces_kymco/125_KYMCO/vue-eclate-SKYTOWN_125_CBS_EURO5/1_CONSOMMABLES_REVISION.html",
+          "prix_eur": 45.9,
+          "base_prix": "TTC",
+          "model_ids": [
+            "kymco-sky-town"
+          ],
+          "note": "Prix de catalogue, hors pose et port; compatibilité millésime cible à confirmer.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/pieces_kymco/125_KYMCO/vue-eclate-SKYTOWN_125_CBS_EURO5/1_CONSOMMABLES_REVISION.html"
+      ],
+      "note": "Compatibilité documentée pour la version citée; ne pas extrapoler au millésime 2027."
+    },
+    {
+      "id": "kymco:23100-ACJ1-E00",
+      "designation": "Courroie",
+      "reference": "23100-ACJ1-E00",
+      "associations": [
+        {
+          "model_id": "kymco-downtown-gt",
+          "menu_id": "courroie",
+          "scope": "SK25HA Euro 5",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/PIECES_KYMCO/125_KYMCO/vue-eclate-DOWNTOWN-GT-125I-E5/VARIATEUR.html",
+          "prix_eur": 89.9,
+          "base_prix": "TTC",
+          "model_ids": [
+            "kymco-downtown-gt"
+          ],
+          "note": "Prix de catalogue, hors pose et port; compatibilité millésime cible à confirmer.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/PIECES_KYMCO/125_KYMCO/vue-eclate-DOWNTOWN-GT-125I-E5/VARIATEUR.html"
+      ],
+      "note": "Compatibilité documentée pour la version citée; ne pas extrapoler au millésime 2027."
+    },
+    {
+      "id": "kymco:22121-KKE3-305",
+      "designation": "Jeu galets 18x14 12,3 g",
+      "reference": "22121-KKE3-305",
+      "associations": [
+        {
+          "model_id": "kymco-downtown-gt",
+          "menu_id": "galets",
+          "scope": "SK25HA Euro 5",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/PIECES_KYMCO/125_KYMCO/vue-eclate-DOWNTOWN-GT-125I-E5/VARIATEUR.html",
+          "prix_eur": 18.9,
+          "base_prix": "TTC",
+          "model_ids": [
+            "kymco-downtown-gt"
+          ],
+          "note": "Prix de catalogue, hors pose et port; compatibilité millésime cible à confirmer.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/PIECES_KYMCO/125_KYMCO/vue-eclate-DOWNTOWN-GT-125I-E5/VARIATEUR.html"
+      ],
+      "note": "Compatibilité documentée pour la version citée; ne pas extrapoler au millésime 2027."
+    },
+    {
+      "id": "kymco:22300-ACJ1-E00",
+      "designation": "Embrayage",
+      "reference": "22300-ACJ1-E00",
+      "associations": [
+        {
+          "model_id": "kymco-downtown-gt",
+          "menu_id": "transmission",
+          "scope": "SK25HA Euro 5",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/PIECES_KYMCO/125_KYMCO/vue-eclate-DOWNTOWN-GT-125I-E5/VARIATEUR.html",
+          "prix_eur": 110.9,
+          "base_prix": "TTC",
+          "model_ids": [
+            "kymco-downtown-gt"
+          ],
+          "note": "Prix de catalogue, hors pose et port; compatibilité millésime cible à confirmer.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/PIECES_KYMCO/125_KYMCO/vue-eclate-DOWNTOWN-GT-125I-E5/VARIATEUR.html"
+      ],
+      "note": "Compatibilité documentée pour la version citée; ne pas extrapoler au millésime 2027."
+    },
+    {
+      "id": "kymco:22101-KEBE-900",
+      "designation": "Cloche embrayage",
+      "reference": "22101-KEBE-900",
+      "associations": [
+        {
+          "model_id": "kymco-downtown-gt",
+          "menu_id": "transmission",
+          "scope": "SK25HA Euro 5",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/PIECES_KYMCO/125_KYMCO/vue-eclate-DOWNTOWN-GT-125I-E5/VARIATEUR.html",
+          "prix_eur": 41,
+          "base_prix": "TTC",
+          "model_ids": [
+            "kymco-downtown-gt"
+          ],
+          "note": "Prix de catalogue, hors pose et port; compatibilité millésime cible à confirmer.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/PIECES_KYMCO/125_KYMCO/vue-eclate-DOWNTOWN-GT-125I-E5/VARIATEUR.html"
+      ],
+      "note": "Compatibilité documentée pour la version citée; ne pas extrapoler au millésime 2027."
+    },
+    {
+      "id": "kymco:17211-BAB7-C00",
+      "designation": "Filtre à air",
+      "reference": "17211-BAB7-C00",
+      "associations": [
+        {
+          "model_id": "kymco-downtown-gt",
+          "menu_id": "filtre_air",
+          "scope": "SK25HA Euro 5",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/PIECES_KYMCO/125_KYMCO/vue-eclate-DOWNTOWN-GT-125I-E5/FILTRE-A-AIR.html",
+          "prix_eur": 20.9,
+          "base_prix": "TTC",
+          "model_ids": [
+            "kymco-downtown-gt"
+          ],
+          "note": "Prix de catalogue, hors pose et port; compatibilité millésime cible à confirmer.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/PIECES_KYMCO/125_KYMCO/vue-eclate-DOWNTOWN-GT-125I-E5/FILTRE-A-AIR.html"
+      ],
+      "note": "Compatibilité documentée pour la version citée; ne pas extrapoler au millésime 2027."
+    },
+    {
+      "id": "sym:23100-ZGA-000",
+      "designation": "Courroie",
+      "reference": "23100-ZGA-000",
+      "associations": [
+        {
+          "model_id": "sym-adx",
+          "menu_id": "courroie",
+          "scope": "ADX 125 ABS catalogue Espagne; kit officiel Belgique",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Recambio Original SYM",
+          "url": "https://www.recambiooriginalsym.com/sym-despieces/view/75498?id_color=12237",
+          "prix_eur": 65.4,
+          "base_prix": "HT Espagne",
+          "model_ids": [
+            "sym-adx"
+          ],
+          "note": "Prix de catalogue, hors pose et port; compatibilité millésime cible à confirmer.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.recambiooriginalsym.com/sym-despieces/view/75498?id_color=12237",
+        "https://www.sym.be/fr/accessories/servicekit-adx125-15k.html"
+      ],
+      "note": "Compatibilité documentée pour la version citée; ne pas extrapoler au millésime 2027."
+    },
+    {
+      "id": "sym:22121-X96-000-A",
+      "designation": "Jeu de 6 galets",
+      "reference": "22121-X96-000-A",
+      "associations": [
+        {
+          "model_id": "sym-adx",
+          "menu_id": "galets",
+          "scope": "ADX 125 ABS catalogue Espagne; kit officiel Belgique",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Recambio Original SYM",
+          "url": "https://www.recambiooriginalsym.com/sym-despieces/view/75498?id_color=12237",
+          "prix_eur": 19.92,
+          "base_prix": "HT Espagne",
+          "model_ids": [
+            "sym-adx"
+          ],
+          "note": "Prix de catalogue, hors pose et port; compatibilité millésime cible à confirmer.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.recambiooriginalsym.com/sym-despieces/view/75498?id_color=12237",
+        "https://www.sym.be/fr/accessories/servicekit-adx125-15k.html"
+      ],
+      "note": "Compatibilité documentée pour la version citée; ne pas extrapoler au millésime 2027."
+    },
+    {
+      "id": "sym:22132-L1N-000-A",
+      "designation": "Jeu de 3 guides",
+      "reference": "22132-L1N-000-A",
+      "associations": [
+        {
+          "model_id": "sym-adx",
+          "menu_id": "guides",
+          "scope": "ADX 125 ABS catalogue Espagne; kit officiel Belgique",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Recambio Original SYM",
+          "url": "https://www.recambiooriginalsym.com/sym-despieces/view/75498?id_color=12237",
+          "prix_eur": 4.4,
+          "base_prix": "HT Espagne",
+          "model_ids": [
+            "sym-adx"
+          ],
+          "note": "Prix de catalogue, hors pose et port; compatibilité millésime cible à confirmer.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.recambiooriginalsym.com/sym-despieces/view/75498?id_color=12237",
+        "https://www.sym.be/fr/accessories/servicekit-adx125-15k.html"
+      ],
+      "note": "Compatibilité documentée pour la version citée; ne pas extrapoler au millésime 2027."
+    },
+    {
+      "id": "sym:SERVADX125-15K",
+      "designation": "Kit entretien 15000 km",
+      "reference": "SERVADX125-15K",
+      "associations": [
+        {
+          "model_id": "sym-adx",
+          "menu_id": "transmission",
+          "scope": "ADX 125 kit officiel Belgique",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "SYM Belgique",
+          "url": "https://www.sym.be/fr/accessories/servicekit-adx125-15k.html",
+          "prix_eur": 133,
+          "base_prix": "TTC Belgique",
+          "model_ids": [
+            "sym-adx"
+          ],
+          "note": "Prix de catalogue, hors pose et port; compatibilité millésime cible à confirmer.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.sym.be/fr/accessories/servicekit-adx125-15k.html"
+      ],
+      "note": "Compatibilité documentée pour la version citée; ne pas extrapoler au millésime 2027."
+    },
+    {
+      "id": "sym:1B01ZBC02",
+      "designation": "Courroie",
+      "reference": "1B01ZBC02",
+      "associations": [
+        {
+          "model_id": "sym-jet-x",
+          "menu_id": "courroie",
+          "scope": "XH12WX-EU ABS E5 2021",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Pièces SYM",
+          "url": "https://www.pieces-sym.com/sym-moto/scooter_125/2021/JET_X_125_ABS_XH12WX_EU_E5_M1/PLATEAU-MOBILE-VARIATEUR/299/13/0/299",
+          "prix_eur": 49.14,
+          "base_prix": "TTC",
+          "model_ids": [
+            "sym-jet-x"
+          ],
+          "note": "Prix de catalogue, hors pose et port; compatibilité millésime cible à confirmer.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.pieces-sym.com/sym-moto/scooter_125/2021/JET_X_125_ABS_XH12WX_EU_E5_M1/PLATEAU-MOBILE-VARIATEUR/299/13/0/299"
+      ],
+      "note": "Compatibilité documentée pour la version citée; ne pas extrapoler au millésime 2027."
+    },
+    {
+      "id": "sym:22121MA1000A",
+      "designation": "Jeu de galets",
+      "reference": "22121MA1000A",
+      "associations": [
+        {
+          "model_id": "sym-jet-x",
+          "menu_id": "galets",
+          "scope": "XH12WX-EU ABS E5 2021",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Pièces SYM",
+          "url": "https://www.pieces-sym.com/sym-moto/scooter_125/2021/JET_X_125_ABS_XH12WX_EU_E5_M1/PLATEAU-MOBILE-VARIATEUR/299/13/0/299",
+          "prix_eur": 25.86,
+          "base_prix": "TTC",
+          "model_ids": [
+            "sym-jet-x"
+          ],
+          "note": "Prix de catalogue, hors pose et port; compatibilité millésime cible à confirmer.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.pieces-sym.com/sym-moto/scooter_125/2021/JET_X_125_ABS_XH12WX_EU_E5_M1/PLATEAU-MOBILE-VARIATEUR/299/13/0/299"
+      ],
+      "note": "Compatibilité documentée pour la version citée; ne pas extrapoler au millésime 2027."
+    },
+    {
+      "id": "sym:22132RA1000A",
+      "designation": "Guide de variateur; quantité par référence à confirmer",
+      "reference": "22132RA1000A",
+      "associations": [
+        {
+          "model_id": "sym-jet-x",
+          "menu_id": "guides",
+          "scope": "XH12WX-EU ABS E5 2021",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Pièces SYM",
+          "url": "https://www.pieces-sym.com/sym-moto/scooter_125/2021/JET_X_125_ABS_XH12WX_EU_E5_M1/PLATEAU-MOBILE-VARIATEUR/299/13/0/299",
+          "prix_eur": 6.06,
+          "base_prix": "TTC",
+          "model_ids": [
+            "sym-jet-x"
+          ],
+          "note": "Prix de catalogue, hors pose et port; compatibilité millésime cible à confirmer.",
+          "controle": "page consultée 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.pieces-sym.com/sym-moto/scooter_125/2021/JET_X_125_ABS_XH12WX_EU_E5_M1/PLATEAU-MOBILE-VARIATEUR/299/13/0/299"
+      ],
+      "note": "Compatibilité documentée pour la version citée; ne pas extrapoler au millésime 2027."
+    },
+    {
+      "id": "zontes:1050668-026000",
+      "designation": "Courroie",
+      "reference": "1050668-026000",
+      "associations": [
+        {
+          "model_id": "zontes-125-x",
+          "menu_id": "courroie",
+          "scope": "Catalogue français Zontes 125 X 2026",
+          "statut": "documenté_2026"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Zontes Store",
+          "url": "https://www.zontesstore.fr/eclates/zontes/zontes-motos-zontes-125-x-2026-zt1p53mi-continuously-variable-transmission-sub-assembly.html",
+          "prix_eur": 69.01,
+          "base_prix": "TTC",
+          "model_ids": [
+            "zontes-125-x"
+          ],
+          "note": "Remplace 1050678-003000 Prix hors pose et port.",
+          "controle": "relevé 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.zontesstore.fr/eclates/zontes/zontes-motos-zontes-125-x-2026-zt1p53mi-continuously-variable-transmission-sub-assembly.html"
+      ],
+      "note": "Remplace 1050678-003000"
+    },
+    {
+      "id": "zontes:1050691-005000",
+      "designation": "Galets de variateur",
+      "reference": "1050691-005000",
+      "associations": [
+        {
+          "model_id": "zontes-125-x",
+          "menu_id": "galets",
+          "scope": "Catalogue français Zontes 125 X 2026",
+          "statut": "documenté_2026"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Zontes Store",
+          "url": "https://www.zontesstore.fr/eclates/zontes/zontes-motos-zontes-125-x-2026-zt1p53mi-continuously-variable-transmission-sub-assembly.html",
+          "prix_eur": 4.01,
+          "base_prix": "TTC",
+          "model_ids": [
+            "zontes-125-x"
+          ],
+          "note": "Prix unitaire; quantité 6; total 24,06 € Prix hors pose et port.",
+          "controle": "relevé 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.zontesstore.fr/eclates/zontes/zontes-motos-zontes-125-x-2026-zt1p53mi-continuously-variable-transmission-sub-assembly.html"
+      ],
+      "note": "Prix unitaire; quantité 6; total 24,06 €"
+    },
+    {
+      "id": "zontes:1050668-019000",
+      "designation": "Guides de variateur",
+      "reference": "1050668-019000",
+      "associations": [
+        {
+          "model_id": "zontes-125-x",
+          "menu_id": "guides",
+          "scope": "Catalogue français Zontes 125 X 2026",
+          "statut": "documenté_2026"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Zontes Store",
+          "url": "https://www.zontesstore.fr/eclates/zontes/zontes-motos-zontes-125-x-2026-zt1p53mi-continuously-variable-transmission-sub-assembly.html",
+          "prix_eur": 3.7,
+          "base_prix": "TTC",
+          "model_ids": [
+            "zontes-125-x"
+          ],
+          "note": "Prix unitaire; quantité 3; total 11,10 € Prix hors pose et port.",
+          "controle": "relevé 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.zontesstore.fr/eclates/zontes/zontes-motos-zontes-125-x-2026-zt1p53mi-continuously-variable-transmission-sub-assembly.html"
+      ],
+      "note": "Prix unitaire; quantité 3; total 11,10 €"
+    },
+    {
+      "id": "zontes:1050868-004000",
+      "designation": "Crépine",
+      "reference": "1050868-004000",
+      "associations": [
+        {
+          "model_id": "zontes-125-x",
+          "menu_id": "filtre_huile_crepine",
+          "scope": "Catalogue français Zontes 125 X 2026",
+          "statut": "documenté_2026"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Zontes Store",
+          "url": "https://www.zontesstore.fr/eclates/zontes/zontes-motos-zontes-125-x-2026-zt1p53mi-left-crankcase-components-after-sales.html",
+          "prix_eur": 7.97,
+          "base_prix": "TTC",
+          "model_ids": [
+            "zontes-125-x"
+          ],
+          "note": " Prix hors pose et port.",
+          "controle": "relevé 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.zontesstore.fr/eclates/zontes/zontes-motos-zontes-125-x-2026-zt1p53mi-left-crankcase-components-after-sales.html"
+      ],
+      "note": ""
+    },
+    {
+      "id": "zontes:1050868-022000",
+      "designation": "Ensemble filtre fin",
+      "reference": "1050868-022000",
+      "associations": [
+        {
+          "model_id": "zontes-125-x",
+          "menu_id": "filtre_huile_crepine",
+          "scope": "Catalogue français Zontes 125 X 2026",
+          "statut": "documenté_2026"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Zontes Store",
+          "url": "https://www.zontesstore.fr/eclates/zontes/zontes-motos-zontes-125-x-2026-zt1p53mi-left-crankcase-components-after-sales.html",
+          "prix_eur": 10.07,
+          "base_prix": "TTC",
+          "model_ids": [
+            "zontes-125-x"
+          ],
+          "note": "Réapprovisionnement; libellé ensemble, pas cartouche seule Prix hors pose et port.",
+          "controle": "relevé 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.zontesstore.fr/eclates/zontes/zontes-motos-zontes-125-x-2026-zt1p53mi-left-crankcase-components-after-sales.html"
+      ],
+      "note": "Réapprovisionnement; libellé ensemble, pas cartouche seule"
+    },
+    {
+      "id": "zontes:1051466-016000",
+      "designation": "Joint filtre fin",
+      "reference": "1051466-016000",
+      "associations": [
+        {
+          "model_id": "zontes-125-x",
+          "menu_id": "huile",
+          "scope": "Catalogue français Zontes 125 X 2026",
+          "statut": "documenté_2026"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Zontes Store",
+          "url": "https://www.zontesstore.fr/eclates/zontes/zontes-motos-zontes-125-x-2026-zt1p53mi-left-crankcase-components-after-sales.html",
+          "prix_eur": 1.85,
+          "base_prix": "TTC",
+          "model_ids": [
+            "zontes-125-x"
+          ],
+          "note": " Prix hors pose et port.",
+          "controle": "relevé 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.zontesstore.fr/eclates/zontes/zontes-motos-zontes-125-x-2026-zt1p53mi-left-crankcase-components-after-sales.html"
+      ],
+      "note": ""
+    },
+    {
+      "id": "zontes:1244100-033000",
+      "designation": "Joint 12x20x2",
+      "reference": "1244100-033000",
+      "associations": [
+        {
+          "model_id": "zontes-125-x",
+          "menu_id": "huile",
+          "scope": "Catalogue français Zontes 125 X 2026",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Zontes Store",
+          "url": "https://www.zontesstore.fr/eclates/zontes/zontes-motos-zontes-125-x-2026-zt1p53mi-left-crankcase-components-after-sales.html",
+          "prix_eur": 2.1,
+          "base_prix": "TTC",
+          "model_ids": [
+            "zontes-125-x"
+          ],
+          "note": "Fonction vidange à confirmer sur schéma Prix hors pose et port.",
+          "controle": "relevé 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.zontesstore.fr/eclates/zontes/zontes-motos-zontes-125-x-2026-zt1p53mi-left-crankcase-components-after-sales.html"
+      ],
+      "note": "Fonction vidange à confirmer sur schéma"
+    },
+    {
+      "id": "zontes:1050968-036000",
+      "designation": "Bougie CR8E",
+      "reference": "1050968-036000",
+      "associations": [
+        {
+          "model_id": "zontes-125-x",
+          "menu_id": "bougie",
+          "scope": "Catalogue français Zontes 125 X 2026",
+          "statut": "documenté_2026"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Zontes Store",
+          "url": "https://www.zontesstore.fr/eclates/zontes/zontes-motos-zontes-125-x-2026-faisceau-electrique.html",
+          "prix_eur": 21.23,
+          "base_prix": "TTC",
+          "model_ids": [
+            "zontes-125-x"
+          ],
+          "note": "Remplace 1050977-004000; réapprovisionnement Prix hors pose et port.",
+          "controle": "relevé 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.zontesstore.fr/eclates/zontes/zontes-motos-zontes-125-x-2026-faisceau-electrique.html"
+      ],
+      "note": "Remplace 1050977-004000; réapprovisionnement"
+    },
+    {
+      "id": "zontes:1186000-033000",
+      "designation": "Batterie 7 Ah",
+      "reference": "1186000-033000",
+      "associations": [
+        {
+          "model_id": "zontes-125-x",
+          "menu_id": "batterie",
+          "scope": "Catalogue français Zontes 125 X 2026",
+          "statut": "documenté_2026"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Zontes Store",
+          "url": "https://www.zontesstore.fr/eclates/zontes/zontes-motos-zontes-125-x-2026-faisceau-electrique.html",
+          "prix_eur": 71.7,
+          "base_prix": "TTC",
+          "model_ids": [
+            "zontes-125-x"
+          ],
+          "note": "Réapprovisionnement; technologie à confirmer Prix hors pose et port.",
+          "controle": "relevé 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.zontesstore.fr/eclates/zontes/zontes-motos-zontes-125-x-2026-faisceau-electrique.html"
+      ],
+      "note": "Réapprovisionnement; technologie à confirmer"
+    },
+    {
+      "id": "zontes:1100300-626000",
+      "designation": "Plaquettes arrière",
+      "reference": "1100300-626000",
+      "associations": [
+        {
+          "model_id": "zontes-125-x",
+          "menu_id": "freinage",
+          "scope": "Catalogue français Zontes 125 X 2026",
+          "statut": "documenté_2026"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Zontes Store",
+          "url": "https://www.zontesstore.fr/eclates/zontes/zontes-motos-zontes-125-x-2026-freinage.html",
+          "prix_eur": 31.86,
+          "base_prix": "TTC",
+          "model_ids": [
+            "zontes-125-x"
+          ],
+          "note": "Remplace 1100300-572000; réapprovisionnement Prix hors pose et port.",
+          "controle": "relevé 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.zontesstore.fr/eclates/zontes/zontes-motos-zontes-125-x-2026-freinage.html"
+      ],
+      "note": "Remplace 1100300-572000; réapprovisionnement"
+    },
+    {
+      "id": "zontes:1100300-625000",
+      "designation": "Pièce de friction avant SF5312",
+      "reference": "1100300-625000",
+      "associations": [
+        {
+          "model_id": "zontes-125-x",
+          "menu_id": "freinage",
+          "scope": "Catalogue français Zontes 125 X 2026",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Zontes Store",
+          "url": "https://www.zontesstore.fr/eclates/zontes/zontes-motos-zontes-125-x-2026-freinage.html",
+          "prix_eur": 15.94,
+          "base_prix": "TTC",
+          "model_ids": [
+            "zontes-125-x"
+          ],
+          "note": "Remplace 1100300-540000; conditionnement et nature exacte à confirmer Prix hors pose et port.",
+          "controle": "relevé 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.zontesstore.fr/eclates/zontes/zontes-motos-zontes-125-x-2026-freinage.html"
+      ],
+      "note": "Remplace 1100300-540000; conditionnement et nature exacte à confirmer"
+    },
+    {
+      "id": "qjmotor:209265390000",
+      "designation": "Courroie",
+      "reference": "209265390000",
+      "associations": [
+        {
+          "model_id": "qjmotor-atr",
+          "menu_id": "courroie",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Expomoto Espagne",
+          "url": "https://www.expomoto.net/tienda/correa-variador-qjmotor-atr-125-eu5-eu5-mtx-125-eu5-eu5-original/777289",
+          "prix_eur": 72.25,
+          "base_prix": "TVA incluse Espagne",
+          "model_ids": [
+            "qjmotor-atr"
+          ],
+          "note": "Prix espagnol, pas tarif France Prix hors pose et port.",
+          "controle": "relevé 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.expomoto.net/tienda/correa-variador-qjmotor-atr-125-eu5-eu5-mtx-125-eu5-eu5-original/777289",
+        "https://www.expomoto.net/tienda/categoria/atr-125-eu5/4116?page=1"
+      ],
+      "note": "Prix espagnol, pas tarif France"
+    },
+    {
+      "id": "qjmotor:209105390020",
+      "designation": "Galets",
+      "reference": "209105390020",
+      "associations": [
+        {
+          "model_id": "qjmotor-atr",
+          "menu_id": "galets",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://www.expomoto.net/tienda/categoria/atr-125-eu5/4116?page=2"
+      ],
+      "note": "Quantité et prix à confirmer"
+    },
+    {
+      "id": "qjmotor:209115390010",
+      "designation": "Guides",
+      "reference": "209115390010",
+      "associations": [
+        {
+          "model_id": "qjmotor-atr",
+          "menu_id": "guides",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://www.expomoto.net/tienda/categoria/atr-125-eu5/4116?page=1"
+      ],
+      "note": "Quantité et prix à confirmer"
+    },
+    {
+      "id": "qjmotor:49200L790000",
+      "designation": "Filtre à air",
+      "reference": "49200L790000",
+      "associations": [
+        {
+          "model_id": "qjmotor-atr",
+          "menu_id": "filtre_air",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://www.expomoto.net/tienda/categoria/atr-125-eu5/4116?page=1"
+      ],
+      "note": "Quantité et prix à confirmer"
+    },
+    {
+      "id": "qjmotor:209034690000",
+      "designation": "Courroie",
+      "reference": "209034690000",
+      "associations": [
+        {
+          "model_id": "qjmotor-fort-n",
+          "menu_id": "courroie",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Expomoto Espagne",
+          "url": "https://expomoto.net/tienda/correa-variador-qjmotor-fort-125-n-eu5-sq16-eu5-original/960995",
+          "prix_eur": 35.09,
+          "base_prix": "TVA incluse Espagne",
+          "model_ids": [
+            "qjmotor-fort-n"
+          ],
+          "note": "Prix espagnol, pas tarif France Prix hors pose et port.",
+          "controle": "relevé 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://expomoto.net/tienda/correa-variador-qjmotor-fort-125-n-eu5-sq16-eu5-original/960995",
+        "https://expomoto.net/tienda/categoria/fort-125-n-eu5/4118"
+      ],
+      "note": "Prix espagnol, pas tarif France"
+    },
+    {
+      "id": "qjmotor:209104690000",
+      "designation": "Galets",
+      "reference": "209104690000",
+      "associations": [
+        {
+          "model_id": "qjmotor-fort-n",
+          "menu_id": "galets",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://expomoto.net/tienda/categoria/fort-125-n-eu5/4118"
+      ],
+      "note": "Quantité et prix à confirmer"
+    },
+    {
+      "id": "qjmotor:209114690000",
+      "designation": "Guides",
+      "reference": "209114690000",
+      "associations": [
+        {
+          "model_id": "qjmotor-fort-n",
+          "menu_id": "guides",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://expomoto.net/tienda/categoria/fort-125-n-eu5/4118"
+      ],
+      "note": "Quantité et prix à confirmer"
+    },
+    {
+      "id": "qjmotor:49200TAW0000",
+      "designation": "Filtre à air",
+      "reference": "49200TAW0000",
+      "associations": [
+        {
+          "model_id": "qjmotor-fort-n",
+          "menu_id": "filtre_air",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://expomoto.net/tienda/categoria/fort-125-n-eu5/4118"
+      ],
+      "note": "Quantité et prix à confirmer"
+    },
+    {
+      "id": "qjmotor:209044590000",
+      "designation": "Courroie",
+      "reference": "209044590000",
+      "associations": [
+        {
+          "model_id": "qjmotor-ltr",
+          "menu_id": "courroie",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Expomoto Espagne",
+          "url": "https://www.expomoto.net/tienda/correa-variador-qjmotor-ltr-125-eu5-eu5-original/961000",
+          "prix_eur": 72.25,
+          "base_prix": "TVA incluse Espagne",
+          "model_ids": [
+            "qjmotor-ltr"
+          ],
+          "note": "Prix espagnol, pas tarif France Prix hors pose et port.",
+          "controle": "relevé 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.expomoto.net/tienda/correa-variador-qjmotor-ltr-125-eu5-eu5-original/961000",
+        "https://www.expomoto.net/tienda/categoria/ltr-125-eu5/4121"
+      ],
+      "note": "Prix espagnol, pas tarif France"
+    },
+    {
+      "id": "qjmotor:209104590010",
+      "designation": "Galets",
+      "reference": "209104590010",
+      "associations": [
+        {
+          "model_id": "qjmotor-ltr",
+          "menu_id": "galets",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://www.expomoto.net/tienda/categoria/ltr-125-eu5/4121"
+      ],
+      "note": "Quantité et prix à confirmer"
+    },
+    {
+      "id": "qjmotor:209114590010",
+      "designation": "Guides",
+      "reference": "209114590010",
+      "associations": [
+        {
+          "model_id": "qjmotor-ltr",
+          "menu_id": "guides",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://www.expomoto.net/tienda/categoria/ltr-125-eu5/4121"
+      ],
+      "note": "Quantité et prix à confirmer"
+    },
+    {
+      "id": "qjmotor:49200K140000",
+      "designation": "Filtre à air",
+      "reference": "49200K140000",
+      "associations": [
+        {
+          "model_id": "qjmotor-ltr",
+          "menu_id": "filtre_air",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://www.expomoto.net/tienda/categoria/ltr-125-eu5/4121"
+      ],
+      "note": "Quantité et prix à confirmer"
+    },
+    {
+      "id": "qjmotor:159184590000",
+      "designation": "Crépine",
+      "reference": "159184590000",
+      "associations": [
+        {
+          "model_id": "qjmotor-atr",
+          "menu_id": "filtre_huile_crepine",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "qjmotor-fort-n",
+          "menu_id": "filtre_huile_crepine",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "qjmotor-ltr",
+          "menu_id": "filtre_huile_crepine",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://www.expomoto.net/tienda/categoria/atr-125-eu5/4116?page=2",
+        "https://expomoto.net/tienda/categoria/fort-125-n-eu5/4118"
+      ],
+      "note": "Prix et compatibilité France à confirmer"
+    },
+    {
+      "id": "qjmotor:299074660000",
+      "designation": "Bougie LMAR8A-9",
+      "reference": "299074660000",
+      "associations": [
+        {
+          "model_id": "qjmotor-atr",
+          "menu_id": "bougie",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "qjmotor-fort-n",
+          "menu_id": "bougie",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "qjmotor-ltr",
+          "menu_id": "bougie",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://www.expomoto.net/tienda/categoria/atr-125-eu5/4116?page=1",
+        "https://expomoto.net/tienda/categoria/fort-125-n-eu5/4118",
+        "https://www.expomoto.net/tienda/categoria/ltr-125-eu5/4121"
+      ],
+      "note": "Prix et compatibilité France à confirmer"
+    },
+    {
+      "id": "qjmotor:160023050000",
+      "designation": "Joint torique crépine",
+      "reference": "160023050000",
+      "associations": [
+        {
+          "model_id": "qjmotor-atr",
+          "menu_id": "huile",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "qjmotor-fort-n",
+          "menu_id": "huile",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "qjmotor-ltr",
+          "menu_id": "huile",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://www.expomoto.net/tienda/categoria/atr-125-eu5/4116?page=2",
+        "https://expomoto.net/tienda/categoria/fort-125-n-eu5/4118"
+      ],
+      "note": "Prix et compatibilité France à confirmer"
+    },
+    {
+      "id": "qjmotor:210382140030",
+      "designation": "Joint de vidange moteur",
+      "reference": "210382140030",
+      "associations": [
+        {
+          "model_id": "qjmotor-atr",
+          "menu_id": "huile",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "qjmotor-fort-n",
+          "menu_id": "huile",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "qjmotor-ltr",
+          "menu_id": "huile",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://www.expomoto.net/tienda/categoria/atr-125-eu5/4116?page=1",
+        "https://expomoto.net/tienda/categoria/fort-125-n-eu5/4118",
+        "https://www.expomoto.net/tienda/categoria/ltr-125-eu5/4121"
+      ],
+      "note": "Prix et compatibilité France à confirmer"
+    },
+    {
+      "id": "qjmotor:229106250000",
+      "designation": "Joint de vidange transmission",
+      "reference": "229106250000",
+      "associations": [
+        {
+          "model_id": "qjmotor-atr",
+          "menu_id": "huile_pont",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "qjmotor-fort-n",
+          "menu_id": "huile_pont",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "qjmotor-ltr",
+          "menu_id": "huile_pont",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://www.expomoto.net/tienda/categoria/atr-125-eu5/4116?page=1",
+        "https://expomoto.net/tienda/categoria/fort-125-n-eu5/4118",
+        "https://www.expomoto.net/tienda/categoria/ltr-125-eu5/4121"
+      ],
+      "note": "Prix et compatibilité France à confirmer"
+    },
+    {
+      "id": "qjmotor:45110K140000",
+      "designation": "Plaquettes avant",
+      "reference": "45110K140000",
+      "associations": [
+        {
+          "model_id": "qjmotor-atr",
+          "menu_id": "freinage",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "qjmotor-ltr",
+          "menu_id": "freinage",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://www.expomoto.net/tienda/categoria/atr-125-eu5/4116?page=2",
+        "https://www.expomoto.net/tienda/categoria/ltr-125-eu5/4121"
+      ],
+      "note": "Prix et compatibilité France à confirmer"
+    },
+    {
+      "id": "qjmotor:55120L790010",
+      "designation": "Plaquettes arrière",
+      "reference": "55120L790010",
+      "associations": [
+        {
+          "model_id": "qjmotor-atr",
+          "menu_id": "freinage",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://www.expomoto.net/tienda/categoria/atr-125-eu5/4116?page=2"
+      ],
+      "note": "Prix et compatibilité France à confirmer"
+    },
+    {
+      "id": "qjmotor:55110K140000",
+      "designation": "Plaquettes arrière",
+      "reference": "55110K140000",
+      "associations": [
+        {
+          "model_id": "qjmotor-ltr",
+          "menu_id": "freinage",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://www.expomoto.net/tienda/categoria/ltr-125-eu5/4121"
+      ],
+      "note": "Prix et compatibilité France à confirmer"
+    },
+    {
+      "id": "qjmotor:96100L790000",
+      "designation": "Batterie 12 V 14 Ah",
+      "reference": "96100L790000",
+      "associations": [
+        {
+          "model_id": "qjmotor-atr",
+          "menu_id": "batterie",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://www.expomoto.net/tienda/categoria/atr-125-eu5/4116?page=1"
+      ],
+      "note": "Prix et compatibilité France à confirmer"
+    },
+    {
+      "id": "qjmotor:96110P370000",
+      "designation": "Batterie YTZ14-S",
+      "reference": "96110P370000",
+      "associations": [
+        {
+          "model_id": "qjmotor-fort-n",
+          "menu_id": "batterie",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://expomoto.net/tienda/categoria/fort-125-n-eu5/4118"
+      ],
+      "note": "Prix et compatibilité France à confirmer"
+    },
+    {
+      "id": "qjmotor:96110P340000",
+      "designation": "Batterie YTX7A-BS",
+      "reference": "96110P340000",
+      "associations": [
+        {
+          "model_id": "qjmotor-ltr",
+          "menu_id": "batterie",
+          "scope": "Catalogue vendeur espagnol E5+; millésime exact et VIN France à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://www.expomoto.net/tienda/categoria/ltr-125-eu5/4121"
+      ],
+      "note": "Prix et compatibilité France à confirmer"
+    },
+    {
+      "id": "orcal:EI154-58001",
+      "designation": "Courroie",
+      "reference": "EI154-58001",
+      "associations": [
+        {
+          "model_id": "orcal-arios",
+          "menu_id": "courroie",
+          "scope": "Arios+ E5 2022 et Vorei E5+ selon microfiches; VIN et millésime exact à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "orcal-vorei",
+          "menu_id": "courroie",
+          "scope": "Arios+ E5 2022 et Vorei E5+ selon microfiches; VIN et millésime exact à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/ORCAL/125_SCOOTER/vue-eclate-VOREI-125-EURO5P/VARIATEUR.html",
+          "prix_eur": 157.38,
+          "base_prix": "TTC France",
+          "model_ids": [
+            "orcal-arios",
+            "orcal-vorei"
+          ],
+          "note": "",
+          "controle": "catalogue consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/ORCAL/125_SCOOTER/vue-eclate-VOREI-125-EURO5P/VARIATEUR.html",
+        "https://www.azmotors.fr/PIECES_ORCAL/125_SCOOTER/vue-eclate-ARIOS_125/TRANSMISSION.html"
+      ],
+      "note": ""
+    },
+    {
+      "id": "orcal:EI154-58205",
+      "designation": "Galet de variateur",
+      "reference": "EI154-58205",
+      "associations": [
+        {
+          "model_id": "orcal-arios",
+          "menu_id": "galets",
+          "scope": "Arios+ E5 2022 et Vorei E5+ selon microfiches; VIN et millésime exact à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "orcal-vorei",
+          "menu_id": "galets",
+          "scope": "Arios+ E5 2022 et Vorei E5+ selon microfiches; VIN et millésime exact à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/ORCAL/125_SCOOTER/vue-eclate-VOREI-125-EURO5P/VARIATEUR.html",
+          "prix_eur": 7.28,
+          "base_prix": "TTC France",
+          "model_ids": [
+            "orcal-arios",
+            "orcal-vorei"
+          ],
+          "note": "6 unités = 43,68 €",
+          "controle": "catalogue consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/ORCAL/125_SCOOTER/vue-eclate-VOREI-125-EURO5P/VARIATEUR.html",
+        "https://www.azmotors.fr/PIECES_ORCAL/125_SCOOTER/vue-eclate-ARIOS_125/TRANSMISSION.html"
+      ],
+      "note": "6 unités = 43,68 €"
+    },
+    {
+      "id": "orcal:EI154-58208",
+      "designation": "Guide de variateur",
+      "reference": "EI154-58208",
+      "associations": [
+        {
+          "model_id": "orcal-arios",
+          "menu_id": "guides",
+          "scope": "Arios+ E5 2022 et Vorei E5+ selon microfiches; VIN et millésime exact à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "orcal-vorei",
+          "menu_id": "guides",
+          "scope": "Arios+ E5 2022 et Vorei E5+ selon microfiches; VIN et millésime exact à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/ORCAL/125_SCOOTER/vue-eclate-VOREI-125-EURO5P/VARIATEUR.html",
+          "prix_eur": 6.13,
+          "base_prix": "TTC France",
+          "model_ids": [
+            "orcal-arios",
+            "orcal-vorei"
+          ],
+          "note": "3 unités = 18,39 €",
+          "controle": "catalogue consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/ORCAL/125_SCOOTER/vue-eclate-VOREI-125-EURO5P/VARIATEUR.html",
+        "https://www.azmotors.fr/PIECES_ORCAL/125_SCOOTER/vue-eclate-ARIOS_125/TRANSMISSION.html"
+      ],
+      "note": "3 unités = 18,39 €"
+    },
+    {
+      "id": "orcal:EI154-58200",
+      "designation": "Variateur complet",
+      "reference": "EI154-58200",
+      "associations": [
+        {
+          "model_id": "orcal-arios",
+          "menu_id": "transmission",
+          "scope": "Arios+ E5 2022 et Vorei E5+ selon microfiches; VIN et millésime exact à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "orcal-vorei",
+          "menu_id": "transmission",
+          "scope": "Arios+ E5 2022 et Vorei E5+ selon microfiches; VIN et millésime exact à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/ORCAL/125_SCOOTER/vue-eclate-VOREI-125-EURO5P/VARIATEUR.html",
+          "prix_eur": 122.7,
+          "base_prix": "TTC France",
+          "model_ids": [
+            "orcal-arios",
+            "orcal-vorei"
+          ],
+          "note": "Remplacement selon usure",
+          "controle": "catalogue consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/ORCAL/125_SCOOTER/vue-eclate-VOREI-125-EURO5P/VARIATEUR.html",
+        "https://www.azmotors.fr/PIECES_ORCAL/125_SCOOTER/vue-eclate-ARIOS_125/TRANSMISSION.html"
+      ],
+      "note": "Remplacement selon usure"
+    },
+    {
+      "id": "orcal:EI197-58100",
+      "designation": "Correcteur de couple complet",
+      "reference": "EI197-58100",
+      "associations": [
+        {
+          "model_id": "orcal-arios",
+          "menu_id": "transmission",
+          "scope": "Arios+ E5 2022 et Vorei E5+ selon microfiches; VIN et millésime exact à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "orcal-vorei",
+          "menu_id": "transmission",
+          "scope": "Arios+ E5 2022 et Vorei E5+ selon microfiches; VIN et millésime exact à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/ORCAL/125_SCOOTER/vue-eclate-VOREI-125-EURO5P/VARIATEUR.html",
+          "prix_eur": 298.94,
+          "base_prix": "TTC France",
+          "model_ids": [
+            "orcal-arios",
+            "orcal-vorei"
+          ],
+          "note": "Remplacement selon usure",
+          "controle": "catalogue consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/ORCAL/125_SCOOTER/vue-eclate-VOREI-125-EURO5P/VARIATEUR.html",
+        "https://www.azmotors.fr/PIECES_ORCAL/125_SCOOTER/vue-eclate-ARIOS_125/TRANSMISSION.html"
+      ],
+      "note": "Remplacement selon usure"
+    },
+    {
+      "id": "orcal:TI0202-59100",
+      "designation": "Filtre à air",
+      "reference": "TI0202-59100",
+      "associations": [
+        {
+          "model_id": "orcal-arios",
+          "menu_id": "filtre_air",
+          "scope": "Catalogue français; génération indiquée, millésime exact et VIN à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "orcal-vorei",
+          "menu_id": "filtre_air",
+          "scope": "Catalogue français; génération indiquée, millésime exact et VIN à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/PIECES_ORCAL/125_SCOOTER/vue-eclate-ARIOS_125/FILTRE_A_AIR_BOITE_A_AIR.html",
+          "prix_eur": 24.43,
+          "base_prix": "TTC France",
+          "model_ids": [
+            "orcal-arios",
+            "orcal-vorei"
+          ],
+          "note": "Libellé fournisseur commun Arios+ et Vorei; vérifier E5+ Vorei avant commande",
+          "controle": "catalogue consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/PIECES_ORCAL/125_SCOOTER/vue-eclate-ARIOS_125/FILTRE_A_AIR_BOITE_A_AIR.html"
+      ],
+      "note": "Libellé fournisseur commun Arios+ et Vorei; vérifier E5+ Vorei avant commande"
+    },
+    {
+      "id": "voge:193000036-0001",
+      "designation": "Courroie 842 x 21,7 x 30",
+      "reference": "193000036-0001",
+      "associations": [
+        {
+          "model_id": "voge-sr1",
+          "menu_id": "courroie",
+          "scope": "SR1 E5 si documenté, SR1 ADV et SR16 E5+; VIN et millésime exact à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "voge-sr1-adv",
+          "menu_id": "courroie",
+          "scope": "SR1 E5 si documenté, SR1 ADV et SR16 E5+; VIN et millésime exact à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "voge-sr16",
+          "menu_id": "courroie",
+          "scope": "SR1 E5 si documenté, SR1 ADV et SR16 E5+; VIN et millésime exact à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1-125-ADV-EURO5/VARIATEUR.html",
+          "prix_eur": 81.67,
+          "base_prix": "TTC France",
+          "model_ids": [
+            "voge-sr1",
+            "voge-sr1-adv",
+            "voge-sr16"
+          ],
+          "note": "",
+          "controle": "catalogue consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1-125-ADV-EURO5/VARIATEUR.html",
+        "https://www.azmotors.fr/VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR16-125-EURO5/VARIATEUR.html",
+        "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1_EURO_5/1.CONSOMMABLES_REVISION.html"
+      ],
+      "note": ""
+    },
+    {
+      "id": "voge:192840017-0001",
+      "designation": "Galet de variateur",
+      "reference": "192840017-0001",
+      "associations": [
+        {
+          "model_id": "voge-sr1",
+          "menu_id": "galets",
+          "scope": "SR1 E5 si documenté, SR1 ADV et SR16 E5+; VIN et millésime exact à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "voge-sr1-adv",
+          "menu_id": "galets",
+          "scope": "SR1 E5 si documenté, SR1 ADV et SR16 E5+; VIN et millésime exact à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "voge-sr16",
+          "menu_id": "galets",
+          "scope": "SR1 E5 si documenté, SR1 ADV et SR16 E5+; VIN et millésime exact à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1-125-ADV-EURO5/VARIATEUR.html",
+          "prix_eur": 3.89,
+          "base_prix": "TTC France",
+          "model_ids": [
+            "voge-sr1",
+            "voge-sr1-adv",
+            "voge-sr16"
+          ],
+          "note": "6 unités = 23,34 €",
+          "controle": "catalogue consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1-125-ADV-EURO5/VARIATEUR.html",
+        "https://www.azmotors.fr/VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR16-125-EURO5/VARIATEUR.html",
+        "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1_EURO_5/1.CONSOMMABLES_REVISION.html"
+      ],
+      "note": "6 unités = 23,34 €"
+    },
+    {
+      "id": "voge:192870011-0001",
+      "designation": "Guide de variateur",
+      "reference": "192870011-0001",
+      "associations": [
+        {
+          "model_id": "voge-sr1",
+          "menu_id": "guides",
+          "scope": "SR1 E5 si documenté, SR1 ADV et SR16 E5+; VIN et millésime exact à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "voge-sr1-adv",
+          "menu_id": "guides",
+          "scope": "SR1 E5 si documenté, SR1 ADV et SR16 E5+; VIN et millésime exact à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "voge-sr16",
+          "menu_id": "guides",
+          "scope": "SR1 E5 si documenté, SR1 ADV et SR16 E5+; VIN et millésime exact à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1-125-ADV-EURO5/VARIATEUR.html",
+          "prix_eur": 2.71,
+          "base_prix": "TTC France",
+          "model_ids": [
+            "voge-sr1",
+            "voge-sr1-adv",
+            "voge-sr16"
+          ],
+          "note": "3 unités = 8,13 €",
+          "controle": "catalogue consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1-125-ADV-EURO5/VARIATEUR.html",
+        "https://www.azmotors.fr/VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR16-125-EURO5/VARIATEUR.html",
+        "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1_EURO_5/1.CONSOMMABLES_REVISION.html"
+      ],
+      "note": "3 unités = 8,13 €"
+    },
+    {
+      "id": "voge:192810041-0001",
+      "designation": "Variateur complet",
+      "reference": "192810041-0001",
+      "associations": [
+        {
+          "model_id": "voge-sr1-adv",
+          "menu_id": "transmission",
+          "scope": "SR1 E5 si documenté, SR1 ADV et SR16 E5+; VIN et millésime exact à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "voge-sr16",
+          "menu_id": "transmission",
+          "scope": "SR1 E5 si documenté, SR1 ADV et SR16 E5+; VIN et millésime exact à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1-125-ADV-EURO5/VARIATEUR.html",
+          "prix_eur": 73.7,
+          "base_prix": "TTC France",
+          "model_ids": [
+            "voge-sr1-adv",
+            "voge-sr16"
+          ],
+          "note": "Remplacement selon usure",
+          "controle": "catalogue consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1-125-ADV-EURO5/VARIATEUR.html",
+        "https://www.azmotors.fr/VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR16-125-EURO5/VARIATEUR.html"
+      ],
+      "note": "Remplacement selon usure"
+    },
+    {
+      "id": "voge:192890041-0001",
+      "designation": "Embrayage complet",
+      "reference": "192890041-0001",
+      "associations": [
+        {
+          "model_id": "voge-sr1-adv",
+          "menu_id": "transmission",
+          "scope": "SR1 E5 si documenté, SR1 ADV et SR16 E5+; VIN et millésime exact à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "voge-sr16",
+          "menu_id": "transmission",
+          "scope": "SR1 E5 si documenté, SR1 ADV et SR16 E5+; VIN et millésime exact à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1-125-ADV-EURO5/VARIATEUR.html",
+          "prix_eur": 143.27,
+          "base_prix": "TTC France",
+          "model_ids": [
+            "voge-sr1-adv",
+            "voge-sr16"
+          ],
+          "note": "Remplacement selon usure",
+          "controle": "catalogue consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1-125-ADV-EURO5/VARIATEUR.html",
+        "https://www.azmotors.fr/VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR16-125-EURO5/VARIATEUR.html"
+      ],
+      "note": "Remplacement selon usure"
+    },
+    {
+      "id": "voge:180100154-0001",
+      "designation": "Filtre à air",
+      "reference": "180100154-0001",
+      "associations": [
+        {
+          "model_id": "voge-sr1",
+          "menu_id": "filtre_air",
+          "scope": "Catalogue français; génération indiquée, millésime exact et VIN à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "voge-sr1-adv",
+          "menu_id": "filtre_air",
+          "scope": "Catalogue français; génération indiquée, millésime exact et VIN à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "voge-sr16",
+          "menu_id": "filtre_air",
+          "scope": "Catalogue français; génération indiquée, millésime exact et VIN à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1_EURO_5/1.CONSOMMABLES_REVISION.html",
+          "prix_eur": 22.16,
+          "base_prix": "TTC France",
+          "model_ids": [
+            "voge-sr1",
+            "voge-sr1-adv",
+            "voge-sr16"
+          ],
+          "note": "Libellé fournisseur commun aux trois modèles",
+          "controle": "catalogue consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1_EURO_5/1.CONSOMMABLES_REVISION.html",
+        "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1-125-EURO5P/FILTRE-A-AIR.html",
+        "https://www.azmotors.fr/VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR16-125-EURO5/FILTRE-A-AIR.html"
+      ],
+      "note": "Libellé fournisseur commun aux trois modèles"
+    },
+    {
+      "id": "voge:271060530-0002",
+      "designation": "Batterie FZ7S 12V 8Ah",
+      "reference": "271060530-0002",
+      "associations": [
+        {
+          "model_id": "voge-sr1",
+          "menu_id": "batterie",
+          "scope": "SR1 Euro 5 uniquement; millésime exact à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1_EURO_5/1.CONSOMMABLES_REVISION.html",
+          "prix_eur": 165.31,
+          "base_prix": "TTC France",
+          "model_ids": [
+            "voge-sr1"
+          ],
+          "note": "Ne pas généraliser aux autres modèles sans contrôle",
+          "controle": "catalogue consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1_EURO_5/1.CONSOMMABLES_REVISION.html"
+      ],
+      "note": "Ne pas généraliser aux autres modèles sans contrôle"
+    },
+    {
+      "id": "voge:270960068-0001",
+      "designation": "Bougie B8RTC",
+      "reference": "270960068-0001",
+      "associations": [
+        {
+          "model_id": "voge-sr1",
+          "menu_id": "bougie",
+          "scope": "SR1 Euro 5 uniquement; millésime exact à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1_EURO_5/1.CONSOMMABLES_REVISION.html",
+          "prix_eur": 13.42,
+          "base_prix": "TTC France",
+          "model_ids": [
+            "voge-sr1"
+          ],
+          "note": "Ne pas généraliser aux autres modèles sans contrôle",
+          "controle": "catalogue consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1_EURO_5/1.CONSOMMABLES_REVISION.html"
+      ],
+      "note": "Ne pas généraliser aux autres modèles sans contrôle"
+    },
+    {
+      "id": "voge:291710103-0001",
+      "designation": "Jeu plaquettes avant",
+      "reference": "291710103-0001",
+      "associations": [
+        {
+          "model_id": "voge-sr1",
+          "menu_id": "freinage",
+          "scope": "SR1 Euro 5 uniquement; millésime exact à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1_EURO_5/1.CONSOMMABLES_REVISION.html",
+          "prix_eur": 35.83,
+          "base_prix": "TTC France",
+          "model_ids": [
+            "voge-sr1"
+          ],
+          "note": "Ne pas généraliser aux autres modèles sans contrôle",
+          "controle": "catalogue consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1_EURO_5/1.CONSOMMABLES_REVISION.html"
+      ],
+      "note": "Ne pas généraliser aux autres modèles sans contrôle"
+    },
+    {
+      "id": "voge:292400032-0001",
+      "designation": "Jeu plaquettes arrière",
+      "reference": "292400032-0001",
+      "associations": [
+        {
+          "model_id": "voge-sr1",
+          "menu_id": "freinage",
+          "scope": "SR1 Euro 5 uniquement; millésime exact à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1_EURO_5/1.CONSOMMABLES_REVISION.html",
+          "prix_eur": 27.25,
+          "base_prix": "TTC France",
+          "model_ids": [
+            "voge-sr1"
+          ],
+          "note": "Ne pas généraliser aux autres modèles sans contrôle",
+          "controle": "catalogue consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1_EURO_5/1.CONSOMMABLES_REVISION.html"
+      ],
+      "note": "Ne pas généraliser aux autres modèles sans contrôle"
+    },
+    {
+      "id": "voge:380450018-0003",
+      "designation": "Joint de vidange 12 mm",
+      "reference": "380450018-0003",
+      "associations": [
+        {
+          "model_id": "voge-sr1",
+          "menu_id": "huile",
+          "scope": "SR1 Euro 5 uniquement; millésime exact à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1_EURO_5/1.CONSOMMABLES_REVISION.html",
+          "prix_eur": 2.77,
+          "base_prix": "TTC France",
+          "model_ids": [
+            "voge-sr1"
+          ],
+          "note": "Ne pas généraliser aux autres modèles sans contrôle",
+          "controle": "catalogue consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1_EURO_5/1.CONSOMMABLES_REVISION.html"
+      ],
+      "note": "Ne pas généraliser aux autres modèles sans contrôle"
+    },
+    {
+      "id": "voge:150290001-0001",
+      "designation": "Crépine huile",
+      "reference": "150290001-0001",
+      "associations": [
+        {
+          "model_id": "voge-sr1",
+          "menu_id": "filtre_huile_crepine",
+          "scope": "Catalogue français; génération indiquée, millésime exact et VIN à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "voge-sr1-adv",
+          "menu_id": "filtre_huile_crepine",
+          "scope": "Catalogue français; génération indiquée, millésime exact et VIN à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "voge-sr16",
+          "menu_id": "filtre_huile_crepine",
+          "scope": "Catalogue français; génération indiquée, millésime exact et VIN à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1-125-ADV-EURO5/POMPE-A-HUILE.html",
+          "prix_eur": 7.08,
+          "base_prix": "TTC France",
+          "model_ids": [
+            "voge-sr1-adv",
+            "voge-sr16"
+          ],
+          "note": "Tarifs distincts SR1 E5 et ADV/SR16 E5+; ne pas assimiler une indisponibilité à un prix nul",
+          "controle": "catalogue consulté 2026-12-14; stock non garanti"
+        },
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1_EURO_5/1.CONSOMMABLES_REVISION.html",
+          "prix_eur": 6.43,
+          "base_prix": "TTC France",
+          "model_ids": [
+            "voge-sr1"
+          ],
+          "note": "Catalogue SR1 Euro 5",
+          "controle": "catalogue consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1-125-ADV-EURO5/POMPE-A-HUILE.html",
+        "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR16-125-EURO5/POMPE-A-HUILE.html",
+        "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1_EURO_5/1.CONSOMMABLES_REVISION.html"
+      ],
+      "note": "Tarifs distincts SR1 E5 et ADV/SR16 E5+; ne pas assimiler une indisponibilité à un prix nul"
+    },
+    {
+      "id": "voge:381150252-0001",
+      "designation": "Ressort crépine",
+      "reference": "381150252-0001",
+      "associations": [
+        {
+          "model_id": "voge-sr1",
+          "menu_id": "filtre_huile_crepine",
+          "scope": "Catalogue français; génération indiquée, millésime exact et VIN à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "voge-sr1-adv",
+          "menu_id": "filtre_huile_crepine",
+          "scope": "Catalogue français; génération indiquée, millésime exact et VIN à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "voge-sr16",
+          "menu_id": "filtre_huile_crepine",
+          "scope": "Catalogue français; génération indiquée, millésime exact et VIN à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1-125-ADV-EURO5/POMPE-A-HUILE.html",
+          "prix_eur": 2.84,
+          "base_prix": "TTC France",
+          "model_ids": [
+            "voge-sr1-adv",
+            "voge-sr16"
+          ],
+          "note": "Tarifs distincts SR1 E5 et ADV/SR16 E5+; ne pas assimiler une indisponibilité à un prix nul",
+          "controle": "catalogue consulté 2026-12-14; stock non garanti"
+        },
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1_EURO_5/1.CONSOMMABLES_REVISION.html",
+          "prix_eur": 2.89,
+          "base_prix": "TTC France",
+          "model_ids": [
+            "voge-sr1"
+          ],
+          "note": "Catalogue SR1 Euro 5",
+          "controle": "catalogue consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1-125-ADV-EURO5/POMPE-A-HUILE.html",
+        "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR16-125-EURO5/POMPE-A-HUILE.html",
+        "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1_EURO_5/1.CONSOMMABLES_REVISION.html"
+      ],
+      "note": "Tarifs distincts SR1 E5 et ADV/SR16 E5+; ne pas assimiler une indisponibilité à un prix nul"
+    },
+    {
+      "id": "voge:380840132-0001",
+      "designation": "Joint torique crépine",
+      "reference": "380840132-0001",
+      "associations": [
+        {
+          "model_id": "voge-sr1",
+          "menu_id": "filtre_huile_crepine",
+          "scope": "Catalogue français; génération indiquée, millésime exact et VIN à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "voge-sr1-adv",
+          "menu_id": "filtre_huile_crepine",
+          "scope": "Catalogue français; génération indiquée, millésime exact et VIN à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "voge-sr16",
+          "menu_id": "filtre_huile_crepine",
+          "scope": "Catalogue français; génération indiquée, millésime exact et VIN à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1-125-ADV-EURO5/POMPE-A-HUILE.html",
+          "prix_eur": 3.18,
+          "base_prix": "TTC France",
+          "model_ids": [
+            "voge-sr1-adv",
+            "voge-sr16"
+          ],
+          "note": "Tarifs distincts SR1 E5 et ADV/SR16 E5+; ne pas assimiler une indisponibilité à un prix nul",
+          "controle": "catalogue consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1-125-ADV-EURO5/POMPE-A-HUILE.html",
+        "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR16-125-EURO5/POMPE-A-HUILE.html",
+        "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1_EURO_5/1.CONSOMMABLES_REVISION.html"
+      ],
+      "note": "Tarifs distincts SR1 E5 et ADV/SR16 E5+; ne pas assimiler une indisponibilité à un prix nul"
+    },
+    {
+      "id": "voge:120280003-0008",
+      "designation": "Bouchon crépine",
+      "reference": "120280003-0008",
+      "associations": [
+        {
+          "model_id": "voge-sr1",
+          "menu_id": "filtre_huile_crepine",
+          "scope": "Catalogue français; génération indiquée, millésime exact et VIN à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "voge-sr1-adv",
+          "menu_id": "filtre_huile_crepine",
+          "scope": "Catalogue français; génération indiquée, millésime exact et VIN à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        },
+        {
+          "model_id": "voge-sr16",
+          "menu_id": "filtre_huile_crepine",
+          "scope": "Catalogue français; génération indiquée, millésime exact et VIN à confirmer",
+          "statut": "compatibilite_annoncee_vendeur"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1-125-ADV-EURO5/POMPE-A-HUILE.html",
+          "prix_eur": 6.02,
+          "base_prix": "TTC France",
+          "model_ids": [
+            "voge-sr1-adv",
+            "voge-sr16"
+          ],
+          "note": "Tarifs distincts SR1 E5 et ADV/SR16 E5+; ne pas assimiler une indisponibilité à un prix nul",
+          "controle": "catalogue consulté 2026-12-14; stock non garanti"
+        },
+        {
+          "vendeur": "AZ Motors",
+          "url": "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1_EURO_5/1.CONSOMMABLES_REVISION.html",
+          "prix_eur": 5.47,
+          "base_prix": "TTC France",
+          "model_ids": [
+            "voge-sr1"
+          ],
+          "note": "Catalogue SR1 Euro 5",
+          "controle": "catalogue consulté 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1-125-ADV-EURO5/POMPE-A-HUILE.html",
+        "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR16-125-EURO5/POMPE-A-HUILE.html",
+        "https://www.azmotors.fr/PIECES_VOGE/MAXI-SCOOTER_VOGE/vue-eclate-SR1_EURO_5/1.CONSOMMABLES_REVISION.html"
+      ],
+      "note": "Tarifs distincts SR1 E5 et ADV/SR16 E5+; ne pas assimiler une indisponibilité à un prix nul"
+    },
+    {
+      "id": "honda:23100-K1N-D41",
+      "designation": "Courroie",
+      "reference": "23100-K1N-D41",
+      "associations": [
+        {
+          "model_id": "honda-sh-mode",
+          "menu_id": "courroie",
+          "scope": "FSH125R Europe 2024; ne pas extrapoler 2026–2027",
+          "statut": "documenté_2024"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Bike Parts France",
+          "url": "https://www.bike-parts.fr/honda-moto/125-SCOOTER/SH/2024/FSH125R/Moteur/EMBARAYAGE/108203/E17/1/49247",
+          "prix_eur": 70.19,
+          "base_prix": "TTC",
+          "model_ids": [
+            "honda-sh-mode"
+          ],
+          "note": "",
+          "controle": "relevé 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.bike-parts.fr/honda-moto/125-SCOOTER/SH/2024/FSH125R/Moteur/EMBARAYAGE/108203/E17/1/49247"
+      ],
+      "note": ""
+    },
+    {
+      "id": "honda:22535-K1N-V00",
+      "designation": "Jeu de poids embrayage (pas galets variateur)",
+      "reference": "22535-K1N-V00",
+      "associations": [
+        {
+          "model_id": "honda-sh-mode",
+          "menu_id": "transmission",
+          "scope": "FSH125R Europe 2024; ne pas extrapoler 2026–2027",
+          "statut": "documenté_2024"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Bike Parts France",
+          "url": "https://www.bike-parts.fr/honda-moto/125-SCOOTER/SH/2024/FSH125R/Moteur/EMBARAYAGE/108203/E17/1/49247",
+          "prix_eur": 123.68,
+          "base_prix": "TTC",
+          "model_ids": [
+            "honda-sh-mode"
+          ],
+          "note": "",
+          "controle": "relevé 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.bike-parts.fr/honda-moto/125-SCOOTER/SH/2024/FSH125R/Moteur/EMBARAYAGE/108203/E17/1/49247"
+      ],
+      "note": ""
+    },
+    {
+      "id": "honda:22100-K0W-NA0",
+      "designation": "Cloche embrayage",
+      "reference": "22100-K0W-NA0",
+      "associations": [
+        {
+          "model_id": "honda-sh-mode",
+          "menu_id": "transmission",
+          "scope": "FSH125R Europe 2024; ne pas extrapoler 2026–2027",
+          "statut": "documenté_2024"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Bike Parts France",
+          "url": "https://www.bike-parts.fr/honda-moto/125-SCOOTER/SH/2024/FSH125R/Moteur/EMBARAYAGE/108203/E17/1/49247",
+          "prix_eur": 49.97,
+          "base_prix": "TTC",
+          "model_ids": [
+            "honda-sh-mode"
+          ],
+          "note": "",
+          "controle": "relevé 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.bike-parts.fr/honda-moto/125-SCOOTER/SH/2024/FSH125R/Moteur/EMBARAYAGE/108203/E17/1/49247"
+      ],
+      "note": ""
+    },
+    {
+      "id": "honda:17210-K1N-V00",
+      "designation": "Filtre à air",
+      "reference": "17210-K1N-V00",
+      "associations": [
+        {
+          "model_id": "honda-sh-mode",
+          "menu_id": "filtre_air",
+          "scope": "FSH125M 2021 et FSH125R 2024; 2026–2027 non confirmé",
+          "statut": "documenté_2024"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://www.bike-parts.fr/honda-moto/125-SCOOTER/SH/2021/FSH125M/Chassis/FILTRE-A-AIR/104993/F_28/2/42926",
+        "https://www.pieces-honda.ca/honda-moto/125-SCOOTER/SH/2024/FSH125R/Chassis/FILTRE-A-AIR/108203/F28/2/49247"
+      ],
+      "note": ""
+    },
+    {
+      "id": "honda:08ESY-K1N-35TB",
+      "designation": "Kit top case 35 L",
+      "reference": "08ESY-K1N-35TB",
+      "associations": [
+        {
+          "model_id": "honda-sh-mode",
+          "menu_id": "accessoires",
+          "scope": "FSH125R Europe 2024; ne pas extrapoler 2026–2027",
+          "statut": "documenté_2024"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Pièces Honda Moto",
+          "url": "https://www.pieces-honda-moto.com/fsh125-PEARL-JASMINE-WHITE-NHB35-2024/496910-fsh125r/",
+          "prix_eur": 248,
+          "base_prix": "EUR affiché; fiscalité à confirmer",
+          "model_ids": [
+            "honda-sh-mode"
+          ],
+          "note": "Ne pas additionner kit et composants sans vérifier contenu.",
+          "controle": "relevé 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.pieces-honda-moto.com/fsh125-PEARL-JASMINE-WHITE-NHB35-2024/496910-fsh125r/"
+      ],
+      "note": "Ne pas additionner kit et composants sans vérifier contenu."
+    },
+    {
+      "id": "honda:08L71-MGZ-J01",
+      "designation": "Platine top case",
+      "reference": "08L71-MGZ-J01",
+      "associations": [
+        {
+          "model_id": "honda-sh-mode",
+          "menu_id": "accessoires",
+          "scope": "FSH125R Europe 2024; ne pas extrapoler 2026–2027",
+          "statut": "documenté_2024"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Pièces Honda Moto",
+          "url": "https://www.pieces-honda-moto.com/fsh125-PEARL-JASMINE-WHITE-NHB35-2024/496910-fsh125r/",
+          "prix_eur": 46,
+          "base_prix": "EUR affiché; fiscalité à confirmer",
+          "model_ids": [
+            "honda-sh-mode"
+          ],
+          "note": "Ne pas additionner kit et composants sans vérifier contenu.",
+          "controle": "relevé 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.pieces-honda-moto.com/fsh125-PEARL-JASMINE-WHITE-NHB35-2024/496910-fsh125r/"
+      ],
+      "note": "Ne pas additionner kit et composants sans vérifier contenu."
+    },
+    {
+      "id": "honda:08M00-MJW-J81",
+      "designation": "Système One Key",
+      "reference": "08M00-MJW-J81",
+      "associations": [
+        {
+          "model_id": "honda-sh-mode",
+          "menu_id": "accessoires",
+          "scope": "FSH125R Europe 2024; ne pas extrapoler 2026–2027",
+          "statut": "documenté_2024"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Pièces Honda Moto",
+          "url": "https://www.pieces-honda-moto.com/fsh125-PEARL-JASMINE-WHITE-NHB35-2024/496910-fsh125r/",
+          "prix_eur": 30,
+          "base_prix": "EUR affiché; fiscalité à confirmer",
+          "model_ids": [
+            "honda-sh-mode"
+          ],
+          "note": "Ne pas additionner kit et composants sans vérifier contenu.",
+          "controle": "relevé 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.pieces-honda-moto.com/fsh125-PEARL-JASMINE-WHITE-NHB35-2024/496910-fsh125r/"
+      ],
+      "note": "Ne pas additionner kit et composants sans vérifier contenu."
+    },
+    {
+      "id": "honda:08L71-KZL-861ZA",
+      "designation": "Top case 35 L gris",
+      "reference": "08L71-KZL-861ZA",
+      "associations": [
+        {
+          "model_id": "honda-sh-mode",
+          "menu_id": "accessoires",
+          "scope": "FSH125R Europe 2024; ne pas extrapoler 2026–2027",
+          "statut": "documenté_2024"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "Pièces Honda Moto",
+          "url": "https://www.pieces-honda-moto.com/fsh125-PEARL-JASMINE-WHITE-NHB35-2024/496910-fsh125r/",
+          "prix_eur": 213,
+          "base_prix": "EUR affiché; fiscalité à confirmer",
+          "model_ids": [
+            "honda-sh-mode"
+          ],
+          "note": "Ne pas additionner kit et composants sans vérifier contenu.",
+          "controle": "relevé 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://www.pieces-honda-moto.com/fsh125-PEARL-JASMINE-WHITE-NHB35-2024/496910-fsh125r/"
+      ],
+      "note": "Ne pas additionner kit et composants sans vérifier contenu."
+    },
+    {
+      "id": "metzeler:tourance-110-80-14-53p",
+      "designation": "Metzeler Tourance avant 110/80-14 53P",
+      "reference": "tourance-110-80-14-53p",
+      "associations": [
+        {
+          "model_id": "honda-adv125-2027",
+          "menu_id": "pneus",
+          "scope": "Dimensions Honda 2027 concordantes; indices et homologation véhicule à confirmer",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [
+        {
+          "vendeur": "XL Pneus",
+          "url": "https://www.xlpneus.com/fr/pneu-moto-110-80-14",
+          "prix_eur": 49.61,
+          "base_prix": "TTC",
+          "model_ids": [
+            "honda-adv125-2027"
+          ],
+          "note": "Identifiant descriptif interne, non OEM. Honda indique PIRELLI/TOURANCE; fabricant Tourance Metzeler. Pas de recommandation avant contrôle indices.",
+          "controle": "relevé 2026-12-14; stock non garanti"
+        }
+      ],
+      "preuves": [
+        "https://moto.honda.fr/motorcycles/range/scooter/adv125/specifications.html",
+        "https://www.metzeler.com/fr-fr/catalogue/produits/tourance"
+      ],
+      "note": "Identifiant descriptif interne, non OEM. Honda indique PIRELLI/TOURANCE; fabricant Tourance Metzeler. Pas de recommandation avant contrôle indices."
+    },
+    {
+      "id": "metzeler:tourance-130-70-13-57p",
+      "designation": "Metzeler Tourance arrière 130/70-13 57P",
+      "reference": "tourance-130-70-13-57p",
+      "associations": [
+        {
+          "model_id": "honda-adv125-2027",
+          "menu_id": "pneus",
+          "scope": "Dimensions Honda 2027 concordantes; indices et homologation véhicule à confirmer",
+          "statut": "a_confirmer"
+        }
+      ],
+      "offers": [],
+      "preuves": [
+        "https://moto.honda.fr/motorcycles/range/scooter/adv125/specifications.html",
+        "https://www.metzeler.com/fr-fr/catalogue/produits/tourance"
+      ],
+      "note": "Identifiant descriptif interne, non OEM. Honda indique PIRELLI/TOURANCE; fabricant Tourance Metzeler. Pas de recommandation avant contrôle indices."
+    }
+  ]
+}

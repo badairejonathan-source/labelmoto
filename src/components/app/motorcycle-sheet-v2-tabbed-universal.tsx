@@ -3,6 +3,17 @@
 
 import { formatMotorcycleLicenseFranceV2 } from '@/lib/motorcycle-sheet-v2';
 import * as React from 'react';
+import { OffresReference } from '@/components/app/labelmoto-offres-v9';
+import { scooterFaqV26 } from '@/lib/scooter-faq-v26';
+import { ScooterFaqBlock, ScooterFaqSources } from '@/components/app/scooter-faq-v26';
+import { ScooterRevisionBlock, ScooterWarrantyBlock, ScooterSpecificationsBlock } from '@/components/app/scooter-maintenance-v26';
+import { scooterEditorial } from '@/lib/scooter-sheet-editorial';
+import { ScooterEditorialHeader, ScooterEditorialRecommendation, ScooterEditorialSources } from '@/components/app/scooter-sheet-editorial';
+import { isKnownScooterSheet as isKnownScooterSheetForEditorial } from '@/lib/scooter-sheet-blocks';
+
+import { ScooterQuickFacts } from '@/components/app/scooter-quick-facts';
+import { ScooterConsumablesBlock, ScooterBudgetBlock } from '@/components/app/scooter-sheet-common-blocks';
+import { isKnownScooterSheet } from '@/lib/scooter-sheet-blocks';
 import Link from 'next/link';
 import { ChevronRight, Loader2, MessageSquare, Star, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -12,6 +23,8 @@ import type { MotorcycleKnownIssueV2, MotorcycleSheetV2 } from '@/lib/motorcycle
 import { formatDistanceToNow } from 'date-fns';
 import { fr } from 'date-fns/locale';
 import { RELATED_MODELS_POOL } from '@/lib/related-models-pool';
+import { forza750Recommendation } from '@/lib/motorcycle-sheets-v2/honda-forza-750-2026-preview';
+import { xadv750Recommendation } from '@/lib/motorcycle-sheets-v2/honda-x-adv-750-2026-preview';
 
 const ORANGE = '#e95b0c';
 
@@ -69,7 +82,9 @@ function observedPriceForSection(section: any, consumables: any[]) {
     return title && part && (title.includes(part) || part.includes(title));
   });
   const priced = candidates.find((item) => item.observed_price && item.observed_price !== 'Prix à confirmer');
-  return priced?.observed_price || null;
+  // Les Honda 750 publient leurs tarifs dans maintenance_details.
+  // Garder la priorité aux prix déclarés par la section, sans inventer de montant.
+  return section.observed_price || priced?.observed_price || null;
 }
 
 export default function MotorcycleSheetV2TabbedUniversal({
@@ -210,6 +225,8 @@ export default function MotorcycleSheetV2TabbedUniversal({
     'yamaha-nmax-125-2026',
     'yamaha-xmax-125-2026',
     'piaggio-medley-125-2026',
+    'honda-forza-750-2026',
+    'honda-x-adv-750-2026',
   ].includes(modelId);
 
   const quickFacts = usesScooterQuickFacts
@@ -290,6 +307,7 @@ export default function MotorcycleSheetV2TabbedUniversal({
   // Les fiches existantes conservent leur comportement par defaut.
   const generationWarranty = activeVariant?.warranty ?? v2.warranty;
   const generationVerdict = activeVariant?.verdict ?? v2.verdict;
+  const editorial = isKnownScooterSheetForEditorial(modelId) && !activeVariant?.verdict && !activeVariant?.conclusion ? scooterEditorial(modelId) : undefined;
   const generationDataQuality = activeVariant?.data_quality ?? v2.data_quality;
   const generationMaintenanceDetails = activeVariant?.maintenance_details ?? v2.maintenance_details;
   const generationFaq = activeVariant?.faq ?? v2.faq;
@@ -322,9 +340,8 @@ export default function MotorcycleSheetV2TabbedUniversal({
         type: 'usage_limitation' as const,
         confidence: 'to_confirm' as const,
       }));
-  const faq = generationFaq?.length
-    ? generationFaq
-    : displayData.faq || [];
+  const faqDocument = scooterFaqV26(modelId);
+  const faq = faqDocument?.questions ?? (generationFaq?.length ? generationFaq : displayData.faq || []);
   const equivalents = (() => {
     const normalizeEquivalentName = (value: unknown) =>
       String(value ?? '')
@@ -365,13 +382,15 @@ export default function MotorcycleSheetV2TabbedUniversal({
     generationConclusion ??
     displayData.conclusion;
   const budgetSummary = generationBudget?.summary;
+  const isHonda750Editorial = modelId === 'honda-forza-750-2026' || modelId === 'honda-x-adv-750-2026';
+  const recommendation750 = modelId === 'honda-forza-750-2026' ? forza750Recommendation : modelId === 'honda-x-adv-750-2026' ? xadv750Recommendation : null;
 
   const tabs = [
     schedule.length ? { id: 'revisions', label: 'Révisions' } : null,
     maintenanceDetails.length || consumables.length ? { id: 'consommables', label: 'Consommables' } : null,
     generationWarranty ? { id: 'garantie', label: 'Garantie' } : null,
     faq.length ? { id: 'faq', label: 'FAQ' } : null,
-    generationDataQuality ? { id: 'sources', label: 'Sources' } : null,
+    (generationDataQuality || faqDocument) ? { id: 'sources', label: 'Sources' } : null,
     { id: 'reviews', label: 'Avis' },
   ].filter(Boolean) as { id: string; label: string }[];
 
@@ -504,6 +523,7 @@ export default function MotorcycleSheetV2TabbedUniversal({
 
   return (
     <>
+      {isKnownScooterSheet(modelId) ? <ScooterQuickFacts facts={quickFacts} /> : (
       <section id="v2-quickfacts-carousel" className="-mt-1 overflow-hidden rounded-b-[24px] border border-zinc-200 bg-white shadow-sm">
         <div className="px-4 pb-1 pt-4">
           <div className="text-[9px] font-black uppercase tracking-[0.2em]" style={{ color: ORANGE }}>En un coup d'œil</div>
@@ -520,6 +540,7 @@ export default function MotorcycleSheetV2TabbedUniversal({
           </div>
         </div>
       </section>
+      )}
 
       {displayData.brand ? (
         <Link
@@ -554,7 +575,7 @@ export default function MotorcycleSheetV2TabbedUniversal({
         </section>
       ) : null}
 
-      <details id="technique-complete-v2" className="group mt-4 overflow-hidden rounded-[22px] border border-zinc-200 bg-white shadow-sm">
+      {faqDocument ? <ScooterSpecificationsBlock engine={[['Type',displayData.engine?.type],['Cylindrée',displayData.engine?.displacement],['Puissance',displayData.engine?.power],['Couple',displayData.engine?.torque],['Alimentation',displayData.engine?.alimentation],['Alésage × course',displayData.engine?.boreStroke],['Permis',normalizedPermit]]} chassis={[['Poids',activeVariant?.dimensions?.wetWeight ?? displayData.dimensions?.wetWeight],['Hauteur de selle',displayData.dimensions?.seatHeight],['Réservoir',displayData.dimensions?.tank],['Pneu avant',displayData.cycleParts?.frontTire],['Pneu arrière',displayData.cycleParts?.rearTire],['Frein avant',displayData.cycleParts?.frontBrake],['Système de freinage',displayData.cycleParts?.brakingSystem]]} /> : (<details id="technique-complete-v2" className="group mt-4 overflow-hidden rounded-[22px] border border-zinc-200 bg-white shadow-sm">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4">
           <div className="min-w-0">
             <div className="text-[9px] font-black uppercase tracking-[0.18em]" style={{ color: ORANGE }}>Caractéristiques</div>
@@ -587,7 +608,7 @@ export default function MotorcycleSheetV2TabbedUniversal({
             </div>
           </div>
         </div>
-      </details>
+      </details>)}
 
       <nav id="v2-tabs-navigation" className="sticky top-2 z-30 mt-6 rounded-2xl border border-zinc-200 bg-white/95 p-1.5 shadow-lg backdrop-blur">
         <div className="flex gap-1 overflow-x-auto pb-2 [scrollbar-width:thin] [scrollbar-color:#f97316_#f4f4f5] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-zinc-100 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-orange-500 !flex snap-x snap-mandatory gap-2 !overflow-x-auto overscroll-x-contain pr-8 md:!grid md:grid-flow-col md:auto-cols-fr md:!overflow-visible md:pb-0 md:pr-0" ref={tabRailRef}>
@@ -605,7 +626,7 @@ export default function MotorcycleSheetV2TabbedUniversal({
         onTouchStart={handleTabSwipeStart}
         onTouchEnd={handleTabSwipeEnd}
       >
-      {activeTab === 'revisions' ? (
+      {activeTab === 'revisions' ? (faqDocument ? <ScooterRevisionBlock schedule={schedule} /> : (
         <section className="mt-8 scroll-mt-24 rounded-[24px] border border-zinc-200 bg-white p-5 shadow-sm md:p-6">
           <div className="mb-5 flex items-end justify-between gap-4">
             <div><div className="text-[10px] font-black uppercase leading-none tracking-[0.18em] text-orange-600">Calendrier d'entretien</div><h2 className="mt-1 text-[22px] font-black uppercase leading-[1.05] tracking-[-0.035em] text-zinc-950">Révisions</h2></div>
@@ -629,9 +650,9 @@ export default function MotorcycleSheetV2TabbedUniversal({
             ))}
           </div>
         </section>
-      ) : null}
+      )) : null}
 
-      {activeTab === 'consommables' ? (
+      {activeTab === 'consommables' ? ((faqDocument || isKnownScooterSheet(modelId)) ? (<ScooterConsumablesBlock modelId={modelId} sections={maintenanceDetails} references={consumables} />) : (
         <>
           {maintenanceDetails.length ? (
             <section className="mt-8 scroll-mt-24 rounded-[24px] border border-zinc-200 bg-white p-5 shadow-sm md:p-6">
@@ -695,6 +716,7 @@ export default function MotorcycleSheetV2TabbedUniversal({
                             <div className="font-bold text-zinc-800">
                               {item.reference_oem || item.specification || '—'}
                             </div>
+                            <OffresReference reference={item.reference_oem || item.specification} context={item.part} />
 
                             {item.reference_oem && item.specification ? (
                               <div className="mt-1 text-xs leading-5 text-zinc-500">
@@ -725,30 +747,33 @@ export default function MotorcycleSheetV2TabbedUniversal({
             </section>
           ) : null}
         </>
-      ) : null}
+      )) : null}
 
-      {activeTab === 'garantie' && generationWarranty ? (
+      {activeTab === 'garantie' && generationWarranty ? (faqDocument ? <ScooterWarrantyBlock warranty={generationWarranty} modelId={modelId} /> : (
         <section className="mt-8 scroll-mt-24 rounded-[24px] border border-zinc-200 bg-white p-5 shadow-sm md:p-6">
           <div className="border-b border-zinc-100 pb-5"><div className="text-[10px] font-black uppercase leading-none tracking-[0.18em] text-orange-600">Garantie constructeur {generationWarranty.market || ''}</div><h3 className="mt-1 text-[22px] font-black uppercase leading-[1.05] tracking-[-0.035em] text-zinc-950">Conditions de garantie</h3><p className="mt-2 max-w-2xl text-[13px] font-medium leading-5 text-zinc-500">Les conditions ci-dessous correspondent au marché indiqué et aux conditions applicables au modèle.</p></div>
           <div className="mt-5 min-w-0 rounded-2xl border border-orange-200 bg-orange-50 p-5"><div className="text-[9px] font-black uppercase tracking-[0.16em] text-orange-700">Durée constructeur</div><div className="mt-2 break-words text-2xl font-black leading-[1.08] text-zinc-950 md:text-3xl">{generationWarranty.duration}</div>{generationWarranty.coverage ? <p className="mt-3 max-w-4xl text-xs leading-5 text-zinc-600">{generationWarranty.coverage}</p> : null}</div>
           <div className="mt-4 grid gap-3 md:grid-cols-2">{generationWarranty.maintenance_requirement ? <div className="rounded-2xl bg-zinc-50 p-4"><div className="text-[9px] font-black uppercase tracking-[0.15em] text-zinc-400">Entretien</div><p className="mt-2 text-xs leading-5 text-zinc-700">{generationWarranty.maintenance_requirement}</p></div> : null}{generationWarranty.claim_requirement ? <div className="rounded-2xl bg-zinc-50 p-4"><div className="text-[9px] font-black uppercase tracking-[0.15em] text-zinc-400">Prise en charge</div><p className="mt-2 text-xs leading-5 text-zinc-700">{generationWarranty.claim_requirement}</p></div> : null}</div>
           {generationWarranty.source_label ? <div className="mt-5 border-t border-zinc-100 pt-4 text-right text-[10px] font-bold text-zinc-500">Source : {generationWarranty.source_label}</div> : null}
         </section>
-      ) : null}
+      )) : null}
 
-      {activeTab === 'faq' ? (
+      {activeTab === 'faq' ? (faqDocument ? <ScooterFaqBlock document={faqDocument} /> : (
         <section className="mt-8 scroll-mt-24 rounded-[24px] border border-zinc-200 bg-white p-5 shadow-sm md:p-6">
           <div className="mb-5"><div className="text-[10px] font-black uppercase leading-none tracking-[0.18em] text-orange-600">Recherche rapide</div><h2 className="mt-1 text-[22px] font-black uppercase leading-[1.05] tracking-[-0.035em] text-zinc-950">Questions fréquentes</h2></div>
           <div className="space-y-3">{faq.map((item: any, index: number) => <details key={index} className="group overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 text-sm font-black">{item.question || item.q}<span className="text-xl transition group-open:rotate-45" style={{ color: ORANGE }}>+</span></summary><p className="border-t border-zinc-100 px-5 py-5 text-sm leading-6 text-zinc-600">{item.answer || item.a}</p></details>)}</div>
         </section>
-      ) : null}
+      )) : null}
 
+      {activeTab === 'sources' && faqDocument && !generationDataQuality ? <section className="mt-8 rounded-[24px] border border-zinc-200 bg-white p-5"><h2 className="text-xl font-black">Sources</h2><ScooterFaqSources document={faqDocument} /></section> : null}
       {activeTab === 'sources' && generationDataQuality ? (
         <section className="mt-8 scroll-mt-24 rounded-[24px] border border-zinc-200 bg-white p-5 shadow-sm md:p-6">
           <div className="mb-4"><div className="text-[10px] font-black uppercase leading-none tracking-[0.18em] text-orange-600">Transparence LabelMoto</div><h2 className="mt-1 text-[22px] font-black uppercase leading-[1.05] tracking-[-0.035em] text-zinc-950">Sources & vérification</h2><p className="mt-2 max-w-2xl text-[13px] font-medium leading-5 text-zinc-500">Nous indiquons le marché, le millésime et le niveau de vérification utilisés pour construire cette fiche.</p></div>
           <div className="overflow-hidden rounded-[18px] border border-zinc-100 bg-zinc-50/40"><div className="grid grid-cols-2 divide-x divide-y divide-zinc-100 sm:grid-cols-3">{[['Marché', generationDataQuality.market], ['Millésime', generationDataQuality.model_year], ['Vérifié le', generationDataQuality.last_verified]].map(([label, value]) => <div key={label} className="p-4"><div className="text-[8px] font-black uppercase tracking-wide text-zinc-400">{label}</div><div className="mt-1 text-sm font-black text-zinc-900">{value || '—'}</div></div>)}</div><div className="flex flex-wrap gap-2 border-t border-zinc-100 px-4 py-3">{generationDataQuality.manufacturer_fr_verified ? <span className="rounded-full bg-emerald-50 px-3 py-1.5 text-[8px] font-black uppercase tracking-wide text-emerald-700">Constructeur France vérifié</span> : null}{generationDataQuality.european_manual_verified ? <span className="rounded-full bg-emerald-50 px-3 py-1.5 text-[8px] font-black uppercase tracking-wide text-emerald-700">Manuel Europe vérifié</span> : null}{generationDataQuality.technical_documentation_verified ? <span className="rounded-full bg-emerald-50 px-3 py-1.5 text-[8px] font-black uppercase tracking-wide text-emerald-700">Documentation technique vérifiée</span> : null}</div>
             {generationDataQuality.sources?.length ? <details className="group border-t border-zinc-100"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-4"><div><div className="text-sm font-black text-zinc-900">Sources principales</div><div className="mt-0.5 text-[9px] font-bold uppercase tracking-wide text-zinc-400">{generationDataQuality.sources.length} références documentaires</div></div><div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-orange-50 text-lg font-black transition-transform group-open:rotate-45" style={{ color: ORANGE }}>+</div></summary><div className="border-t border-zinc-100 bg-zinc-50/60 p-3"><div className="space-y-2">{generationDataQuality.sources.map((source: any, index: number) => <div key={`${source.label}-${index}`} className="rounded-xl border border-zinc-200 bg-white p-3"><div className="flex items-start justify-between gap-3"><div className="min-w-0"><div className="text-xs font-black leading-5 text-zinc-900">{source.label}</div><div className="mt-1 text-[9px] font-bold uppercase tracking-wide text-zinc-400">{[source.market, source.model_year].filter(Boolean).join(' · ')}</div></div>{source.url ? <a href={source.url} target="_blank" rel="noreferrer" className="shrink-0 rounded-lg bg-orange-50 px-2.5 py-1.5 text-[8px] font-black uppercase text-orange-700">Ouvrir</a> : null}</div>{source.note ? <p className="mt-2 text-[10px] leading-4 text-zinc-500">{source.note}</p> : null}</div>)}</div></div></details> : null}
           </div>
+          {editorial && <ScooterEditorialSources editorial={editorial} existing={generationDataQuality.sources || []} />}
+          {faqDocument && <ScooterFaqSources document={faqDocument} />}
         </section>
       ) : null}
 
@@ -760,20 +785,47 @@ export default function MotorcycleSheetV2TabbedUniversal({
       ) : null}
       </div>
 
-      {generationVerdict || conclusion ? (
+      {editorial || generationVerdict || conclusion ? (
         <section id="verdict-labelmoto-editorial" className="mt-10 overflow-hidden rounded-[26px] border border-zinc-200 bg-white shadow-sm">
           <div className="p-5 md:p-8">
+            {editorial ? <ScooterEditorialHeader editorial={editorial} /> : <>
             <div className="text-[10px] font-black uppercase tracking-[0.22em]" style={{ color: ORANGE }}>Verdict LabelMoto</div>
             <h2 className="mt-1 text-[24px] font-black leading-[1.03] tracking-[-0.035em] text-zinc-950 md:text-[30px]">{generationVerdict?.title || 'Notre avis'}</h2>
-            <p className="mt-4 text-sm leading-6 text-zinc-600 md:text-[15px] md:leading-7">{generationVerdict?.text || conclusion}</p>
+            <p className={isHonda750Editorial ? "mt-4 text-sm leading-6 text-zinc-600 md:text-[15px] md:leading-7" : "mt-4 text-base leading-7 text-zinc-700 md:text-[17px] md:leading-8"}>{generationVerdict?.text || conclusion}</p>
+            {isHonda750Editorial ? (
+              <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                {[
+                  { title: 'Points forts', items: generationVerdict?.strengths || [], color: 'text-emerald-800', marker: '+' },
+                  { title: 'Points faibles', items: generationVerdict?.weaknesses || [], color: 'text-orange-800', marker: '−' },
+                ].map((group) => (
+                  <div key={group.title}>
+                    <h3 className={`text-sm font-black ${group.color}`}>{group.title}</h3>
+                    <ul className="mt-2 space-y-1.5 text-sm leading-5 text-zinc-700">
+                      {group.items.map((item: string) => <li key={item} className="flex gap-2"><span aria-hidden="true" className={`font-bold ${group.color}`}>{group.marker}</span><span>{item}</span></li>)}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            ) : (
             <div className="mt-5 flex flex-wrap gap-2">{(generationVerdict?.strengths || []).map((item: string) => <span key={item} className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-[9px] font-black uppercase text-emerald-800">+ {item}</span>)}{(generationVerdict?.weaknesses || []).map((item: string) => <span key={item} className="rounded-full border border-orange-200 bg-orange-50 px-3 py-1.5 text-[9px] font-black uppercase text-orange-800">À surveiller : {item}</span>)}</div>
+            )}
+            </>}
             <div className="mt-6 space-y-3">
-{(budgetSummary || budgetCards.length > 0) ? (
+{isKnownScooterSheet(modelId) ? (<ScooterBudgetBlock summary={budgetSummary} cards={budgetCards} note={generationBudget?.note} />) : ((budgetSummary || budgetCards.length > 0) ? (
                 <details className="group overflow-hidden rounded-2xl border border-zinc-200 bg-white">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-4 md:px-5">
-                    <span className="text-[12px] font-black uppercase tracking-[0.04em] text-zinc-950">
-                      Budget
-                    </span>
+                    {isHonda750Editorial && budgetSummary ? (
+                      <div className="min-w-0 flex-1">
+                        <div className="text-[10px] font-black uppercase tracking-wide text-zinc-950">Budget des révisions sur {Number(budgetSummary.horizon_km).toLocaleString('fr-FR')} km</div>
+                        <div className="mt-2 grid grid-cols-2 gap-2">
+                          <div className="min-w-0 rounded-xl bg-orange-50 px-2 py-2 sm:px-3"><div className="text-[10px] font-bold text-zinc-600">Coût estimé</div><div className="break-words text-sm font-black leading-tight text-orange-700 sm:text-lg">{budgetSummary.total_cost}</div></div>
+                          <div className="min-w-0 rounded-xl bg-sky-50 px-2 py-2 sm:px-3"><div className="text-[10px] font-bold text-zinc-600">Coût au kilomètre</div><div className="break-words text-sm font-black leading-tight text-sky-700 sm:text-lg">{budgetSummary.cost_per_km}</div></div>
+                        </div>
+                        <p className="mt-2 text-[10px] leading-4 text-zinc-600">Révisions estimées, hors usure et opérations liées au temps.</p>
+                      </div>
+                    ) : (
+                      <span className="text-[12px] font-black uppercase tracking-[0.04em] text-zinc-950">Budget</span>
+                    )}
 
                     <span
                       className="text-xl font-black transition group-open:rotate-45"
@@ -784,15 +836,21 @@ export default function MotorcycleSheetV2TabbedUniversal({
                   </summary>
 
                   <div className="border-t border-zinc-100 bg-zinc-50/50 p-4">
-                    {budgetSummary ? (
+                    {isHonda750Editorial && budgetSummary ? (
+                      <div className="mb-3 rounded-xl border border-zinc-200 bg-white p-3">
+                        <div className="text-[10px] font-black uppercase tracking-wide text-zinc-500">Échéances et méthode de calcul</div>
+                        <p className="mt-2 text-sm leading-5 text-zinc-800">{budgetSummary.interval_rule}</p>
+                        {budgetSummary.note ? <p className="mt-2 text-xs leading-5 text-zinc-600">{budgetSummary.note}</p> : null}
+                      </div>
+                    ) : budgetSummary ? (
                       <div className="mb-4 rounded-2xl border border-orange-200 bg-orange-50/60 p-4 md:p-5">
-                        <div className="text-[9px] font-black uppercase tracking-[0.16em] text-orange-600">
+                        <div className="text-xs font-black uppercase tracking-[0.16em] text-orange-600">
                           Budget entretien sur {Number(budgetSummary.horizon_km).toLocaleString('fr-FR')} km
                         </div>
 
                         <div className="mt-3 grid gap-3 sm:grid-cols-3">
                           <div className="rounded-xl border border-orange-100 bg-white p-4">
-                            <div className="text-[8px] font-black uppercase tracking-wide text-zinc-400">
+                            <div className="text-xs font-black uppercase tracking-wide text-zinc-400">
                               Coût estimé
                             </div>
 
@@ -802,7 +860,7 @@ export default function MotorcycleSheetV2TabbedUniversal({
                           </div>
 
                           <div className="rounded-xl border border-orange-100 bg-white p-4">
-                            <div className="text-[8px] font-black uppercase tracking-wide text-zinc-400">
+                            <div className="text-xs font-black uppercase tracking-wide text-zinc-400">
                               Coût au km
                             </div>
 
@@ -812,18 +870,18 @@ export default function MotorcycleSheetV2TabbedUniversal({
                           </div>
 
                           <div className="rounded-xl border border-orange-100 bg-white p-4">
-                            <div className="text-[8px] font-black uppercase tracking-wide text-zinc-400">
+                            <div className="text-xs font-black uppercase tracking-wide text-zinc-400">
                               Intervalle constructeur
                             </div>
 
-                            <div className="mt-2 text-sm font-black leading-5 text-zinc-950">
+                            <div className="mt-2 text-base font-black leading-6 text-zinc-950">
                               {budgetSummary.interval_rule}
                             </div>
                           </div>
                         </div>
 
                         {budgetSummary.note ? (
-                          <p className="mt-3 text-[10px] leading-5 text-zinc-500">
+                          <p className="mt-3 text-sm leading-6 text-zinc-500">
                             {budgetSummary.note}
                           </p>
                         ) : null}
@@ -837,7 +895,7 @@ export default function MotorcycleSheetV2TabbedUniversal({
                             key={card.label + '-' + index}
                             className="rounded-xl border border-zinc-200 bg-white p-4"
                           >
-                            <div className="text-[9px] font-black uppercase tracking-wide text-zinc-400">
+                            <div className="text-xs font-black uppercase tracking-wide text-zinc-400">
                               {card.label}
                             </div>
 
@@ -856,16 +914,37 @@ export default function MotorcycleSheetV2TabbedUniversal({
                     ) : null}
 
                     {generationBudget?.note ? (
-                      <p className="mt-3 text-[10px] leading-5 text-zinc-500">
+                      <p className="mt-3 text-sm leading-6 text-zinc-500">
                         {generationBudget.note}
                       </p>
                     ) : null}
                   </div>
                 </details>
-              ) : null}
+              ) : null)}
               {issues.length ? <details className="group overflow-hidden rounded-2xl border border-zinc-200 bg-white"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-4 md:px-5"><div><div className="text-[9px] font-black uppercase tracking-[0.18em]" style={{ color: ORANGE }}>Avant d'acheter</div><div className="mt-1 text-sm font-black text-zinc-950 md:text-base">Points à vérifier</div></div><span className="text-xl font-black transition group-open:rotate-45" style={{ color: ORANGE }}>+</span></summary><div className="border-t border-zinc-100 bg-white px-5 py-5"><div className="space-y-4">{issues.map((issue, index) => <div key={`${issue.title}-${index}`}><div className="flex items-center gap-2"><span className="text-sm font-black text-zinc-900">{issue.title}</span><span className="rounded-full bg-zinc-100 px-2 py-1 text-[8px] font-black uppercase text-zinc-500">{issueLabel(issue)}</span></div><p className="mt-1 text-xs leading-5 text-zinc-600 md:text-sm md:leading-6">{issue.description}</p></div>)}</div></div></details> : null}
               {longevityTips.length ? <details className="group overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50/60"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4"><div><div className="text-[9px] font-black uppercase tracking-[0.18em]" style={{ color: ORANGE }}>Usage</div><div className="mt-1 text-sm font-black text-zinc-950 md:text-base">Conseils de longévité</div></div><span className="text-xl font-black transition group-open:rotate-45" style={{ color: ORANGE }}>+</span></summary><div className="border-t border-zinc-200 bg-white px-5 py-5"><ul className="space-y-3 text-xs leading-5 text-zinc-600 md:text-sm md:leading-6">{longevityTips.map((tip: string, index: number) => <li key={index} className="flex gap-2"><span className="font-black" style={{ color: ORANGE }}>•</span><span>{tip}</span></li>)}</ul></div></details> : null}
-              {conclusion && conclusion !== generationVerdict?.text ? <details className="group overflow-hidden rounded-2xl border border-orange-200 bg-orange-50"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4"><div><div className="text-[9px] font-black uppercase tracking-[0.18em] text-orange-700">Notre recommandation</div><div className="mt-1 text-sm font-black text-zinc-950 md:text-base">Le conseil LabelMoto</div></div><span className="text-xl font-black text-orange-600 transition group-open:rotate-45">+</span></summary><div className="border-t border-orange-200 bg-white px-5 py-5"><p className="text-sm font-bold leading-6 text-zinc-900 md:text-[15px] md:leading-7">{conclusion}</p></div></details> : null}
+              {editorial || (conclusion && conclusion !== generationVerdict?.text) ? <details className="group overflow-hidden rounded-2xl border border-orange-200 bg-orange-50"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4"><div><div className="text-[9px] font-black uppercase tracking-[0.18em] text-orange-700">Notre recommandation</div><div className="mt-1 text-sm font-black text-zinc-950 md:text-base">Le conseil LabelMoto</div></div><span className="text-xl font-black text-orange-600 transition group-open:rotate-45">+</span></summary><div className="border-t border-orange-200 bg-white px-5 py-5">{editorial ? <ScooterEditorialRecommendation editorial={editorial} /> : recommendation750 ? (
+  <div className="space-y-4">
+    <div>
+      <h4 className="mb-2 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-950">POUR QUEL USAGE ?</h4>
+      <p className="text-sm leading-6 text-zinc-700">{recommendation750.usage}</p>
+    </div>
+    <div>
+      <h4 className="mb-2 text-[10px] font-black uppercase tracking-[0.15em] text-zinc-950">UNE ALTERNATIVE À CONSIDÉRER</h4>
+      <Link href={`/fiches/${recommendation750.alternative.modelId}`} className="block rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 transition hover:border-orange-300 hover:bg-orange-50/40">
+        <div className="text-[9px] font-black uppercase tracking-[0.15em] text-orange-700">{recommendation750.alternative.label}</div>
+        <h5 className="mt-1 text-sm font-black text-zinc-950">{recommendation750.alternative.name}</h5>
+        <div className="mt-1 text-xs font-bold text-zinc-800">{recommendation750.alternative.title}</div>
+        <p className="mt-2 text-sm leading-5 text-zinc-600">{recommendation750.alternative.reason}</p>
+        <span className="mt-2 inline-block text-[10px] font-black uppercase tracking-wide text-orange-700">Voir la fiche technique →</span>
+      </Link>
+    </div>
+    <div className="border-l-[3px] border-orange-500 py-1 pl-4">
+      <h4 className="mb-1 text-[10px] font-black uppercase tracking-[0.15em] text-orange-700">NOTRE CONSEIL</h4>
+      <p className="text-sm leading-6 text-zinc-800">{recommendation750.advice}</p>
+    </div>
+  </div>
+) : (<p className="text-sm font-bold leading-6 text-zinc-900 md:text-[15px] md:leading-7">{conclusion}</p>)}</div></details> : null}
             </div>
           </div>
         </section>

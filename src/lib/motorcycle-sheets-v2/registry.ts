@@ -1,3 +1,6 @@
+import { SCOOTER_NEW_DRAFTS } from '@/lib/scooter-new-drafts';
+import { adv1252027V2 } from '@/lib/motorcycle-sheets-v2/honda-adv125-2027-preview';
+import { sh125i2026V2 } from '@/lib/motorcycle-sheets-v2/honda-sh125i-2026-preview';
 import type { MotorcycleSheetV2 } from '@/lib/motorcycle-sheet-v2';
 import { honda750V2 as hondaXadv750V2 } from '@/lib/motorcycle-sheets-v2/honda-x-adv-750-2026-preview';
 import { honda750V2 as hondaForza750V2 } from '@/lib/motorcycle-sheets-v2/honda-forza-750-2026-preview';
@@ -91,5 +94,5 @@ const motorcycleSheetV2Registry: Record<string, MotorcycleSheetV2> = {
 export function getLocalMotorcycleSheetV2(
   modelId: string
 ): MotorcycleSheetV2 | null {
-  return motorcycleSheetV2Registry[modelId] ?? null;
+  return motorcycleSheetV2Registry[modelId] ?? (modelId === 'honda-adv125-2027' ? adv1252027V2 : modelId === 'honda-sh125i-2026' ? sh125i2026V2 : Object.prototype.hasOwnProperty.call(SCOOTER_NEW_DRAFTS, modelId) ? SCOOTER_NEW_DRAFTS[modelId].v2 : null);
 }

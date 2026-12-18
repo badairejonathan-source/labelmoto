@@ -132,16 +132,16 @@ export const honda750V2 = {
   }
 ],
   "budget": {
-  "title": "Budget entretien sur 30 000 km",
-  "summary": {
-    "horizon_km": 30000,
-    "total_cost": "659–1 085 € pour trois révisions (scénario indicatif hors fluides liés au temps et usure)",
-    "cost_per_km": "0,022–0,036 €/km pour ces trois révisions uniquement, hors échéances temporelles et usure",
-    "interval_rule": "1 000 km : 140–275 € observés ; 12 000 km : 149–310 € (borne haute X-ADV) ; 24 000 km : 370–500 € estimés, soupapes selon devis ; suivre aussi les échéances calendaires Honda",
-    "note": "Scénario estimatif des révisions à 1 000, 12 000 et 24 000 km seulement, construit à partir de témoignages, forfaits d’atelier et estimation de la grosse révision. Il ne constitue pas un budget complet sur 30 000 km : ajouter les opérations dues au temps (vidanges supplémentaires, liquide de frein et de refroidissement), pneus, freins, batterie et transmission selon usure. Le contrôle/réglage effectif des soupapes et l’étendue des forfaits doivent être confirmés sur devis ; ne jamais additionner deux forfaits alternatifs pour la même échéance."
+    "title": "Budget des révisions jusqu’à 30 000 km",
+    "summary": {
+      "horizon_km": 30000,
+      "total_cost": "659–1 085 €",
+      "cost_per_km": "0,022–0,036 €/km",
+      "interval_rule": "1 000 km : 140–275 € ; 12 000 km : 149–310 € ; 24 000 km : 370–500 € (estimé)",
+      "note": "Uniquement les révisions à 1 000, 12 000 et 24 000 km. Hors pneus, freins, transmission et interventions liées au temps. Soupapes et détail des forfaits à confirmer sur devis."
+    },
+    "note": "Fourchettes indicatives, non assimilables au coût total sur 30 000 km. Ne pas cumuler les forfaits alternatifs."
   },
-  "note": "Estimation des trois grandes révisions, non assimilable à un coût total de possession sur 30 000 km. Fourchettes non contractuelles et prestations parfois différentes : demander un devis concession. Les kits de pièces seuls sont à comparer séparément, sans double comptage avec les forfaits atelier."
-},
   "maintenance_details": [
   {
     "id": "huile",
@@ -226,7 +226,7 @@ export const honda750V2 = {
     "id": "air",
     "title": "Filtre à air",
     "summary": "Honda 17210-MKT-D00 · les deux modèles 2026",
-    "observed_price": "48,90 € (Forza) / env. 47,90 € (X-ADV)",
+    "observed_price": "48,90 € TTC (Forza)",
     "rows": [
       {
         "label": "OEM",
@@ -245,7 +245,7 @@ export const honda750V2 = {
       },
       {
         "label": "Adaptable",
-        "value": "Hiflofiltro HFA1716 référencé pour X-ADV ; correspondance précise 2026 à vérifier avant achat (ne pas utiliser HFA1717 sans preuve)",
+        "value": "HFA1716 à écarter pour la référence OEM 17210-MKT-D00. HFA1717 correspond à cette référence selon le catalogue Hiflofiltro ; couverture 2026 à confirmer avant achat.",
         "confidence": "to_confirm"
       },
       {
@@ -353,7 +353,10 @@ export const honda750V2 = {
     "id": "pneus",
     "title": "Pneumatiques",
     "summary": "AV 120/70 R17 58H · AR 160/60 R15 67H",
+    "observed_price": "AV 103–135 € · AR 108–145 € · train 233–280 € (hors montage)",
     "rows": [
+      {"label": "Bridgestone Battlax T31 J · 233,10 € le train", "value": "AV 120/70 R17 58H : 102,70 € ; AR 160/60 R15 67H : 130,40 €. Cardy, prix public. Pneus seuls, vérifier disponibilité et monte approuvée.", "confidence": "observed"},
+      {"label": "Pirelli Diablo Rosso Scooter · 280,20 € le train", "value": "AV 120/70 R17 58H : 135,00 € ; AR 160/60 R15 67H : 145,20 €. Cardy, prix public. Pneus seuls, vérifier disponibilité et monte approuvée.", "confidence": "observed"},
       {
         "label": "Dimensions homologuées",
         "value": "Avant 120/70 R17 58H ; arrière 160/60 R15 67H ; indices équivalents ou supérieurs seulement si homologués",
@@ -398,6 +401,7 @@ export const honda750V2 = {
     "id": "refroidissement",
     "title": "Liquide de refroidissement",
     "summary": "Honda Pro HP Coolant ou équivalent agréé · tous les 3 ans",
+    "observed_price": "Prix à confirmer",
     "rows": [
       {
         "label": "Périodicité",
@@ -468,19 +472,19 @@ export const honda750V2 = {
     "Faire contrôler le jeu aux soupapes à l’échéance constructeur et suivre les échéances liées au temps."
   ],
   "verdict": {
-    "title": "Notre avis : le grand GT qui avale les kilomètres",
-    "text": "Le Forza 750 montre surtout ses qualités lorsque les kilomètres s'accumulent. Son moteur souple et sa boîte DCT permettent de passer de la ville à la voie rapide sans rupture : pas de variateur qui laisse monter le régime en continu, mais de vrais changements de rapports gérés automatiquement. À rythme stabilisé, la bulle électrique et le carénage améliorent le confort sur la durée, tandis que les 58 ch procurent des relances convaincantes. C'est davantage un voyageur quotidien qu'un scooter de démonstration. Sa selle à 790 mm rassure davantage que celle du X-ADV, sans faire disparaître les 236 kg de la machine : les manœuvres lentes et les déplacements moteur coupé restent exigeants. Autre concession, les 22 litres de coffre ne suffisent pas à remplacer un top-case pour tous les usages, surtout à deux. Et si la DCT est agréable, ceux qui aiment varier leur position de conduite et sentir davantage la partie-cycle trouveront le X-ADV plus vivant. Le Forza mise d'abord sur la sérénité, moins sur l'exubérance.",
+    "title": "Le grand GT pour les longs trajets",
+    "text": "Le Forza 750 prend tout son sens sur les voies rapides. Son bicylindre de 58 ch et sa boîte DCT à six rapports offrent des relances franches sans gérer l’embrayage dans les bouchons. La bulle électrique, le carénage et la selle plus basse que celle du X-ADV favorisent le confort sur la durée. À l’arrêt, ses 236 kg restent exigeants et le coffre de 22 litres limite le rangement, surtout à deux.",
     "strengths": [
       "Protection et bulle électrique",
-      "DCT agréable en ville comme sur route",
-      "Position plus accessible que le X-ADV"
+      "Bicylindre souple, relances et DCT à six rapports",
+      "Selle à 790 mm, plus basse que le X-ADV"
     ],
     "weaknesses": [
       "236 kg à manœuvrer",
-      "Coffre modeste pour un maxi-GT"
+      "Coffre de 22 L, top case à prévoir selon l’usage"
     ]
   },
-  "conclusion": "Nous privilégierions le Forza 750 pour un motard qui enchaîne périphérique, autoroute et trajets domicile-travail étendus, particulièrement lorsqu'il roule toute l'année. La bulle électrique et l'assise plus basse apportent un bénéfice quotidien tangible si l'on reste sur l'asphalte. Pour le duo ou le transport régulier d'affaires, prévoir un top-case dès le calcul du budget. En revanche, si les routes dégradées et les petites départementales font partie du plaisir recherché, le X-ADV mérite davantage l'essai. Vérifie la protection à ta taille, le volume réel du coffre avec ton casque et les manœuvres à l'arrêt : ce sont ces détails qui départageront les deux Honda bien plus que leur moteur commun.",
+  "conclusion": "Pour les trajets domicile-travail étendus, les voies rapides et l’usage toute l’année, le Forza est particulièrement cohérent. En duo, prévois le coût d’un top case si ton équipement ne rentre pas sous la selle. Honda X-ADV 750 : Même moteur et DCT, mais une position haute et une partie-cycle davantage tournée vers la polyvalence. Vérifie la protection de la bulle à ta taille, le rangement avec ton casque et les manœuvres moteur coupé.",
   "data_quality": {
     "market": "France",
     "model_year": "2026",
@@ -514,3 +518,15 @@ export const honda750V2 = {
     ]
   }
 } as MotorcycleSheetV2;
+
+export const forza750Recommendation = {
+  "usage": "Pour les trajets domicile-travail étendus, les voies rapides et l’usage toute l’année, le Forza est particulièrement cohérent. En duo, prévois le coût d’un top case si ton équipement ne rentre pas sous la selle.",
+  "alternative": {
+    "modelId": "honda-x-adv-750-2026",
+    "name": "Honda X-ADV 750",
+    "label": "Une alternative à considérer",
+    "title": "Pour les petites routes et chaussées dégradées",
+    "reason": "Même moteur et DCT, mais une position haute et une partie-cycle davantage tournée vers la polyvalence."
+  },
+  "advice": "Vérifie la protection de la bulle à ta taille, le rangement avec ton casque et les manœuvres moteur coupé."
+};

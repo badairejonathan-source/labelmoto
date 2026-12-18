@@ -12,6 +12,14 @@ import { honda750DisplayData as forza750DisplayData } from '@/lib/motorcycle-she
 import { adv3502026DisplayData } from '@/lib/motorcycle-sheets-v2/honda-adv350-2026-preview';
 import { forza3502026DisplayData } from '@/lib/motorcycle-sheets-v2/honda-forza-350-2026-preview';
 
+import { SCOOTER_NEW_DRAFTS } from '@/lib/scooter-new-drafts';
+import { adv1252027DisplayData } from '@/lib/motorcycle-sheets-v2/honda-adv125-2027-preview';
+import { sh125i2026DisplayData } from '@/lib/motorcycle-sheets-v2/honda-sh125i-2026-preview';
+import XmaxPreviewRenderer from '@/components/app/xmax-125-preview-renderer';
+import { xmax125DisplayData } from '@/lib/motorcycle-sheets-v2/yamaha-xmax-125-2026-preview';
+import { nmax125DisplayData } from '@/lib/motorcycle-sheets-v2/yamaha-nmax-125-2026-preview';
+import { medley125DisplayData } from '@/lib/motorcycle-sheets-v2/piaggio-medley-125-2026-preview';
+
 interface MotorcycleSheetV2ViewProps {
   modelId: string;
   displayData: any;
@@ -41,6 +49,11 @@ export default function MotorcycleSheetV2View({
   reviewsLoading,
   onLeaveReview,
 }: MotorcycleSheetV2ViewProps) {
+  const draft = Object.prototype.hasOwnProperty.call(SCOOTER_NEW_DRAFTS, modelId) ? SCOOTER_NEW_DRAFTS[modelId] : undefined;
+  const common = {modelId, v2, selectedVariantIndex, onSelectVariant, relatedModels, onModelSelect, reviews, reviewsLoading, onLeaveReview};
+  if (draft) return <ForzaPreviewRenderer {...common} displayData={draft.displayData} documentaryDraft={draft} publicDocumentary />;
+  if (modelId === 'honda-adv125-2027' || modelId === 'honda-sh125i-2026' || modelId === 'honda-forza-750-2026' || modelId === 'honda-x-adv-750-2026') return <ForzaPreviewRenderer {...common} displayData={modelId === 'honda-adv125-2027' ? adv1252027DisplayData : modelId === 'honda-sh125i-2026' ? sh125i2026DisplayData : modelId === 'honda-forza-750-2026' ? forza750DisplayData : xadv750DisplayData} />;
+  if (['yamaha-xmax-125-2026','yamaha-nmax-125-2026','piaggio-medley-125-2026'].includes(modelId)) return <XmaxPreviewRenderer {...common} displayData={modelId === 'yamaha-xmax-125-2026' ? xmax125DisplayData : modelId === 'yamaha-nmax-125-2026' ? nmax125DisplayData : medley125DisplayData} />;
   const ScooterRenderer = modelId === 'honda-pcx-125-2026'
     ? PCXPreviewRenderer
     : ['honda-forza-125-2026', 'honda-forza-350-2026', 'honda-adv350-2026'].includes(modelId)

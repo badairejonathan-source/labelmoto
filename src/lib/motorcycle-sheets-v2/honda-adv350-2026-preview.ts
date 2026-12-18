@@ -19,12 +19,24 @@ export const adv3502026DisplayData = {
   connectivity: 'Honda RoadSync', smartKey: true, hstc: true, usb: 'USB-C',
   battery: "12 V · 8,6 Ah" },
  serviceSchedule: [], knownIssues: [], faq: [], longevityTips: [],
- introduction: "L'ADV350 partage son moteur avec le Forza 350, mais pas sa façon d'aborder la route. La position plus haute, le guidon large et la suspension avant à grand débattement le rendent intéressant sur les rues abîmées et les petites routes. Le coffre de 48 litres reste un vrai atout au quotidien. En contrepartie, l'arrière peut se montrer ferme et la protection au vent reste plus limitée que sur un GT.",
+ introduction: "L’ADV 350 partage le moteur du Forza 350, mais privilégie une position haute et une partie-cycle mieux adaptée aux chaussées irrégulières. Son coffre de 48 litres reste un atout au quotidien.",
+};
+
+export const adv3502026Recommendation = {
+  "usage": "À privilégier si tes trajets mêlent ville, périphérie, chaussées abîmées et petites routes le week-end. L’ADV 350 est intéressant si tu préfères une position haute et une conduite plus vivante.",
+  "alternative": {
+    "modelId": "honda-forza-350-2026",
+    "name": "Honda Forza 350",
+    "label": "Autre utilisation",
+    "title": "Pour les voies rapides et trajets hivernaux",
+    "reason": "Même moteur, mais une bulle électrique et une position plus détendue. À privilégier si les kilomètres sur autoroute et la protection au vent comptent davantage."
+  },
+  "advice": "Essaie-le sur une route bosselée, puis vérifie l’appui au sol et la largeur du guidon lors des manœuvres, notamment avec un passager."
 };
 
 export const adv3502026V2 = {
  layout_version: 2, display_title: "Honda ADV350 (2026)",
- hero_subtitle: "L'ADV350 partage son moteur avec le Forza 350, mais pas sa façon d'aborder la route. La position plus haute, le guidon large et la suspension avant à grand débattement le rendent intéressant sur les rues abîmées et les petites routes. Le coffre de 48 litres reste un vrai atout au quotidien. En contrepartie, l'arrière peut se montrer ferme et la protection au vent reste plus limitée que sur un GT.",
+ hero_subtitle: "L’ADV 350 partage le moteur du Forza 350, mais privilégie une position haute et une partie-cycle mieux adaptée aux chaussées irrégulières. Son coffre de 48 litres reste un atout au quotidien.",
  license_fr: 'A2', license_fr_source: "https://moto.honda.fr/motorcycles/range/scooter/adv350/specification-and-price.html", license_fr_verified_at: '2026-11-23',
  quick_facts: [
   {label:'CYLINDRÉE',value:'330 cm³'},
@@ -51,8 +63,8 @@ export const adv3502026V2 = {
     title: 'Budget entretien sur 30 000 km',
     summary: {
       horizon_km: 30000,
-      total_cost: '≈ 938 € (scénario indicatif)',
-      cost_per_km: '0,031–0,031 €/km',
+      total_cost: '≈ 938 €',
+      cost_per_km: '≈ 0,031 €/km',
       interval_rule: '1 000, 6 000, 12 000, 18 000, 24 000 et 30 000 km ; base de calendrier 2025 à confronter au carnet 2026',
       note: 'Simulation : 4 vidanges à 85 € + 1 entretien à 199 € + 1 révision CVT à 399 €. Forfaits publiés par La Maison du Scooter (Levallois-Perret), non liés officiellement à ces kilométrages. Hors pneus, batterie, plaquettes, opérations supplémentaires et entretiens liés au temps.',
     },
@@ -85,8 +97,8 @@ export const adv3502026V2 = {
       { label: "OEM", value: "Honda 23100-K1B-T02, catalogues ADV350 et Forza 350", confidence: "technical_documentation" },
       { label: "Entretien", value: "Remplacement vers 24 000 km, base programme Honda 2025", confidence: "official_eu" },
     ] },
-    { id: "galets", title: "Galets de variateur", summary: "Jeu de galets · dimensions et OEM à confirmer", observed_price: "67,88 € (OEM, relevé)", rows: [
-      { label: "OEM Honda 2026 · tarif relevé", value: "Honda 22123-K1B-T00 · 67,88 € relevés pour le jeu", confidence: "technical_documentation" },
+    { id: "galets", title: "Galets de variateur", summary: "Jeu de galets · dimensions et OEM à confirmer", observed_price: "67,88 € (compatibilité ADV à confirmer)", rows: [
+      { label: "Repère OEM · compatibilité ADV à confirmer", value: "Honda 22123-K1B-T00 · 67,88 € relevés pour le jeu", confidence: "to_confirm" },
       { label: "Tarif", value: "Honda 22123-K1B-T00 : 67,88 € relevés sur microfiche 2026 ; vérifier le lot et le grammage", confidence: "observed" },
       { label: "Compatibilité", value: "Ne pas attribuer ce prix et le grammage au modèle ADV sans vue éclatée", confidence: "to_confirm" },
     ] },
@@ -96,7 +108,7 @@ export const adv3502026V2 = {
       { label: "Avant / arrière", value: "Références OEM et prix à relever séparément, les parties-cycles diffèrent", confidence: "to_confirm" },
       { label: "Liquide", value: "DOT 4 selon les spécifications du carnet, remplacement sur base temporelle 2 ans", confidence: "official_eu" },
     ] },
-    { id: "pneus", title: "Pneumatiques", summary: "120/70-15 AV · 140/70-14 AR", observed_price: "125–150 € le train (hors montage)", rows: [
+    { id: "pneus", title: "Pneumatiques", summary: "120/70-15 AV · 140/70-14 AR", observed_price: "AV 60–69 € · AR 65–81 € · train 125–150 € (hors montage)", rows: [
       { label: "Dimensions constructeur", value: "Avant 120/70-15 56P · arrière 140/70-14 62P, tubeless (TL) ; indices de remplacement au moins équivalents", confidence: "official_fr" },
       { label: "Michelin City Grip 2 · 125,15 € le train", value: "AV 120/70-15 56S : 60,20 € · AR 140/70-14 68S : 64,95 € · prix relevés chez Dafy Moto, hors pose", confidence: "observed" },
       { label: "Pirelli Angel Scooter · 127,88 € le train", value: "AV 120/70-15 56S : 61,39 € · AR 140/70-14 68S : 66,49 € · prix relevés chez CentralePneus, hors pose", confidence: "observed" },
@@ -130,8 +142,8 @@ export const adv3502026V2 = {
   {question:'Quelle est l’autonomie théorique ?',answer:"≈ 334 km à partir du réservoir 11,7 L et de la consommation homologuée ; le résultat varie sur route."},
  ],
  longevity_tips:['Surveiller les pneus et les plaquettes en usage urbain régulier.','Respecter les vidanges même à faible kilométrage annuel.','Prévoir l’entretien de la transmission CVT aux échéances constructeur.'],
- verdict: {title:"Notre avis : un scooter qui donne envie de prendre les petites routes",text:"Ce qui distingue vraiment l'ADV350 du Forza, c'est son comportement. On est assis plus haut, les bras davantage écartés, avec une impression de mieux dominer la route. Dans les essais, le train avant est particulièrement apprécié : il encaisse bien les irrégularités et donne confiance lorsqu'on enchaîne les virages ou les changements de direction. C'est aussi ce qui rend l'ADV intéressant en ville. Sur des rues déformées, des raccords de bitume ou des ralentisseurs, sa partie-cycle apporte un avantage sensible. Mais attention à ne pas imaginer un confort parfait : l'arrière reste plus ferme sur certains chocs, et le guidon large demande davantage d'attention entre les voitures. Le moteur de 330 cm³ lui va bien. Il reprend franchement, sans brutalité, et permet de rouler à deux ou de rejoindre les voies rapides sans avoir constamment l'impression de lui demander le maximum. En revanche, la bulle réglable manuellement protège moins bien que celle du Forza lorsque la vitesse augmente. Ce que nous aimons surtout, c'est son côté vivant et facile à conduire. Il ne transforme pas chaque trajet en aventure, mais il donne davantage de plaisir sur les routes secondaires qu'un scooter GT traditionnel. Son style n'est pas qu'une affaire de carénage : il y a une vraie différence de comportement derrière.",strengths:["Train avant rassurant sur les routes dégradées", "Position haute et comportement agréable sur petites routes"],weaknesses:["Amortisseurs arrière fermes sur certains chocs", "Guidon large et protection au vent limitée"]},
- conclusion: "Nous conseillons l'ADV350 à celui qui traverse la ville et la périphérie tous les jours, mais apprécie aussi les petites routes le week-end. Il a du sens si le trajet comporte des chaussées fatiguées et si l'on préfère une position haute à celle d'un scooter GT. En revanche, pour des kilomètres répétés sur autoroute, surtout en hiver, le Forza 350 sera probablement plus reposant grâce à sa protection. Avant de choisir, nous essaierions l'ADV sur une route bosselée, pas seulement autour de la concession : c'est là que se voit son intérêt. Et nous vérifierions les 795 mm de selle ainsi que la largeur du guidon lors des manœuvres.",
+ verdict: {"title": "Notre avis : à l’aise quand la route se dégrade", "text": "L’ADV 350 se distingue du Forza par son comportement. La position haute et le train avant, apprécié dans les essais, inspirent confiance sur les rues déformées et les petites routes. Son moteur de 330 cm³ reprend sans brutalité, même en duo. L’arrière reste toutefois ferme sur certains chocs, le guidon large complique les passages étroits et la bulle manuelle protège moins bien sur voie rapide. Son style adventure s’accompagne donc de vraies différences de conduite.", "strengths": ["Train avant rassurant sur les chaussées irrégulières", "Position haute et conduite agréable sur petites routes", "Reprises souples, y compris en duo", "Coffre de 48 L"], "weaknesses": ["Amortisseurs arrière fermes sur certains chocs", "Guidon large entre les voitures", "Protection au vent moindre qu’un GT", "Selle de 795 mm : appui au sol à vérifier"]},
+ conclusion: adv3502026Recommendation.usage + " " + adv3502026Recommendation.alternative.name + " : " + adv3502026Recommendation.alternative.reason + " " + adv3502026Recommendation.advice,
  data_quality: { market:'France', model_year:'2026', manufacturer_fr_verified:true,european_manual_verified:false,technical_documentation_verified:true,consumables_verified:false,recall_checked:false,last_verified:'23/11/2026', sources:[
   {label:'Honda France · caractéristiques 2026',type:'official_fr',market:'France',model_year:'2026',url:"https://moto.honda.fr/motorcycles/range/scooter/adv350/specification-and-price.html"},
   {label:'Honda · manuel ADV350 2025, base entretien des deux 350 à valider',type:'official_eu',model_year:'2025',url:"https://2rom-prd-data.hondamotopub.com/om/HMEE/ADV350A/2025/ADV350A_32K2LA10_eng_WEB.pdf"},

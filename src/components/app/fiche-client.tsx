@@ -1,6 +1,7 @@
 'use client';
 
 
+import ScooterIdentityVisual from '@/components/app/scooter-identity-visual';
 import BrandLogo from '@/components/app/brand-logo';
 import React, { useState, useMemo, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
@@ -109,11 +110,13 @@ export default function FicheClient({
   embedded = false,
   onModelSelect,
   initialFiche,
+  localPrepublication = false,
 }: {
   modelId: string;
   embedded?: boolean;
   onModelSelect?: (modelId: string) => void;
   initialFiche?: any;
+  localPrepublication?: boolean;
 }) {
   const router = useRouter();
   const [searchTerm, setSearchTerm] = useState('');
@@ -122,7 +125,8 @@ export default function FicheClient({
   const [returnUrl, setReturnUrl] = useState('/entretien');
   const returnLabel = "RETOUR AU CATALOGUE";
 
-  const firestore = useFirestore();
+  const configuredFirestore = useFirestore();
+  const firestore = localPrepublication ? null : configuredFirestore;
   const ficheRef = useMemoFirebase(() => (firestore && modelId) ? doc(firestore, 'motorcycle_sheets', modelId) : null, [firestore, modelId]);
   const { data: liveFiche, isLoading } = useDoc(ficheRef);
 
@@ -337,6 +341,7 @@ export default function FicheClient({
   });
 
   const handleMotorcycleFavoriteClick = async () => {
+    if (localPrepublication) return;
     const currentPath = `/fiches/${modelId}`;
 
     if (!user) {
@@ -402,6 +407,7 @@ export default function FicheClient({
   };
 
   const handleLeaveReviewClick = () => {
+    if (localPrepublication) return;
     const currentPath = `/fiches/${modelId}`;
     if (!user) {
       router.push(`/login?callbackUrl=${encodeURIComponent(currentPath)}#leave-review`);
@@ -467,6 +473,7 @@ export default function FicheClient({
         }
       >
         <div className="max-w-5xl mx-auto">
+          {localPrepublication && <p role="status" className="mb-4 rounded-xl border border-orange-300 bg-orange-50 p-3 text-sm text-orange-950">Prépublication locale — fiche non publiée. Avis et favoris désactivés pour ce test.</p>}
           <nav
             data-labelmoto-breadcrumb-halo="true"
             className={`flex items-center gap-2 text-muted-foreground text-[10px] font-black uppercase mb-6 ${
@@ -564,7 +571,7 @@ export default function FicheClient({
     )}
   </div>
 
-  <div className="relative w-full h-[250px] sm:h-[300px] md:h-[360px] lg:h-[410px]">
+  <ScooterIdentityVisual modelId={modelId} scope="public" fallback={<div className="relative w-full h-[250px] sm:h-[300px] md:h-[360px] lg:h-[410px]">
     <Image
       src={displayData.imageUrl}
       alt={displayData.modelName || 'Moto'}
@@ -573,7 +580,7 @@ export default function FicheClient({
       sizes="(max-width: 768px) 100vw, 900px"
       className="object-contain"
     />
-  </div>
+  </div>} />
 </section>
 
             {v2 ? (

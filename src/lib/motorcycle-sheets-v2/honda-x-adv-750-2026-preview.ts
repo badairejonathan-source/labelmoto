@@ -132,16 +132,16 @@ export const honda750V2 = {
   }
 ],
   "budget": {
-  "title": "Budget entretien sur 30 000 km",
-  "summary": {
-    "horizon_km": 30000,
-    "total_cost": "649–1 037 € pour trois révisions (scénario indicatif hors fluides liés au temps et usure)",
-    "cost_per_km": "0,022–0,035 €/km pour ces trois révisions uniquement, hors échéances temporelles et usure",
-    "interval_rule": "1 000 km : 130–227 € observés ; 12 000 km : 149–310 € (borne haute X-ADV) ; 24 000 km : 370–500 € estimés, soupapes selon devis ; suivre aussi les échéances calendaires Honda",
-    "note": "Scénario estimatif des révisions à 1 000, 12 000 et 24 000 km seulement, construit à partir de témoignages, forfaits d’atelier et estimation de la grosse révision. Il ne constitue pas un budget complet sur 30 000 km : ajouter les opérations dues au temps (vidanges supplémentaires, liquide de frein et de refroidissement), pneus, freins, batterie et transmission selon usure. Le contrôle/réglage effectif des soupapes et l’étendue des forfaits doivent être confirmés sur devis ; ne jamais additionner deux forfaits alternatifs pour la même échéance."
+    "title": "Budget des révisions jusqu’à 30 000 km",
+    "summary": {
+      "horizon_km": 30000,
+      "total_cost": "649–1 037 €",
+      "cost_per_km": "0,022–0,035 €/km",
+      "interval_rule": "1 000 km : 130–227 € ; 12 000 km : 149–310 € ; 24 000 km : 370–500 € (estimé)",
+      "note": "Uniquement les révisions à 1 000, 12 000 et 24 000 km. Hors pneus, freins, transmission et interventions liées au temps. Soupapes et détail des forfaits à confirmer sur devis."
+    },
+    "note": "Fourchettes indicatives, non assimilables au coût total sur 30 000 km. Ne pas cumuler les forfaits alternatifs."
   },
-  "note": "Estimation des trois grandes révisions, non assimilable à un coût total de possession sur 30 000 km. Fourchettes non contractuelles et prestations parfois différentes : demander un devis concession. Les kits de pièces seuls sont à comparer séparément, sans double comptage avec les forfaits atelier."
-},
   "maintenance_details": [
   {
     "id": "huile",
@@ -226,7 +226,7 @@ export const honda750V2 = {
     "id": "air",
     "title": "Filtre à air",
     "summary": "Honda 17210-MKT-D00 · les deux modèles 2026",
-    "observed_price": "48,90 € (Forza) / env. 47,90 € (X-ADV)",
+    "observed_price": "≈ 47,90 € TTC (X-ADV, calculé)",
     "rows": [
       {
         "label": "OEM",
@@ -245,7 +245,7 @@ export const honda750V2 = {
       },
       {
         "label": "Adaptable",
-        "value": "Hiflofiltro HFA1716 référencé pour X-ADV ; correspondance précise 2026 à vérifier avant achat (ne pas utiliser HFA1717 sans preuve)",
+        "value": "HFA1716 à écarter pour la référence OEM 17210-MKT-D00. HFA1717 correspond à cette référence selon le catalogue Hiflofiltro ; couverture 2026 à confirmer avant achat.",
         "confidence": "to_confirm"
       },
       {
@@ -353,7 +353,10 @@ export const honda750V2 = {
     "id": "pneus",
     "title": "Pneumatiques",
     "summary": "AV 120/70 R17 58H · AR 160/60 R15 67H",
+    "observed_price": "AV 107–118 € · AR 123–151 € · train 230–267 € (hors montage)",
     "rows": [
+      {"label": "Pirelli Scorpion Rally STR · 230,00 € le train", "value": "AV 120/70 R17 58H : 107,20 € ; AR 160/60 R15 67H : 122,80 €. Allopneus, pages produit consultées (relevés historiques). Pneus seuls, vérifier disponibilité et monte approuvée.", "confidence": "observed"},
+      {"label": "Dunlop Trailmax Mixtour · 266,27 € le train", "value": "AV 120/70 R17 58H : 115,49 € ; AR 160/60 R15 67H : 150,78 €. Mecazen, prix affichés. Pneus seuls, vérifier disponibilité et monte approuvée.", "confidence": "observed"},
       {
         "label": "Dimensions homologuées",
         "value": "Avant 120/70 R17 58H ; arrière 160/60 R15 67H ; indices équivalents ou supérieurs seulement si homologués",
@@ -398,6 +401,7 @@ export const honda750V2 = {
     "id": "refroidissement",
     "title": "Liquide de refroidissement",
     "summary": "Honda Pro HP Coolant ou équivalent agréé · tous les 3 ans",
+    "observed_price": "Prix à confirmer",
     "rows": [
       {
         "label": "Périodicité",
@@ -468,19 +472,20 @@ export const honda750V2 = {
     "Faire contrôler le jeu aux soupapes à l’échéance constructeur et suivre les échéances liées au temps."
   ],
   "verdict": {
-    "title": "Notre avis : un crossover DCT qui privilégie le plaisir de conduite",
-    "text": "Le X-ADV a du sens pour celui qui passe autant de temps dans la circulation que sur des routes secondaires parfois abîmées. Le bicylindre reprend dès les bas régimes, et la DCT rend les trajets hachés moins fatigants. La position haute et le guidon large donnent de bons appuis ; sur chaussée irrégulière, la partie-cycle pensée pour la polyvalence participe à son agrément. Il conserve suffisamment d'allonge pour voyager sans avoir l'impression de rouler sur un scooter utilitaire. Cette polyvalence a pourtant un prix, au sens propre comme au figuré. Avec 237 kg à déplacer, une selle à 820 mm et un guidon large, les demi-tours, stationnements en pente et passages serrés demandent plus d'attention qu'avec un scooter léger. Le coffre reste mesuré au regard du gabarit, et la protection au vent n'atteint pas celle d'un vrai GT caréné. Le mode Gravel ne transforme pas non plus cette machine lourde en trail de tout-terrain technique. Son intérêt est d'apporter de la variété et du plaisir dans les déplacements réels, pas seulement un look d'aventurier.",
+    "title": "Un crossover DCT pour varier les trajets",
+    "text": "Le X-ADV s’adresse à ceux qui alternent circulation, routes secondaires et chaussées irrégulières. Le bicylindre souple et la DCT facilitent les trajets hachés, tandis que la position haute et le guidon large donnent de bons appuis. Ses 237 kg et sa selle à 820 mm exigent toutefois de l’attention lors des manœuvres. Le mode Gravel ne fait pas de lui un trail de franchissement : son intérêt reste la polyvalence sur les trajets réels.",
     "strengths": [
-      "Comportement polyvalent",
-      "Guidon large et position dominante",
-      "Agrément du bicylindre et de la DCT"
+      "Partie-cycle polyvalente sur chaussée irrégulière",
+      "Position haute et guidon large",
+      "Bicylindre souple et boîte DCT"
     ],
     "weaknesses": [
-      "Selle haute et gabarit",
-      "Protection aérodynamique moins enveloppante"
+      "237 kg, selle à 820 mm et guidon large à basse vitesse",
+      "Protection au vent moindre qu’un GT",
+      "Coffre modeste au regard du gabarit"
     ]
   },
-  "conclusion": "Nous recommandons le X-ADV à celui qui apprécie une position dominante, roule sur départementales et chaussées dégradées et veut retrouver des sensations de moto sans gérer l'embrayage dans les bouchons. Il se défend sur route rapide, mais si le trajet se déroule presque entièrement sur autoroute, si la protection contre les intempéries prime ou si la hauteur de selle inquiète déjà, le Forza 750 sera probablement plus cohérent. Avant d'acheter, essaie un demi-tour serré et quelques mètres en poussant la machine : pour ce modèle, la facilité à l'arrêt pèse plus dans le choix qu'une différence infime de puissance.",
+  "conclusion": "À privilégier si tu apprécies les petites routes et la conduite proche d’une moto, sans embrayage manuel dans les bouchons. Honda Forza 750 : Plus adapté si la protection contre les intempéries, les trajets autoroutiers et une selle plus basse sont prioritaires. Essaie un demi-tour serré et pousse la machine moteur coupé, notamment si tu dois stationner en pente.",
   "data_quality": {
     "market": "France",
     "model_year": "2026",
@@ -514,3 +519,15 @@ export const honda750V2 = {
     ]
   }
 } as MotorcycleSheetV2;
+
+export const xadv750Recommendation = {
+  "usage": "À privilégier si tu apprécies les petites routes et la conduite proche d’une moto, sans embrayage manuel dans les bouchons.",
+  "alternative": {
+    "modelId": "honda-forza-750-2026",
+    "name": "Honda Forza 750",
+    "label": "Une alternative à considérer",
+    "title": "Pour les longs trajets sur voies rapides",
+    "reason": "Plus adapté si la protection contre les intempéries, les trajets autoroutiers et une selle plus basse sont prioritaires."
+  },
+  "advice": "Essaie un demi-tour serré et pousse la machine moteur coupé, notamment si tu dois stationner en pente."
+};

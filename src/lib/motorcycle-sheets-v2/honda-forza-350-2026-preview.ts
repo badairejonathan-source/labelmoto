@@ -19,12 +19,24 @@ export const forza3502026DisplayData = {
   connectivity: 'Honda RoadSync', smartKey: true, hstc: true, usb: 'USB-C',
   battery: "12 V · 9,1 Ah" },
  serviceSchedule: [], knownIssues: [], faq: [], longevityTips: [],
- introduction: "Le Forza 350 est conçu pour ceux qui enchaînent ville, périphérique et voies rapides. Sa bulle électrique, sa selle large et la possibilité d'avancer les pieds rendent les trajets longs plus faciles à vivre. Son monocylindre de 330 cm³ offre des reprises suffisantes dans la circulation courante ; les suspensions et le freinage sont en revanche moins convaincants lorsqu'on hausse le rythme ou que la route se dégrade.",
+ introduction: "Le Forza 350 privilégie le confort et la protection sur les trajets quotidiens comme sur les longues distances. Son moteur de 330 cm³ permet d’alterner ville et voies rapides sans difficulté.",
+};
+
+export const forza3502026Recommendation = {
+  "usage": "À privilégier si tu enchaînes les voies rapides, les trajets exposés au vent ou les déplacements en duo. Sa protection et sa position reposante sont de vrais atouts pour rouler toute l’année.",
+  "alternative": {
+    "modelId": "honda-adv350-2026",
+    "name": "Honda ADV 350",
+    "label": "Autre utilisation",
+    "title": "Pour les petites routes et chaussées dégradées",
+    "reason": "Même moteur, mais un train avant plus tolérant sur mauvais revêtement et une position plus haute. À choisir si le plaisir sur les routes secondaires prime sur la protection au vent."
+  },
+  "advice": "Essaie la bulle à vitesse stabilisée, puis passe sur une route irrégulière. Vérifie aussi que tes casques entrent sous la selle."
 };
 
 export const forza3502026V2 = {
  layout_version: 2, display_title: "Honda Forza 350 (2026)",
- hero_subtitle: "Le Forza 350 est conçu pour ceux qui enchaînent ville, périphérique et voies rapides. Sa bulle électrique, sa selle large et la possibilité d'avancer les pieds rendent les trajets longs plus faciles à vivre. Son monocylindre de 330 cm³ offre des reprises suffisantes dans la circulation courante ; les suspensions et le freinage sont en revanche moins convaincants lorsqu'on hausse le rythme ou que la route se dégrade.",
+ hero_subtitle: "Le Forza 350 privilégie le confort et la protection sur les trajets quotidiens comme sur les longues distances. Son moteur de 330 cm³ permet d’alterner ville et voies rapides sans difficulté.",
  license_fr: 'A2', license_fr_source: "https://moto.honda.fr/motorcycles/range/scooter/forza-350/specifications-and-price.html", license_fr_verified_at: '2026-11-23',
  quick_facts: [
   {label:'CYLINDRÉE',value:'330 cm³'},
@@ -51,8 +63,8 @@ export const forza3502026V2 = {
     title: 'Budget entretien sur 30 000 km',
     summary: {
       horizon_km: 30000,
-      total_cost: '≈ 938 € (scénario indicatif)',
-      cost_per_km: '0,031–0,031 €/km',
+      total_cost: '≈ 938 €',
+      cost_per_km: '≈ 0,031 €/km',
       interval_rule: '1 000, 6 000, 12 000, 18 000, 24 000 et 30 000 km ; base de calendrier 2025 à confronter au carnet 2026',
       note: 'Simulation : 4 vidanges à 85 € + 1 entretien à 199 € + 1 révision CVT à 399 €. Forfaits publiés par La Maison du Scooter (Levallois-Perret), non liés officiellement à ces kilométrages. Hors pneus, batterie, plaquettes, opérations supplémentaires et entretiens liés au temps.',
     },
@@ -90,12 +102,12 @@ export const forza3502026V2 = {
       { label: "Tarif", value: "Honda 22123-K1B-T00 : 67,88 € relevés sur microfiche 2026 ; vérifier le lot et le grammage", confidence: "observed" },
       { label: "Compatibilité", value: "Ne pas attribuer ce prix et le grammage au modèle ADV sans vue éclatée", confidence: "to_confirm" },
     ] },
-    { id: "freinage", title: "Freinage", summary: "Plaquettes avant et arrière · références à confirmer", observed_price: "AV 47,51 € · AR à confirmer", rows: [
+    { id: "freinage", title: "Freinage", summary: "Plaquettes avant et arrière · références à confirmer", observed_price: "AV 47,51 €", rows: [
       { label: "OEM Honda 2026 · tarif relevé", value: "Plaquettes avant Honda 06455-K40-F12 · 47,51 €", confidence: "technical_documentation" },
-      { label: "Avant / arrière", value: "Références OEM et prix à relever séparément, les parties-cycles diffèrent", confidence: "to_confirm" },
+      { label: "Avant / arrière", value: "Avant et arrière distincts ; jeu arrière 06435-K40-F11 documenté par deux catalogues 2026, vérifier le VIN", confidence: "to_confirm" },
       { label: "Liquide", value: "DOT 4 selon les spécifications du carnet, remplacement sur base temporelle 2 ans", confidence: "official_eu" },
     ] },
-    { id: "pneus", title: "Pneumatiques", summary: "120/70-15 AV · 140/70-14 AR", observed_price: "125–150 € le train (hors montage)", rows: [
+    { id: "pneus", title: "Pneumatiques", summary: "120/70-15 AV · 140/70-14 AR", observed_price: "AV 60–69 € · AR 65–81 € · train 125–150 € (hors montage)", rows: [
       { label: "Dimensions constructeur", value: "Avant 120/70-15 56P · arrière 140/70-14 68P, tubeless (TL) ; indices de remplacement au moins équivalents", confidence: "official_fr" },
       { label: "Michelin City Grip 2 · 125,15 € le train", value: "AV 120/70-15 56S : 60,20 € · AR 140/70-14 68S : 64,95 € · prix relevés chez Dafy Moto, hors pose", confidence: "observed" },
       { label: "Pirelli Angel Scooter · 127,88 € le train", value: "AV 120/70-15 56S : 61,39 € · AR 140/70-14 68S : 66,49 € · prix relevés chez CentralePneus, hors pose", confidence: "observed" },
@@ -129,8 +141,8 @@ export const forza3502026V2 = {
   {question:'Quelle est l’autonomie théorique ?',answer:"≈ 344 km à partir du réservoir 11,7 L et de la consommation homologuée ; le résultat varie sur route."},
  ],
  longevity_tips:['Surveiller les pneus et les plaquettes en usage urbain régulier.','Respecter les vidanges même à faible kilométrage annuel.','Prévoir l’entretien de la transmission CVT aux échéances constructeur.'],
- verdict: {title:"Notre avis : le scooter qu'on apprécie surtout après plusieurs kilomètres",text:"Le Forza 350 se comprend mieux après une heure de route qu'après cinq minutes en concession. Sa selle large, sa position détendue et la possibilité d'avancer les pieds permettent de changer légèrement de posture pendant le trajet. La bulle électrique fait aussi une vraie différence : on peut rouler plus à l'abri sur voie rapide, puis la redescendre en ville pour retrouver une meilleure visibilité. Son moteur est l'un de ses points forts. Il fonctionne avec douceur, répond sans à-coups et dispose d'assez de réserve pour ne pas subir la circulation sur les grands axes. On n'a pas besoin de le pousser à chaque insertion. En revanche, à vitesse déjà élevée, les dépassements demandent parfois un peu d'anticipation. Ce n'est pas un maxi-scooter sportif. Le Forza reste maniable pour son gabarit, mais sa partie-cycle ne fait pas de miracle. Les suspensions remplissent correctement leur rôle sur route propre, sans offrir le même amortissement que celles de l'ADV350 lorsque le revêtement se dégrade. Plusieurs essais relèvent également un freinage suffisant au quotidien, mais moins convaincant en conduite soutenue. Ce qui nous plaît dans le Forza, c'est qu'il fatigue peu son conducteur. Il ne procure pas forcément les sensations les plus marquantes de la catégorie, mais sa douceur, sa protection et son côté pratique prennent tout leur sens lorsqu'on l'utilise tous les jours, quelle que soit la météo.",strengths:["Bulle électrique efficace sur les trajets exposés", "Position détendue et selle adaptée aux longs trajets"],weaknesses:["Amortissement limité sur revêtement dégradé", "Reprises à haute vitesse et mordant du freinage à éprouver"]},
- conclusion: "Si le trajet quotidien comporte 20 ou 30 kilomètres de voies rapides, du périphérique ou de longues portions exposées au vent, nous privilégierions le Forza 350. Sa bulle électrique et sa position permettent de rouler toute l'année avec moins de fatigue. Il convient aussi à celui qui transporte régulièrement un passager ou veut ranger ses affaires sans multiplier les accessoires. En revanche, si l'on recherche un scooter plus plaisant sur les petites routes et plus tolérant à l'avant sur mauvais revêtement, nous regarderions l'ADV350. Notre conseil : essayer le Forza à vitesse stabilisée puis sur une route irrégulière. La protection selon sa taille et la fermeté des suspensions compteront bien davantage que la différence de fiche technique, puisqu'ils partagent le moteur.",
+ verdict: {"title": "Notre avis : un GT qui prend tout son sens sur la durée", "text": "Le Forza 350 se révèle surtout quand les kilomètres s’accumulent. Sa selle large, sa position détendue et sa bulle électrique permettent d’adapter le confort au trajet. Le moteur répond avec douceur et dispose d’assez de réserve pour s’insérer sur voie rapide, même si les dépassements à vitesse élevée demandent de l’anticipation. Les essais soulignent un freinage correct au quotidien, moins convaincant à rythme soutenu, et un amortissement perfectible sur chaussée dégradée.", "strengths": ["Bulle électrique : protection modulable, visibilité en ville", "Selle large et position détendue, pieds vers l’avant", "Moteur souple et reprises adaptées aux voies rapides", "Rangement pour deux casques selon leur forme"], "weaknesses": ["Suspensions moins à l’aise sur chaussée dégradée", "Dépassements à haute vitesse à anticiper", "Freinage moins convaincant à rythme soutenu"]},
+ conclusion: forza3502026Recommendation.usage + " " + forza3502026Recommendation.alternative.name + " : " + forza3502026Recommendation.alternative.reason + " " + forza3502026Recommendation.advice,
  data_quality: { market:'France', model_year:'2026', manufacturer_fr_verified:true,european_manual_verified:false,technical_documentation_verified:true,consumables_verified:false,recall_checked:false,last_verified:'23/11/2026', sources:[
   {label:'Honda France · caractéristiques 2026',type:'official_fr',market:'France',model_year:'2026',url:"https://moto.honda.fr/motorcycles/range/scooter/forza-350/specifications-and-price.html"},
   {label:'Honda · manuel ADV350 2025, base entretien des deux 350 à valider',type:'official_eu',model_year:'2025',url:"https://2rom-prd-data.hondamotopub.com/om/HMEE/ADV350A/2025/ADV350A_32K2LA10_eng_WEB.pdf"},
