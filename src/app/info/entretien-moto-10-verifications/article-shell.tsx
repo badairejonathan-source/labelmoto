@@ -2,17 +2,14 @@
 
 import Link from 'next/link';
 import { ChevronRight, Home } from 'lucide-react';
-import { collection } from 'firebase/firestore';
 import Header from '@/components/app/header';
 import EntretienRoadBackdrop from '@/components/app/entretien-road-backdrop';
 import GuidesDesktopSidebar from '@/components/app/guides-desktop-sidebar';
-import { useCollection, useFirestore, useMemoFirebase } from '@/firebase/client';
+import { useGuideArticles } from '@/components/app/use-guide-articles';
 import ArticleInteractif from './article-interactif';
 
 export default function ArticleLocal() {
- const firestore = useFirestore();
- const articlesListRef = useMemoFirebase(() => firestore ? collection(firestore, 'articles') : null, [firestore]);
- const { data: allArticles, isLoading: isArticlesListLoading } = useCollection(articlesListRef);
+ const { allArticles, isLoading: isArticlesListLoading } = useGuideArticles();
 
  return (
  <div className="lm-entretien-article-release relative isolate min-h-screen overflow-x-clip bg-background">

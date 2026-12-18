@@ -1,3 +1,4 @@
+import { SCOOTERS_2027_PUBLICATION } from '@/lib/scooters-2027-publication';
 
 import { MetadataRoute } from 'next';
 import { getAdminFirestore } from '@/lib/firebase-admin';
@@ -159,7 +160,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...concessionUrls,
     ...creatorUrls,
     ...brandUrls,
-    ...articleUrls.filter(entry => entry.url !== `${baseUrl}/info/meilleur-scooter-125-comparatif`),
+    ...articleUrls.filter(entry => entry.url !== `${baseUrl}/info/meilleur-scooter-125-comparatif` && !(SCOOTERS_2027_PUBLICATION && entry.url === `${baseUrl}/info/meilleur-scooter-125-2026-comparatif-complet`)),
+    ...(SCOOTERS_2027_PUBLICATION && process.env.NODE_ENV === 'production' && !process.env.FIRESTORE_EMULATOR_HOST ? [{
+      url: `${baseUrl}/info/meilleur-scooter-125-comparatif`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    }] : []),
     ...motoUrls,
   ];
   return Array.from(new Map(entries.map(entry => [entry.url, entry])).values());

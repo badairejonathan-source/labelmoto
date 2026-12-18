@@ -1,4 +1,5 @@
 'use client';
+import { SCOOTERS_2027_PUBLICATION } from '@/lib/scooters-2027-publication';
 import Header from '@/components/app/header';
 
 import React from 'react';
@@ -52,7 +53,17 @@ export default function HomepageDeferred() {
         if (!featuredArticles) return [];
         return ACTU_IDS
             .slice(0, 3)
-            .map(id => featuredArticles.find(a => a.id === id))
+            .map(id => {
+                const article = featuredArticles.find(a => a.id === id);
+                if (!article || id !== 'meilleur-scooter-125-2026-comparatif-complet' || !SCOOTERS_2027_PUBLICATION) return article;
+                return {
+                    ...article,
+                    id: 'meilleur-scooter-125-comparatif',
+                    title: 'Meilleur scooter 125 en 2027 : comparatif de 27 modèles',
+                    display_title: 'Meilleur scooter 125 en 2027 : comparatif de 27 modèles',
+                    description: 'Compare 27 scooters 125 selon leur prix, leur entretien et leur équipement.',
+                };
+            })
             .filter(Boolean)
             .slice(0, 3);
     }, [featuredArticles]);
@@ -71,6 +82,7 @@ export default function HomepageDeferred() {
         const id = (article.id || '').toLowerCase();
         const title = (article.title || '').toLowerCase();
         
+        if (id === 'meilleur-scooter-125-comparatif') return "/images/comparatif-scooters-125-2027.webp";
         if (id.includes('scooter') || title.includes('scooter')) return "/images/article-scooter-125.webp";
         if (id.includes('125') || title.includes('125')) return "/images/article-moto-125cc.webp";
         if (id.includes('association') || title.includes('association')) return placeholderData.articles.association.src;

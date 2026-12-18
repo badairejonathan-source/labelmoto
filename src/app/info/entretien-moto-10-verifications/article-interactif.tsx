@@ -25,7 +25,11 @@ export default function ArticleInteractif() {
     setFavoriteSlot(root.current?.querySelector<HTMLElement>('[data-lm-favorite-slot]') ?? null);
     // Les interactions sont intégrées au bundle Next.js. Le fichier public JS
     // était inaccessible sur Firebase App Hosting (404 en production).
-    return root.current ? initializeArticleInteractions(root.current) : undefined;
+    const article = root.current;
+    if (!article) return;
+    const cleanup = initializeArticleInteractions(article);
+    return cleanup;
+
   }, []);
   return (
     <>

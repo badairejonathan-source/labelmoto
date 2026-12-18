@@ -1,3 +1,5 @@
+import { SCOOTERS_2027_PUBLICATION } from '@/lib/scooters-2027-publication';
+import Link from 'next/link';
 import { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { legacyFicheTarget } from '@/lib/seo-legacy-article-targets';
@@ -159,7 +161,17 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
       <ArticleClient id={id} initialArticle={initialArticle} />
-
+      {id === 'meilleur-scooter-125-2026-comparatif-complet' &&
+        (SCOOTERS_2027_PUBLICATION || process.env.NODE_ENV === 'development') && (
+        <aside aria-label="Comparatif actualisé" className="mx-auto max-w-4xl px-4 pb-28 pt-5 lg:pb-8">
+          <div className="rounded-xl border border-orange-200 bg-orange-50 p-4">
+            <p className="text-sm font-semibold text-foreground">Tu recherches les modèles les plus récents ?</p>
+            <Link href="/info/meilleur-scooter-125-comparatif" className="mt-2 inline-block text-sm font-semibold text-orange-700 underline underline-offset-4">
+              Consulte notre comparatif des 27 scooters 125 en 2027
+            </Link>
+          </div>
+        </aside>
+      )}
     </>
   );
 }

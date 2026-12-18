@@ -1,7 +1,14 @@
 import type {NextConfig} from 'next';
+import { SCOOTERS_2027_PUBLICATION } from './src/lib/scooters-2027-publication';
 const nextConfig: NextConfig = {
   // Délai supplémentaire pour les pages SEO générées depuis Firestore.
   staticPageGenerationTimeout: 180,
+  outputFileTracingIncludes: {
+    '/api/scooter-media-v31/*': ['./public/scooter-fiches-v31/*/*'],
+    '/api/scooter-cover-2027': ['./public/images/comparatif-scooters-125-2027.webp'],
+    '/info/meilleur-scooter-125-comparatif/media/*': ['./src/app/info/meilleur-scooter-125-comparatif/_media/*.webp'],
+    '/info/meilleur-scooter-125-comparatif/animations/*': ['./src/app/info/meilleur-scooter-125-comparatif/_animations/*'],
+  },
   serverExternalPackages: ['googleapis', 'firebase-admin'],
   allowedDevOrigins: ["*.cloudworkstations.dev", "*.cluster-nle52mxuvfhlkrzyrq6g2cwb52.cloudworkstations.dev"],
   typescript: {
@@ -38,12 +45,24 @@ const nextConfig: NextConfig = {
   // Contournement : l'adaptateur Firebase App Hosting ne sert pas fiablement
   // certains fichiers de public/ (.webp, .geojson) une fois déployés. On les
   // sert depuis Firebase Storage à la place, de façon transparente.
+  async redirects() {
+    return [
+      { source: '/marque/dafy-moto', destination: '/marque/dafy', permanent: true },
+      ...(SCOOTERS_2027_PUBLICATION ? [{
+        source: '/info/meilleur-scooter-125-2026-comparatif-complet',
+        destination: '/info/meilleur-scooter-125-comparatif',
+        permanent: true,
+      }] : []),
+    ];
+  },
   async rewrites() {
     return [
+      { source: '/scooter-fiches-v31/:model/:file', destination: '/api/scooter-media-v31/:model/:file' },
+      { source: '/images/comparatif-scooters-125-2027.webp', destination: '/api/scooter-cover-2027' },
       ...(process.env.NODE_ENV === 'production'
         ? [
             {
-              source: '/images/:path*',
+              source: '/images/:path((?!comparatif-scooters-125-2027\\.webp$).*)',
               destination:
                 'https://storage.googleapis.com/studio-4801889514-40ebd.firebasestorage.app/public/images/:path*',
             },
@@ -53,13 +72,6 @@ const nextConfig: NextConfig = {
       { source: '/arrondissements/:path*', destination: 'https://storage.googleapis.com/studio-4801889514-40ebd.firebasestorage.app/public/arrondissements/:path*' },
     ];
   },
-  async redirects() {
-    return [
-      { source: '/marque/dafy-moto', destination: '/marque/dafy', permanent: true },
-    ];
-  },
-
-
   async headers() {
     return [
       // Cache long sur assets statiques Next.js
@@ -115,7 +127,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: '/info/:path*',
+        source: '/info/:path((?!meilleur-scooter-125-comparatif/animations(?:/|$)).*)',
         headers: [
           { key: 'Cache-Control', value: 'public, s-maxage=3600, stale-while-revalidate=86400' },
         ],

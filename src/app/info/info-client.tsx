@@ -11,8 +11,7 @@ import { LabelMotoRoadHeaderEntry } from '@/components/app/labelmoto-road-finish
 import { Loader2, Map, FileText, ChevronRight, Home, Sparkles } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { useFirestore, useCollection, useMemoFirebase } from '@/firebase/client';
-import { collection } from 'firebase/firestore';
+import { useGuideArticles } from '@/components/app/use-guide-articles';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 import GuidesDesktopSidebar from '@/components/app/guides-desktop-sidebar';
@@ -119,6 +118,7 @@ const ArticleCard = ({ article, priority = false, eager = false, compact = false
         if (id.includes('budget') || title.includes('budget')) return "/images/motard-budget-reel.webp";
         if (id.includes('entretien') || id.includes('entretien') || title.includes('révision')) return "/images/motard-entretien-page.webp";
         if (id.includes('relais')) return "/images/article-relais-motards.webp";
+        if (id === 'meilleur-scooter-125-comparatif') return "/images/comparatif-scooters-125-2027.webp";
         if (id.includes('scooter')) return "/images/article-scooter-125.webp";
         if (id.includes('entree-de-gamme')) return "/images/casques-entree-de-gamme-2026.webp";
         if (id.includes('milieu-de-gamme')) return "/images/casques-milieu-de-gamme-2026.webp";
@@ -187,9 +187,7 @@ const ArticleCard = ({ article, priority = false, eager = false, compact = false
 function InfoPageComponent() {
     const [activeCategory, setActiveCategory] = useState('ALL');
 
-    const firestore = useFirestore();
-    const articlesRef = useMemoFirebase(() => firestore ? collection(firestore, 'articles') : null, [firestore]);
-    const { data: allArticles, isLoading } = useCollection(articlesRef);
+    const { allArticles, isLoading } = useGuideArticles();
 
     const filteredArticles = useMemo(() => {
         if (!allArticles) return [];

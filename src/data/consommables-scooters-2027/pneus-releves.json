@@ -1,0 +1,3291 @@
+{
+  "products": [
+    {
+      "id": "lm-pneu-99fdb4b88fce4259",
+      "brand": "Michelin",
+      "reference": "City Grip 110/70-14 50P",
+      "modelName": "Michelin City Grip",
+      "family": "Consommable",
+      "category": "Pneus avant",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "honda-pcx-125",
+          "part": "Pneus avant",
+          "specification": "110/70-14 50P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "XL Pneus Michelin · City Grip 50P",
+              "price": "48,03 €",
+              "url": "https://www.xlpneus.com/fr/pneu-moto-110-70-14",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            },
+            {
+              "label": "Michelin City Grip 50P",
+              "price": "57,24 €",
+              "url": "https://www.xlpneus.com/fr/pneu-moto-110-70-14",
+              "context": "Exemples tarifaires par dimension, homologation à vérifier",
+              "note": "Vérifier la position, les indices et la carcasse."
+            }
+          ]
+        },
+        {
+          "motoId": "voge-sr1-125",
+          "part": "Pneus avant",
+          "specification": "110/70-14 50P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "XL Pneus Michelin · City Grip 50P",
+              "price": "48,03 €",
+              "url": "https://www.xlpneus.com/fr/pneu-moto-110-70-14",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            },
+            {
+              "label": "Michelin City Grip 50P",
+              "price": "57,24 €",
+              "url": "https://www.xlpneus.com/fr/pneu-moto-110-70-14",
+              "context": "Exemples tarifaires par dimension, homologation à vérifier",
+              "note": "Vérifier la position, les indices et la carcasse."
+            }
+          ]
+        },
+        {
+          "motoId": "kymco-sky-town-125",
+          "part": "Pneus avant",
+          "specification": "110/70-14 50P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "XL Pneus Michelin · City Grip 50P",
+              "price": "48,03 €",
+              "url": "https://www.xlpneus.com/fr/pneu-moto-110-70-14",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            },
+            {
+              "label": "Michelin City Grip 50P",
+              "price": "57,24 €",
+              "url": "https://www.xlpneus.com/fr/pneu-moto-110-70-14",
+              "context": "Exemples tarifaires par dimension, homologation à vérifier",
+              "note": "Vérifier la position, les indices et la carcasse."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-061d73c308041234",
+      "brand": "Dunlop",
+      "reference": "ScootSmart 2 110/70-14 50P",
+      "modelName": "Dunlop ScootSmart 2",
+      "family": "Consommable",
+      "category": "Pneus avant",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "honda-pcx-125",
+          "part": "Pneus avant",
+          "specification": "110/70-14 50P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dunlop Scootsmart 2 50P",
+              "price": "58,98 €",
+              "url": "https://www.xlpneus.com/fr/pneu-moto-110-70-14",
+              "context": "Exemples tarifaires par dimension, homologation à vérifier",
+              "note": "Vérifier la position, les indices et la carcasse."
+            }
+          ]
+        },
+        {
+          "motoId": "voge-sr1-125",
+          "part": "Pneus avant",
+          "specification": "110/70-14 50P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dunlop Scootsmart 2 50P",
+              "price": "58,98 €",
+              "url": "https://www.xlpneus.com/fr/pneu-moto-110-70-14",
+              "context": "Exemples tarifaires par dimension, homologation à vérifier",
+              "note": "Vérifier la position, les indices et la carcasse."
+            }
+          ]
+        },
+        {
+          "motoId": "kymco-sky-town-125",
+          "part": "Pneus avant",
+          "specification": "110/70-14 50P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dunlop Scootsmart 2 50P",
+              "price": "58,98 €",
+              "url": "https://www.xlpneus.com/fr/pneu-moto-110-70-14",
+              "context": "Exemples tarifaires par dimension, homologation à vérifier",
+              "note": "Vérifier la position, les indices et la carcasse."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-cf70f077c683feec",
+      "brand": "Michelin",
+      "reference": "City Grip 2 130/70-13 63S",
+      "modelName": "Michelin City Grip 2",
+      "family": "Consommable",
+      "category": "Pneus arrière",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "honda-pcx-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 63S",
+              "price": "57,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "yamaha-nmax-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Michelin City Grip 2 63S · Allopneus",
+              "price": "≈ 80 €",
+              "url": "https://www.allopneus.com/produit/pneu-moto/michelin/scooter/city-grip-2/130-70-13-63-s/0005506620",
+              "context": "observed",
+              "note": ""
+            },
+            {
+              "label": "Dafy Michelin · City Grip 2 63S",
+              "price": "57,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "aprilia-sr-gt-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 63S",
+              "price": "57,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "voge-sr1-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 63S",
+              "price": "57,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "voge-sr1-adv-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 63S",
+              "price": "57,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "qjmotor-atr-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 63S",
+              "price": "57,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "sym-adx-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 63S",
+              "price": "57,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "kymco-sky-town-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 63S",
+              "price": "57,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "orcal-arios-plus-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 63S",
+              "price": "57,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "honda-adv-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 63S",
+              "price": "57,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-aebc392e6a25b8f3",
+      "brand": "Pirelli",
+      "reference": "Angel Scooter 130/70-13 63P",
+      "modelName": "Pirelli Angel Scooter",
+      "family": "Consommable",
+      "category": "Pneus arrière",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "honda-pcx-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Pirelli · Angel Scooter 63P",
+              "price": "51,95 €",
+              "url": "https://www.dafy-moto.com/pneu-angel-scooter-pirelli.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "yamaha-nmax-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Pirelli Angel Scooter 63P · Allopneus",
+              "price": "≈ 65 €",
+              "url": "https://www.allopneus.com/produit/pneu-moto/pirelli/scooter/angel-scooter/130-70-13-63-p/0004529218",
+              "context": "observed",
+              "note": ""
+            },
+            {
+              "label": "Dafy Pirelli · Angel Scooter 63P",
+              "price": "51,95 €",
+              "url": "https://www.dafy-moto.com/pneu-angel-scooter-pirelli.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "aprilia-sr-gt-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Pirelli · Angel Scooter 63P",
+              "price": "51,95 €",
+              "url": "https://www.dafy-moto.com/pneu-angel-scooter-pirelli.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "voge-sr1-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Pirelli · Angel Scooter 63P",
+              "price": "51,95 €",
+              "url": "https://www.dafy-moto.com/pneu-angel-scooter-pirelli.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "voge-sr1-adv-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Pirelli · Angel Scooter 63P",
+              "price": "51,95 €",
+              "url": "https://www.dafy-moto.com/pneu-angel-scooter-pirelli.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "qjmotor-atr-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Pirelli · Angel Scooter 63P",
+              "price": "51,95 €",
+              "url": "https://www.dafy-moto.com/pneu-angel-scooter-pirelli.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "sym-adx-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Pirelli · Angel Scooter 63P",
+              "price": "51,95 €",
+              "url": "https://www.dafy-moto.com/pneu-angel-scooter-pirelli.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "kymco-sky-town-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Pirelli · Angel Scooter 63P",
+              "price": "51,95 €",
+              "url": "https://www.dafy-moto.com/pneu-angel-scooter-pirelli.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "orcal-arios-plus-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Pirelli · Angel Scooter 63P",
+              "price": "51,95 €",
+              "url": "https://www.dafy-moto.com/pneu-angel-scooter-pirelli.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "honda-adv-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Pirelli · Angel Scooter 63P",
+              "price": "51,95 €",
+              "url": "https://www.dafy-moto.com/pneu-angel-scooter-pirelli.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-f56751b584adb7b1",
+      "brand": "Michelin",
+      "reference": "City Extra 130/70-13 63S",
+      "modelName": "Michelin City Extra",
+      "family": "Consommable",
+      "category": "Pneus arrière",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "honda-pcx-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "CentralePneus Michelin · City Extra 63S",
+              "price": "59,78 €",
+              "url": "https://www.centralepneus.fr/pneu-moto/michelin/city-extra/",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "yamaha-nmax-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "CentralePneus Michelin · City Extra 63S",
+              "price": "59,78 €",
+              "url": "https://www.centralepneus.fr/pneu-moto/michelin/city-extra/",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "aprilia-sr-gt-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "CentralePneus Michelin · City Extra 63S",
+              "price": "59,78 €",
+              "url": "https://www.centralepneus.fr/pneu-moto/michelin/city-extra/",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "voge-sr1-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "CentralePneus Michelin · City Extra 63S",
+              "price": "59,78 €",
+              "url": "https://www.centralepneus.fr/pneu-moto/michelin/city-extra/",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "voge-sr1-adv-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "CentralePneus Michelin · City Extra 63S",
+              "price": "59,78 €",
+              "url": "https://www.centralepneus.fr/pneu-moto/michelin/city-extra/",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "qjmotor-atr-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "CentralePneus Michelin · City Extra 63S",
+              "price": "59,78 €",
+              "url": "https://www.centralepneus.fr/pneu-moto/michelin/city-extra/",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "sym-adx-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "CentralePneus Michelin · City Extra 63S",
+              "price": "59,78 €",
+              "url": "https://www.centralepneus.fr/pneu-moto/michelin/city-extra/",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "kymco-sky-town-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "CentralePneus Michelin · City Extra 63S",
+              "price": "59,78 €",
+              "url": "https://www.centralepneus.fr/pneu-moto/michelin/city-extra/",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "orcal-arios-plus-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "CentralePneus Michelin · City Extra 63S",
+              "price": "59,78 €",
+              "url": "https://www.centralepneus.fr/pneu-moto/michelin/city-extra/",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "honda-adv-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "CentralePneus Michelin · City Extra 63S",
+              "price": "59,78 €",
+              "url": "https://www.centralepneus.fr/pneu-moto/michelin/city-extra/",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-489b0f6c9eb24002",
+      "brand": "Michelin",
+      "reference": "City Grip 2 120/70-15 56S",
+      "modelName": "Michelin City Grip 2",
+      "family": "Consommable",
+      "category": "Pneus avant",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "honda-forza-125",
+          "part": "Pneus avant",
+          "specification": "120/70-15 56S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 56S",
+              "price": "63,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "yamaha-xmax-125",
+          "part": "Pneus avant",
+          "specification": "120/70-15 56S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Allopneus · Michelin City Grip 2 (56S)",
+              "price": "≈ 63 €",
+              "url": "https://www.allopneus.com/produit/pneu-moto/michelin/scooter/city-grip-2/120-70-15-56-s/0005506638",
+              "context": "observed",
+              "note": ""
+            },
+            {
+              "label": "Dafy Michelin · City Grip 2 56S",
+              "price": "63,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "qjmotor-fort-n-125",
+          "part": "Pneus avant",
+          "specification": "120/70-15 56S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 56S",
+              "price": "63,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "kymco-downtown-gt-125",
+          "part": "Pneus avant",
+          "specification": "120/70-15 56S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 56S",
+              "price": "63,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-fec008212ed23a0d",
+      "brand": "Mitas",
+      "reference": "Touring Force-SC 120/70-15 56S",
+      "modelName": "Mitas Touring Force-SC",
+      "family": "Consommable",
+      "category": "Pneus avant",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "honda-forza-125",
+          "part": "Pneus avant",
+          "specification": "120/70-15 56S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "XL Pneus Mitas · Touring Force-SC 56S",
+              "price": "54,07 €",
+              "url": "https://www.xlpneus.com/fr/10305-scooter-maxi-scoot",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "yamaha-xmax-125",
+          "part": "Pneus avant",
+          "specification": "120/70-15 56S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "XL Pneus Mitas · Touring Force-SC 56S",
+              "price": "54,07 €",
+              "url": "https://www.xlpneus.com/fr/10305-scooter-maxi-scoot",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "qjmotor-fort-n-125",
+          "part": "Pneus avant",
+          "specification": "120/70-15 56S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "XL Pneus Mitas · Touring Force-SC 56S",
+              "price": "54,07 €",
+              "url": "https://www.xlpneus.com/fr/10305-scooter-maxi-scoot",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "kymco-downtown-gt-125",
+          "part": "Pneus avant",
+          "specification": "120/70-15 56S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "XL Pneus Mitas · Touring Force-SC 56S",
+              "price": "54,07 €",
+              "url": "https://www.xlpneus.com/fr/10305-scooter-maxi-scoot",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-a260e0219887b9fe",
+      "brand": "Michelin",
+      "reference": "City Grip 2 140/70-14 68S",
+      "modelName": "Michelin City Grip 2",
+      "family": "Consommable",
+      "category": "Pneus arrière",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "honda-forza-125",
+          "part": "Pneus arrière",
+          "specification": "140/70-14 68S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 68S",
+              "price": "65,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "yamaha-xmax-125",
+          "part": "Pneus arrière",
+          "specification": "140/70-14 68S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 68S",
+              "price": "65,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "qjmotor-fort-n-125",
+          "part": "Pneus arrière",
+          "specification": "140/70-14 68S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 68S",
+              "price": "65,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "kymco-downtown-gt-125",
+          "part": "Pneus arrière",
+          "specification": "140/70-14 68S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 68S",
+              "price": "65,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-aa16fcefdf450ffd",
+      "brand": "Pirelli",
+      "reference": "Angel Scooter 140/70-14 68S",
+      "modelName": "Pirelli Angel Scooter",
+      "family": "Consommable",
+      "category": "Pneus arrière",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "honda-forza-125",
+          "part": "Pneus arrière",
+          "specification": "140/70-14 68S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Pirelli · Angel Scooter 68S",
+              "price": "72,95 €",
+              "url": "https://www.dafy-moto.com/pneu-angel-scooter-pirelli.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "yamaha-xmax-125",
+          "part": "Pneus arrière",
+          "specification": "140/70-14 68S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Pirelli · Angel Scooter 68S",
+              "price": "72,95 €",
+              "url": "https://www.dafy-moto.com/pneu-angel-scooter-pirelli.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "qjmotor-fort-n-125",
+          "part": "Pneus arrière",
+          "specification": "140/70-14 68S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Pirelli · Angel Scooter 68S",
+              "price": "72,95 €",
+              "url": "https://www.dafy-moto.com/pneu-angel-scooter-pirelli.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "kymco-downtown-gt-125",
+          "part": "Pneus arrière",
+          "specification": "140/70-14 68S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Pirelli · Angel Scooter 68S",
+              "price": "72,95 €",
+              "url": "https://www.dafy-moto.com/pneu-angel-scooter-pirelli.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-96ac7136b7aa7a10",
+      "brand": "Michelin",
+      "reference": "City Grip 2 110/70-13 48S",
+      "modelName": "Michelin City Grip 2",
+      "family": "Consommable",
+      "category": "Pneus avant",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "yamaha-nmax-125",
+          "part": "Pneus avant",
+          "specification": "110/70-13 48S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Michelin City Grip 2 48S · Allopneus",
+              "price": "≈ 65 €",
+              "url": "https://www.allopneus.com/produit/pneu-moto/michelin/scooter/city-grip-2/110-70-13-48-s/0005506630",
+              "context": "observed",
+              "note": ""
+            },
+            {
+              "label": "Dafy Michelin · City Grip 2 48S",
+              "price": "52,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            },
+            {
+              "label": "Neomatic Michelin · City Grip 2 48S",
+              "price": "57,68 €",
+              "url": "https://www.neomatic.fr/pneus-moto-quad/marques/michelin/scooter/city-grip-2",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-752a3d38b96d12c4",
+      "brand": "Pirelli",
+      "reference": "Angel Scooter 110/70-13 48S",
+      "modelName": "Pirelli Angel Scooter",
+      "family": "Consommable",
+      "category": "Pneus avant",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "yamaha-nmax-125",
+          "part": "Pneus avant",
+          "specification": "110/70-13 48S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Pirelli Angel Scooter 48S · Allopneus",
+              "price": "≈ 60 €",
+              "url": "https://www.allopneus.com/produit/pneu-moto/pirelli/scooter/angel-scooter/110-70-13-48-s/0004781598",
+              "context": "observed",
+              "note": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-8a69534ca78a0593",
+      "brand": "Metzeler",
+      "reference": "Roadtec Scooter 110/70-13 48P",
+      "modelName": "Metzeler Roadtec Scooter",
+      "family": "Consommable",
+      "category": "Pneus avant",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "yamaha-nmax-125",
+          "part": "Pneus avant",
+          "specification": "110/70-13 48P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Metzeler Roadtec Scooter 48P · Allopneus",
+              "price": "≈ 55 €",
+              "url": "https://www.allopneus.com/produit/pneu-moto/metzeler/scooter/roadtec-scooter/110-70-13-48-p/0005512129",
+              "context": "observed",
+              "note": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-5aed4189ddacd25e",
+      "brand": "Pirelli",
+      "reference": "Angel Scooter 110/70-13 48P",
+      "modelName": "Pirelli Angel Scooter",
+      "family": "Consommable",
+      "category": "Pneus avant",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "yamaha-nmax-125",
+          "part": "Pneus avant",
+          "specification": "110/70-13 48P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Pirelli · Angel Scooter 48P",
+              "price": "48,95 €",
+              "url": "https://www.dafy-moto.com/pneu-angel-scooter-pirelli.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-06ca36bf8c5f8add",
+      "brand": "Metzeler",
+      "reference": "Roadtec Scooter 130/70-13 63P",
+      "modelName": "Metzeler Roadtec Scooter",
+      "family": "Consommable",
+      "category": "Pneus arrière",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "yamaha-nmax-125",
+          "part": "Pneus arrière",
+          "specification": "130/70-13 63P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Metzeler Roadtec Scooter 63P · Allopneus",
+              "price": "≈ 70 €",
+              "url": "https://www.allopneus.com/produit/pneu-moto/metzeler/scooter/roadtec-scooter/130-70-13-63-p/0005512223",
+              "context": "observed",
+              "note": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-c2d9e961e9e5f54f",
+      "brand": "Pirelli",
+      "reference": "Angel Scooter 120/70-15 56S",
+      "modelName": "Pirelli Angel Scooter",
+      "family": "Consommable",
+      "category": "Pneus avant",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "yamaha-xmax-125",
+          "part": "Pneus avant",
+          "specification": "120/70-15 56S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Allopneus · Pirelli Angel Scooter (56S)",
+              "price": "≈ 68,50 €",
+              "url": "https://www.allopneus.com/liste/pneu-moto?d1=120&d2=70&d3=15&d4=56&d5=S&vehicleBrandSearch=yamaha&vehicleRange=xmax-125-abs",
+              "context": "observed",
+              "note": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-1259764b4b2f46ce",
+      "brand": "Metzeler",
+      "reference": "Roadtec Scooter 120/70-15 56S",
+      "modelName": "Metzeler Roadtec Scooter",
+      "family": "Consommable",
+      "category": "Pneus avant",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "yamaha-xmax-125",
+          "part": "Pneus avant",
+          "specification": "120/70-15 56S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Allopneus · Metzeler Roadtec Scooter (56S)",
+              "price": "≈ 61,90 €",
+              "url": "https://www.allopneus.com/produit/pneu-moto/metzeler/scooter/roadtec-scooter/120-70-15-56-s/0005512137",
+              "context": "observed",
+              "note": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-9b6ffa8af5d21760",
+      "brand": "Pirelli",
+      "reference": "Angel Scooter 140/70-14 68P",
+      "modelName": "Pirelli Angel Scooter",
+      "family": "Consommable",
+      "category": "Pneus arrière",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "yamaha-xmax-125",
+          "part": "Pneus arrière",
+          "specification": "140/70-14 68P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Allopneus · Pirelli Angel Scooter (68P)",
+              "price": "≈ 65,90 €",
+              "url": "https://www.allopneus.com/produit/pneu-moto/pirelli/scooter/angel-scooter/140-70-14-68-p/0004529222",
+              "context": "observed",
+              "note": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-a763cd96a125f785",
+      "brand": "Metzeler",
+      "reference": "Roadtec Scooter 140/70-14 68P",
+      "modelName": "Metzeler Roadtec Scooter",
+      "family": "Consommable",
+      "category": "Pneus arrière",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "yamaha-xmax-125",
+          "part": "Pneus arrière",
+          "specification": "140/70-14 68P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Allopneus · Metzeler Roadtec Scooter (68P)",
+              "price": "≈ 72 €",
+              "url": "https://www.allopneus.com/produit/pneu-moto/metzeler/scooter/roadtec-scooter/140-70-14-68-p/0005512227",
+              "context": "observed",
+              "note": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-389cefcb8ba17e2e",
+      "brand": "Michelin",
+      "reference": "City Grip 140/70-14 68P",
+      "modelName": "Michelin City Grip",
+      "family": "Consommable",
+      "category": "Pneus arrière",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "yamaha-xmax-125",
+          "part": "Pneus arrière",
+          "specification": "140/70-14 68P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Allopneus · Michelin City Grip (68P, disponibilité variable)",
+              "price": "≈ 108,30 €",
+              "url": "https://www.allopneus.com/produit/pneu-moto/michelin/scooter/city-grip/140-70-14-68-p/0003304424",
+              "context": "observed",
+              "note": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-4fabcc2022ad0811",
+      "brand": "Pirelli",
+      "reference": "Angel Scooter 90/90-12 44J",
+      "modelName": "Pirelli Angel Scooter",
+      "family": "Consommable",
+      "category": "Pneus avant",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "suzuki-burgman-street-125",
+          "part": "Pneus avant",
+          "specification": "90/90-12 44J",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Pirelli · Angel Scooter 44J",
+              "price": "52.95 €",
+              "url": "https://www.dafy-moto.com/pneu-angel-scooter-pirelli.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Hors montage ; vérifier indices, structure et position."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-cb3862eb5131db1d",
+      "brand": "Michelin",
+      "reference": "City Extra 90/90-12 54P",
+      "modelName": "Michelin City Extra",
+      "family": "Consommable",
+      "category": "Pneus avant",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "yamaha-rayzr-125",
+          "part": "Pneus avant",
+          "specification": "90/90-12 54P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "CentralePneus Michelin · City Extra 54P",
+              "price": "54,98 €",
+              "url": "https://www.centralepneus.fr/pneu-moto/michelin/city-extra/",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "tvs-jupiter-125",
+          "part": "Pneus avant",
+          "specification": "90/90-12 54P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "CentralePneus Michelin · City Extra 54P",
+              "price": "54,98 €",
+              "url": "https://www.centralepneus.fr/pneu-moto/michelin/city-extra/",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "suzuki-burgman-street-125",
+          "part": "Pneus avant",
+          "specification": "90/90-12 54P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "CentralePneus Michelin · City Extra 54P",
+              "price": "54.98 €",
+              "url": "https://www.centralepneus.fr/pneu-moto/michelin/city-extra/",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Hors montage ; vérifier indices, structure et position."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-c96469dd14b3ba99",
+      "brand": "Heidenau",
+      "reference": "K58 110/90-10 66J",
+      "modelName": "Heidenau K58",
+      "family": "Consommable",
+      "category": "Pneus arrière",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "yamaha-rayzr-125",
+          "part": "Pneus arrière",
+          "specification": "110/90-10 66J",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dodeal / mcpneu France · Heidenau K58 66J",
+              "price": "73.90 €",
+              "url": "https://dodeal.fr/g/heidenau-k58-11090-10-rf-tl-66j-roue-arrire-roue-avant-91da1bd7-0d41-47f3-9ce9-dcb550f1f615",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Hors montage ; vérifier indices, structure et position."
+            },
+            {
+              "label": "La Bécanerie · Heidenau K58 66J",
+              "price": "107.70 €",
+              "url": "https://www.la-becanerie.com/heidenau.html?p=3",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Hors montage ; vérifier indices, structure et position."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-b55eecc436aee8fe",
+      "brand": "Michelin",
+      "reference": "City Grip 2 100/80-16 50S",
+      "modelName": "Michelin City Grip 2",
+      "family": "Consommable",
+      "category": "Pneus avant",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "piaggio-medley-125",
+          "part": "Pneus avant",
+          "specification": "100/80-16 50S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 50S",
+              "price": "48,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            },
+            {
+              "label": "Neomatic Michelin · City Grip 2 50S",
+              "price": "62,22 €",
+              "url": "https://www.neomatic.fr/pneus-moto-quad/marques/michelin/scooter/city-grip-2",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "honda-sh125i",
+          "part": "Pneus avant",
+          "specification": "100/80-16 50S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 50S",
+              "price": "48,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            },
+            {
+              "label": "Neomatic Michelin · City Grip 2 50S",
+              "price": "62,22 €",
+              "url": "https://www.neomatic.fr/pneus-moto-quad/marques/michelin/scooter/city-grip-2",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-21112251a8a1d28b",
+      "brand": "Michelin",
+      "reference": "City Extra 100/80-16 50S",
+      "modelName": "Michelin City Extra",
+      "family": "Consommable",
+      "category": "Pneus avant",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "piaggio-medley-125",
+          "part": "Pneus avant",
+          "specification": "100/80-16 50S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "CentralePneus Michelin · City Extra 50S",
+              "price": "45,59 €",
+              "url": "https://www.centralepneus.fr/pneu-moto/michelin/city-extra/",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "honda-sh125i",
+          "part": "Pneus avant",
+          "specification": "100/80-16 50S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "CentralePneus Michelin · City Extra 50S",
+              "price": "45,59 €",
+              "url": "https://www.centralepneus.fr/pneu-moto/michelin/city-extra/",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-a8d6aaf544833722",
+      "brand": "Michelin",
+      "reference": "City Grip 2 120/70-14 61S",
+      "modelName": "Michelin City Grip 2",
+      "family": "Consommable",
+      "category": "Pneus arrière",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "piaggio-medley-125",
+          "part": "Pneus arrière",
+          "specification": "120/70-14 61S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 61S",
+              "price": "53,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "orcal-vorei-125",
+          "part": "Pneus arrière",
+          "specification": "120/70-14 61S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 61S",
+              "price": "53,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-7eadff55fe0dc302",
+      "brand": "Pirelli",
+      "reference": "Angel Scooter 120/70-14 55P",
+      "modelName": "Pirelli Angel Scooter",
+      "family": "Consommable",
+      "category": "Pneus arrière",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "piaggio-medley-125",
+          "part": "Pneus arrière",
+          "specification": "120/70-14 55P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Pirelli · Angel Scooter 55P",
+              "price": "54,95 €",
+              "url": "https://www.dafy-moto.com/pneu-angel-scooter-pirelli.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "orcal-vorei-125",
+          "part": "Pneus arrière",
+          "specification": "120/70-14 55P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Pirelli · Angel Scooter 55P",
+              "price": "54,95 €",
+              "url": "https://www.dafy-moto.com/pneu-angel-scooter-pirelli.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-a36c06e026422da0",
+      "brand": "Michelin",
+      "reference": "City Grip 2 110/80-14 59S",
+      "modelName": "Michelin City Grip 2",
+      "family": "Consommable",
+      "category": "Pneus avant",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "aprilia-sr-gt-125",
+          "part": "Pneus avant",
+          "specification": "110/80-14 59S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 59S",
+              "price": "44,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            },
+            {
+              "label": "Neomatic Michelin · City Grip 2 59S",
+              "price": "57,72 €",
+              "url": "https://www.neomatic.fr/pneus-moto-quad/marques/michelin/scooter/city-grip-2",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "voge-sr1-adv-125",
+          "part": "Pneus avant",
+          "specification": "110/80-14 59S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 59S",
+              "price": "44,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            },
+            {
+              "label": "Neomatic Michelin · City Grip 2 59S",
+              "price": "57,72 €",
+              "url": "https://www.neomatic.fr/pneus-moto-quad/marques/michelin/scooter/city-grip-2",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "qjmotor-atr-125",
+          "part": "Pneus avant",
+          "specification": "110/80-14 59S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 59S",
+              "price": "44,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            },
+            {
+              "label": "Neomatic Michelin · City Grip 2 59S",
+              "price": "57,72 €",
+              "url": "https://www.neomatic.fr/pneus-moto-quad/marques/michelin/scooter/city-grip-2",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "honda-adv-125",
+          "part": "Pneus avant",
+          "specification": "110/80-14 59S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 59S",
+              "price": "44,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            },
+            {
+              "label": "Neomatic Michelin · City Grip 2 59S",
+              "price": "57,72 €",
+              "url": "https://www.neomatic.fr/pneus-moto-quad/marques/michelin/scooter/city-grip-2",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-f2c3f80aa4affa89",
+      "brand": "Michelin",
+      "reference": "City Extra 110/80-14 59S",
+      "modelName": "Michelin City Extra",
+      "family": "Consommable",
+      "category": "Pneus avant",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "aprilia-sr-gt-125",
+          "part": "Pneus avant",
+          "specification": "110/80-14 59S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "CentralePneus Michelin · City Extra 59S",
+              "price": "60,59 €",
+              "url": "https://www.centralepneus.fr/pneu-moto/michelin/city-extra/",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "voge-sr1-adv-125",
+          "part": "Pneus avant",
+          "specification": "110/80-14 59S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "CentralePneus Michelin · City Extra 59S",
+              "price": "60,59 €",
+              "url": "https://www.centralepneus.fr/pneu-moto/michelin/city-extra/",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "qjmotor-atr-125",
+          "part": "Pneus avant",
+          "specification": "110/80-14 59S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "CentralePneus Michelin · City Extra 59S",
+              "price": "60,59 €",
+              "url": "https://www.centralepneus.fr/pneu-moto/michelin/city-extra/",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "honda-adv-125",
+          "part": "Pneus avant",
+          "specification": "110/80-14 59S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "CentralePneus Michelin · City Extra 59S",
+              "price": "60,59 €",
+              "url": "https://www.centralepneus.fr/pneu-moto/michelin/city-extra/",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-b53cf81d1a8ea9ac",
+      "brand": "Pirelli",
+      "reference": "Angel Scooter 110/80-14 59S",
+      "modelName": "Pirelli Angel Scooter",
+      "family": "Consommable",
+      "category": "Pneus avant",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "aprilia-sr-gt-125",
+          "part": "Pneus avant",
+          "specification": "110/80-14 59S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "XL Pneus Pirelli · Angel Scooter 59S",
+              "price": "56,47 €",
+              "url": "https://www.xlpneus.com/pneu-moto-110-80-14",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "voge-sr1-adv-125",
+          "part": "Pneus avant",
+          "specification": "110/80-14 59S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "XL Pneus Pirelli · Angel Scooter 59S",
+              "price": "56,47 €",
+              "url": "https://www.xlpneus.com/pneu-moto-110-80-14",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "qjmotor-atr-125",
+          "part": "Pneus avant",
+          "specification": "110/80-14 59S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "XL Pneus Pirelli · Angel Scooter 59S",
+              "price": "56,47 €",
+              "url": "https://www.xlpneus.com/pneu-moto-110-80-14",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        },
+        {
+          "motoId": "honda-adv-125",
+          "part": "Pneus avant",
+          "specification": "110/80-14 59S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "XL Pneus Pirelli · Angel Scooter 59S",
+              "price": "56,47 €",
+              "url": "https://www.xlpneus.com/pneu-moto-110-80-14",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-0dede5e89739b62a",
+      "brand": "Michelin",
+      "reference": "City Grip 2 120/80-14 58S",
+      "modelName": "Michelin City Grip 2",
+      "family": "Consommable",
+      "category": "Pneus arrière",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "voge-sr16-125",
+          "part": "Pneus arrière",
+          "specification": "120/80-14 58S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 58S",
+              "price": "56,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-19c51e2e147aa3cb",
+      "brand": "Pirelli",
+      "reference": "Angel Scooter 120/80-14 58P",
+      "modelName": "Pirelli Angel Scooter",
+      "family": "Consommable",
+      "category": "Pneus arrière",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "voge-sr16-125",
+          "part": "Pneus arrière",
+          "specification": "120/80-14 58P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Pirelli · Angel Scooter 58P",
+              "price": "62,95 €",
+              "url": "https://www.dafy-moto.com/pneu-angel-scooter-pirelli.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-0e104d7c9f0350eb",
+      "brand": "Michelin",
+      "reference": "City Grip 2 110/90-12 64S",
+      "modelName": "Michelin City Grip 2",
+      "family": "Consommable",
+      "category": "Pneus arrière",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "qjmotor-ltr-125",
+          "part": "Pneus arrière",
+          "specification": "110/90-12 64S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 64S",
+              "price": "51,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            },
+            {
+              "label": "Neomatic Michelin · City Grip 2 64S",
+              "price": "64,32 €",
+              "url": "https://www.neomatic.fr/pneus-moto-quad/marques/michelin/scooter/city-grip-2",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-14dab144cb8ce3a0",
+      "brand": "Michelin",
+      "reference": "City Extra 100/90-14 57S",
+      "modelName": "Michelin City Extra",
+      "family": "Consommable",
+      "category": "Pneus avant",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "sym-jet-x-125",
+          "part": "Pneus avant",
+          "specification": "100/90-14 57S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "CentralePneus Michelin · City Extra 57S",
+              "price": "63,59 €",
+              "url": "https://www.centralepneus.fr/pneu-moto/michelin/city-extra/",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-6761432dcfa583dc",
+      "brand": "Michelin",
+      "reference": "City Grip 2 110/80-14 59S",
+      "modelName": "Michelin City Grip 2",
+      "family": "Consommable",
+      "category": "Pneus arrière",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "sym-jet-x-125",
+          "part": "Pneus arrière",
+          "specification": "110/80-14 59S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 59S",
+              "price": "44,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            },
+            {
+              "label": "Neomatic Michelin · City Grip 2 59S",
+              "price": "57,72 €",
+              "url": "https://www.neomatic.fr/pneus-moto-quad/marques/michelin/scooter/city-grip-2",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-2b955bd3a50749fc",
+      "brand": "Michelin",
+      "reference": "City Extra 110/80-14 59S",
+      "modelName": "Michelin City Extra",
+      "family": "Consommable",
+      "category": "Pneus arrière",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "sym-jet-x-125",
+          "part": "Pneus arrière",
+          "specification": "110/80-14 59S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "CentralePneus Michelin · City Extra 59S",
+              "price": "60,59 €",
+              "url": "https://www.centralepneus.fr/pneu-moto/michelin/city-extra/",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-f481c7aac0dfd19e",
+      "brand": "Pirelli",
+      "reference": "Angel Scooter 110/80-14 59S",
+      "modelName": "Pirelli Angel Scooter",
+      "family": "Consommable",
+      "category": "Pneus arrière",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "sym-jet-x-125",
+          "part": "Pneus arrière",
+          "specification": "110/80-14 59S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "XL Pneus Pirelli · Angel Scooter 59S",
+              "price": "56,47 €",
+              "url": "https://www.xlpneus.com/pneu-moto-110-80-14",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-33958a7e47e2713d",
+      "brand": "Michelin",
+      "reference": "City Grip 2 120/70-13 53S",
+      "modelName": "Michelin City Grip 2",
+      "family": "Consommable",
+      "category": "Pneus avant",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "sym-adx-125",
+          "part": "Pneus avant",
+          "specification": "120/70-13 53S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 53S",
+              "price": "51,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-32f75d948ffaba8c",
+      "brand": "Michelin",
+      "reference": "City Extra 120/70-13 53S",
+      "modelName": "Michelin City Extra",
+      "family": "Consommable",
+      "category": "Pneus avant",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "sym-adx-125",
+          "part": "Pneus avant",
+          "specification": "120/70-13 53S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "CentralePneus Michelin · City Extra 53S",
+              "price": "69,49 €",
+              "url": "https://www.centralepneus.fr/pneu-moto/michelin/city-extra/",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-2d7b1ad5159a67a7",
+      "brand": "Michelin",
+      "reference": "City Extra 90/90-12 54P",
+      "modelName": "Michelin City Extra",
+      "family": "Consommable",
+      "category": "Pneus arrière",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "tvs-jupiter-125",
+          "part": "Pneus arrière",
+          "specification": "90/90-12 54P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "CentralePneus Michelin · City Extra 54P",
+              "price": "54,98 €",
+              "url": "https://www.centralepneus.fr/pneu-moto/michelin/city-extra/",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-efbdb310bf287b60",
+      "brand": "Pirelli",
+      "reference": "Diablo Rosso Scooter 100/80-12 56P",
+      "modelName": "Pirelli Diablo Rosso Scooter",
+      "family": "Consommable",
+      "category": "Pneus avant",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "tvs-ntorq-125",
+          "part": "Pneus avant",
+          "specification": "100/80-12 56P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Oponeo · Pirelli Diablo Rosso Scooter 56P",
+              "price": "54.00 €",
+              "url": "https://www.oponeo.fr/pneus-moto/100-80-12",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Hors montage ; vérifier indices, structure et position."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-5235d034b95d9274",
+      "brand": "Bridgestone",
+      "reference": "B01 100/80-12 56J",
+      "modelName": "Bridgestone B01",
+      "family": "Consommable",
+      "category": "Pneus avant",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "tvs-ntorq-125",
+          "part": "Pneus avant",
+          "specification": "100/80-12 56J",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Oponeo · Bridgestone B01 56J",
+              "price": "72.00 €",
+              "url": "https://www.oponeo.fr/pneus-moto/100-80-12",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Hors montage ; vérifier indices, structure et position."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-a4e38431fa6eb866",
+      "brand": "Bridgestone",
+      "reference": "Molas ML-50 110/80-12 51J",
+      "modelName": "Bridgestone Molas ML-50",
+      "family": "Consommable",
+      "category": "Pneus arrière",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "tvs-ntorq-125",
+          "part": "Pneus arrière",
+          "specification": "110/80-12 51J",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Allopneus · Bridgestone Molas ML-50 51J",
+              "price": "49.00 €",
+              "url": "https://www.allopneus.com/produit/pneu-moto/bridgestone/scooter/molas-ml-50/110-80-12-51-j/0000033418",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Hors montage ; vérifier indices, structure et position."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-45aadbcd0cc2a02a",
+      "brand": "Michelin",
+      "reference": "City Extra 100/80-14 48S",
+      "modelName": "Michelin City Extra",
+      "family": "Consommable",
+      "category": "Pneus avant",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "orcal-vorei-125",
+          "part": "Pneus avant",
+          "specification": "100/80-14 48S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "CentralePneus Michelin · City Extra 48S",
+              "price": "81,98 €",
+              "url": "https://www.centralepneus.fr/pneu-moto/michelin/city-extra/",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            },
+            {
+              "label": "Michelin City Extra 48S (avant/arrière)",
+              "price": "Prix non relevé",
+              "url": "https://www.allopneus.com/produit/pneu-moto/michelin/scooter/city-extra/100-80-14-m-c-48s/0005944374",
+              "context": "Exemples tarifaires par dimension, homologation à vérifier",
+              "note": "Vérifier la position, les indices et la carcasse."
+            }
+          ]
+        },
+        {
+          "motoId": "orcal-arios-plus-125",
+          "part": "Pneus avant",
+          "specification": "100/80-14 48S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "CentralePneus Michelin · City Extra 48S",
+              "price": "81,98 €",
+              "url": "https://www.centralepneus.fr/pneu-moto/michelin/city-extra/",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            },
+            {
+              "label": "Michelin City Extra 48S (avant/arrière)",
+              "price": "Prix non relevé",
+              "url": "https://www.allopneus.com/produit/pneu-moto/michelin/scooter/city-extra/100-80-14-m-c-48s/0005944374",
+              "context": "Exemples tarifaires par dimension, homologation à vérifier",
+              "note": "Vérifier la position, les indices et la carcasse."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-47b56cb7cfdb994e",
+      "brand": "Bridgestone",
+      "reference": "Battlax SC 100/80-14 48P",
+      "modelName": "Bridgestone Battlax SC",
+      "family": "Consommable",
+      "category": "Pneus avant",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "orcal-vorei-125",
+          "part": "Pneus avant",
+          "specification": "100/80-14 48P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Bridgestone Battlax SC 48P (avant)",
+              "price": "48,80 €",
+              "url": "https://www.allopneus.com/produit/pneu-moto/bridgestone/scooter/battlax-sc/100-80-14-48-p/0005510393",
+              "context": "Exemples tarifaires par dimension, homologation à vérifier",
+              "note": "Vérifier la position, les indices et la carcasse."
+            }
+          ]
+        },
+        {
+          "motoId": "orcal-arios-plus-125",
+          "part": "Pneus avant",
+          "specification": "100/80-14 48P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Bridgestone Battlax SC 48P (avant)",
+              "price": "48,80 €",
+              "url": "https://www.allopneus.com/produit/pneu-moto/bridgestone/scooter/battlax-sc/100-80-14-48-p/0005510393",
+              "context": "Exemples tarifaires par dimension, homologation à vérifier",
+              "note": "Vérifier la position, les indices et la carcasse."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-405c329d92484963",
+      "brand": "Michelin",
+      "reference": "City Grip 2 120/80-16 60S",
+      "modelName": "Michelin City Grip 2",
+      "family": "Consommable",
+      "category": "Pneus arrière",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "honda-sh125i",
+          "part": "Pneus arrière",
+          "specification": "120/80-16 60S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 60S",
+              "price": "63,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-7649730c65ca8e65",
+      "brand": "Michelin",
+      "reference": "City Extra 120/80-16 60S",
+      "modelName": "Michelin City Extra",
+      "family": "Consommable",
+      "category": "Pneus arrière",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "honda-sh125i",
+          "part": "Pneus arrière",
+          "specification": "120/80-16 60S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "CentralePneus Michelin · City Extra 60S",
+              "price": "55,69 €",
+              "url": "https://www.centralepneus.fr/pneu-moto/michelin/city-extra/",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-22a98bd56572e8b1",
+      "brand": "Dunlop",
+      "reference": "ScootSmart 80/90-16 48P",
+      "modelName": "Dunlop ScootSmart",
+      "family": "Consommable",
+      "category": "Pneus avant",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "honda-sh-mode-125",
+          "part": "Pneus avant",
+          "specification": "80/90-16 48P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "XL Pneus Dunlop · Scootsmart 48P",
+              "price": "61,72 €",
+              "url": "https://www.xlpneus.com/fr/pneu-moto-80-90-16",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-422fc7f614439c4b",
+      "brand": "Michelin",
+      "reference": "City Grip 2 100/90-14 57S",
+      "modelName": "Michelin City Grip 2",
+      "family": "Consommable",
+      "category": "Pneus arrière",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "honda-sh-mode-125",
+          "part": "Pneus arrière",
+          "specification": "100/90-14 57S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 57S",
+              "price": "54,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            },
+            {
+              "label": "Neomatic Michelin · City Grip 2 57S",
+              "price": "68,24 €",
+              "url": "https://www.neomatic.fr/pneus-moto-quad/marques/michelin/scooter/city-grip-2",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            },
+            {
+              "label": "Michelin City Grip 2 57S (arrière)",
+              "price": "64,76 €",
+              "url": "https://www.xlpneus.com/fr/pneu-moto-100-90-14",
+              "context": "Exemples tarifaires par dimension, homologation à vérifier",
+              "note": "Vérifier la position, les indices et la carcasse."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-549b139c4eaa9f47",
+      "brand": "Michelin",
+      "reference": "City Extra 100/90-14 57S",
+      "modelName": "Michelin City Extra",
+      "family": "Consommable",
+      "category": "Pneus arrière",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "honda-sh-mode-125",
+          "part": "Pneus arrière",
+          "specification": "100/90-14 57S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "CentralePneus Michelin · City Extra 57S",
+              "price": "63,59 €",
+              "url": "https://www.centralepneus.fr/pneu-moto/michelin/city-extra/",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-3d2e17721a2d5d2e",
+      "brand": "Michelin",
+      "reference": "City Grip 2 90/80-16 51S",
+      "modelName": "Michelin City Grip 2",
+      "family": "Consommable",
+      "category": "Pneus avant",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "piaggio-liberty-125",
+          "part": "Pneus avant",
+          "specification": "90/80-16 51S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Michelin · City Grip 2 51S",
+              "price": "54,95 €",
+              "url": "https://www.dafy-moto.com/pneu-city-grip-2-michelin.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            },
+            {
+              "label": "Neomatic Michelin · City Grip 2 51S",
+              "price": "68,29 €",
+              "url": "https://www.neomatic.fr/pneus-moto-quad/marques/michelin/scooter/city-grip-2",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-51ec8b9aac4a9706",
+      "brand": "Michelin",
+      "reference": "City Extra 90/80-16 51S",
+      "modelName": "Michelin City Extra",
+      "family": "Consommable",
+      "category": "Pneus avant",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "piaggio-liberty-125",
+          "part": "Pneus avant",
+          "specification": "90/80-16 51S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "CentralePneus Michelin · City Extra 51S",
+              "price": "48,08 €",
+              "url": "https://www.centralepneus.fr/pneu-moto/michelin/city-extra/",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-d86b4b27926b524c",
+      "brand": "Pirelli",
+      "reference": "Angel Scooter 100/80-14 54S",
+      "modelName": "Pirelli Angel Scooter",
+      "family": "Consommable",
+      "category": "Pneus arrière",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "piaggio-liberty-125",
+          "part": "Pneus arrière",
+          "specification": "100/80-14 54S",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Dafy Pirelli · Angel Scooter 54S",
+              "price": "37,95 €",
+              "url": "https://www.dafy-moto.com/pneu-angel-scooter-pirelli.html",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Indices de charge/vitesse, structure et position à vérifier sur le véhicule ; prix hors montage, disponibilité variable."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-21bd89532da1a5b4",
+      "brand": "Pirelli",
+      "reference": "Diablo Rosso Scooter 100/80-12 56P",
+      "modelName": "Pirelli Diablo Rosso Scooter",
+      "family": "Consommable",
+      "category": "Pneus arrière",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "suzuki-burgman-street-125",
+          "part": "Pneus arrière",
+          "specification": "100/80-12 56P",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Oponeo · Pirelli Diablo Rosso Scooter 56P",
+              "price": "54.00 €",
+              "url": "https://www.oponeo.fr/pneus-moto/100-80-12",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Hors montage ; vérifier indices, structure et position."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lm-pneu-e347bf93253e0a45",
+      "brand": "Bridgestone",
+      "reference": "B01 100/80-12 56J",
+      "modelName": "Bridgestone B01",
+      "family": "Consommable",
+      "category": "Pneus arrière",
+      "productKind": "pneu_releve",
+      "recordType": "reference_from_sheet_pending_review",
+      "verificationStatus": "pending_review",
+      "publicationStatus": "draft",
+      "compatibleMotorcycles": [
+        {
+          "motoId": "suzuki-burgman-street-125",
+          "part": "Pneus arrière",
+          "specification": "100/80-12 56J",
+          "fitmentStatus": "pending_review",
+          "year2027Confirmed": false,
+          "sourceType": "observed",
+          "tyreOffers": [
+            {
+              "label": "Oponeo · Bridgestone B01 56J",
+              "price": "72.00 €",
+              "url": "https://www.oponeo.fr/pneus-moto/100-80-12",
+              "context": "Repère tarifaire par dimension — homologation à vérifier",
+              "note": "Hors montage ; vérifier indices, structure et position."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "specs": {
+    "honda-pcx-125": {
+      "Pneus avant": {
+        "dimensions": [
+          "110/70-14"
+        ],
+        "warning": "Indices documentés dans le dossier Honda PCX125 2025. Confirmer pour le millésime exact.",
+        "minimum": "50P"
+      },
+      "Pneus arrière": {
+        "dimensions": [
+          "130/70-13"
+        ],
+        "warning": "Indices documentés dans le dossier Honda PCX125 2025. Confirmer pour le millésime exact.",
+        "minimum": "63P"
+      }
+    },
+    "honda-forza-125": {
+      "Pneus avant": {
+        "dimensions": [
+          "120/70-15"
+        ],
+        "warning": null,
+        "minimum": null
+      },
+      "Pneus arrière": {
+        "dimensions": [
+          "140/70-14"
+        ],
+        "warning": null,
+        "minimum": null
+      }
+    },
+    "yamaha-nmax-125": {
+      "Pneus avant": {
+        "dimensions": [
+          "110/70-13"
+        ],
+        "warning": null,
+        "minimum": "48P"
+      },
+      "Pneus arrière": {
+        "dimensions": [
+          "130/70-13"
+        ],
+        "warning": null,
+        "minimum": "63P"
+      }
+    },
+    "yamaha-xmax-125": {
+      "Pneus avant": {
+        "dimensions": [
+          "120/70-15"
+        ],
+        "warning": null,
+        "minimum": "56S"
+      },
+      "Pneus arrière": {
+        "dimensions": [
+          "140/70-14"
+        ],
+        "warning": null,
+        "minimum": "68P"
+      }
+    },
+    "yamaha-rayzr-125": {
+      "Pneus avant": {
+        "dimensions": [
+          "90/90-12"
+        ],
+        "warning": "Indice d’origine 54J relevé pour LCG125 2025/2026. Vérifier le millésime exact.",
+        "minimum": "54J"
+      },
+      "Pneus arrière": {
+        "dimensions": [
+          "110/90-10"
+        ],
+        "warning": "Indice 61J relevé dans la réception suisse LCG125. Confirmer pour le véhicule français.",
+        "minimum": "61J"
+      }
+    },
+    "piaggio-medley-125": {
+      "Pneus avant": {
+        "dimensions": [
+          "100/80-16"
+        ],
+        "warning": null,
+        "minimum": null
+      },
+      "Pneus arrière": {
+        "dimensions": [
+          "120/70-14"
+        ],
+        "warning": null,
+        "minimum": null
+      }
+    },
+    "aprilia-sr-gt-125": {
+      "Pneus avant": {
+        "dimensions": [
+          "110/80-14"
+        ],
+        "warning": null,
+        "minimum": null
+      },
+      "Pneus arrière": {
+        "dimensions": [
+          "130/70-13"
+        ],
+        "warning": null,
+        "minimum": null
+      }
+    },
+    "zontes-125-x": {
+      "Pneus avant": {
+        "dimensions": [
+          "110/70R14",
+          "110/70-14"
+        ],
+        "warning": "Structure radiale annoncée, les relevés disponibles sont diagonaux. Vérifier la monte homologuée.",
+        "minimum": null
+      },
+      "Pneus arrière": {
+        "dimensions": [
+          "130/70R14",
+          "130/70-13",
+          "130/70-14"
+        ],
+        "warning": "Zontes France indique 130/70 R14. Autre relevé : 130/70-13. Confirmer dimension, structure et indices auprès de Zontes.",
+        "minimum": null
+      }
+    },
+    "voge-sr1-125": {
+      "Pneus avant": {
+        "dimensions": [
+          "110/70-14"
+        ],
+        "warning": null,
+        "minimum": null
+      },
+      "Pneus arrière": {
+        "dimensions": [
+          "130/70-13"
+        ],
+        "warning": null,
+        "minimum": null
+      }
+    },
+    "voge-sr16-125": {
+      "Pneus avant": {
+        "dimensions": [
+          "110/80-16",
+          "100/80-16"
+        ],
+        "warning": "Fiche Voge France : 110/80-16. Manuel français : 100/80-16. Vérifier la monte du véhicule et les indices.",
+        "minimum": null
+      },
+      "Pneus arrière": {
+        "dimensions": [
+          "120/80-14"
+        ],
+        "warning": null,
+        "minimum": null
+      }
+    },
+    "voge-sr1-adv-125": {
+      "Pneus avant": {
+        "dimensions": [
+          "110/80-14"
+        ],
+        "warning": null,
+        "minimum": null
+      },
+      "Pneus arrière": {
+        "dimensions": [
+          "130/70-13"
+        ],
+        "warning": null,
+        "minimum": null
+      }
+    },
+    "qjmotor-fort-n-125": {
+      "Pneus avant": {
+        "dimensions": [
+          "120/70-15"
+        ],
+        "warning": null,
+        "minimum": null
+      },
+      "Pneus arrière": {
+        "dimensions": [
+          "140/70-14"
+        ],
+        "warning": null,
+        "minimum": null
+      }
+    },
+    "qjmotor-atr-125": {
+      "Pneus avant": {
+        "dimensions": [
+          "110/80-14"
+        ],
+        "warning": null,
+        "minimum": null
+      },
+      "Pneus arrière": {
+        "dimensions": [
+          "130/70-13"
+        ],
+        "warning": null,
+        "minimum": null
+      }
+    },
+    "qjmotor-ltr-125": {
+      "Pneus avant": {
+        "dimensions": [
+          "100/90-12",
+          "90/90-12"
+        ],
+        "warning": "QJMotor France indique 100/90-12. Une autre documentation mentionne 90/90-12. Confirmer la version et les indices avant toute proposition.",
+        "minimum": null
+      },
+      "Pneus arrière": {
+        "dimensions": [
+          "110/90-12"
+        ],
+        "warning": null,
+        "minimum": null
+      }
+    },
+    "sym-jet-x-125": {
+      "Pneus avant": {
+        "dimensions": [
+          "100/90-14"
+        ],
+        "warning": null,
+        "minimum": null
+      },
+      "Pneus arrière": {
+        "dimensions": [
+          "110/80-14"
+        ],
+        "warning": null,
+        "minimum": null
+      }
+    },
+    "sym-adx-125": {
+      "Pneus avant": {
+        "dimensions": [
+          "120/70-13"
+        ],
+        "warning": null,
+        "minimum": null
+      },
+      "Pneus arrière": {
+        "dimensions": [
+          "130/70-13"
+        ],
+        "warning": null,
+        "minimum": null
+      }
+    },
+    "kymco-sky-town-125": {
+      "Pneus avant": {
+        "dimensions": [
+          "110/70-14"
+        ],
+        "warning": null,
+        "minimum": null
+      },
+      "Pneus arrière": {
+        "dimensions": [
+          "130/70-13"
+        ],
+        "warning": null,
+        "minimum": null
+      }
+    },
+    "kymco-downtown-gt-125": {
+      "Pneus avant": {
+        "dimensions": [
+          "120/70-15"
+        ],
+        "warning": null,
+        "minimum": null
+      },
+      "Pneus arrière": {
+        "dimensions": [
+          "140/70-14"
+        ],
+        "warning": null,
+        "minimum": null
+      }
+    },
+    "tvs-jupiter-125": {
+      "Pneus avant": {
+        "dimensions": [
+          "90/90-12"
+        ],
+        "warning": null,
+        "minimum": "54J"
+      },
+      "Pneus arrière": {
+        "dimensions": [
+          "90/90-12"
+        ],
+        "warning": null,
+        "minimum": "54J"
+      }
+    },
+    "tvs-ntorq-125": {
+      "Pneus avant": {
+        "dimensions": [
+          "100/80-12"
+        ],
+        "warning": null,
+        "minimum": null
+      },
+      "Pneus arrière": {
+        "dimensions": [
+          "110/80-12"
+        ],
+        "warning": null,
+        "minimum": null
+      }
+    },
+    "orcal-vorei-125": {
+      "Pneus avant": {
+        "dimensions": [
+          "100/80-14"
+        ],
+        "warning": null,
+        "minimum": null
+      },
+      "Pneus arrière": {
+        "dimensions": [
+          "120/70-14"
+        ],
+        "warning": null,
+        "minimum": null
+      }
+    },
+    "orcal-arios-plus-125": {
+      "Pneus avant": {
+        "dimensions": [
+          "100/80-14"
+        ],
+        "warning": null,
+        "minimum": null
+      },
+      "Pneus arrière": {
+        "dimensions": [
+          "130/70-13"
+        ],
+        "warning": null,
+        "minimum": null
+      }
+    },
+    "honda-sh125i": {
+      "Pneus avant": {
+        "dimensions": [
+          "100/80-16"
+        ],
+        "warning": null,
+        "minimum": "50P"
+      },
+      "Pneus arrière": {
+        "dimensions": [
+          "120/80-16"
+        ],
+        "warning": null,
+        "minimum": "60P"
+      }
+    },
+    "honda-sh-mode-125": {
+      "Pneus avant": {
+        "dimensions": [
+          "80/90-16"
+        ],
+        "warning": null,
+        "minimum": "43P"
+      },
+      "Pneus arrière": {
+        "dimensions": [
+          "100/90-14"
+        ],
+        "warning": null,
+        "minimum": "57P"
+      }
+    },
+    "piaggio-liberty-125": {
+      "Pneus avant": {
+        "dimensions": [
+          "90/80-16"
+        ],
+        "warning": null,
+        "minimum": "51J"
+      },
+      "Pneus arrière": {
+        "dimensions": [
+          "100/80-14"
+        ],
+        "warning": null,
+        "minimum": "54J"
+      }
+    },
+    "honda-adv-125": {
+      "Pneus avant": {
+        "dimensions": [
+          "110/80-14"
+        ],
+        "warning": null,
+        "minimum": null
+      },
+      "Pneus arrière": {
+        "dimensions": [
+          "130/70-13"
+        ],
+        "warning": null,
+        "minimum": null
+      }
+    },
+    "suzuki-burgman-street-125": {
+      "Pneus avant": {
+        "dimensions": [
+          "90/90-12"
+        ],
+        "warning": null,
+        "minimum": "44J"
+      },
+      "Pneus arrière": {
+        "dimensions": [
+          "100/80-12"
+        ],
+        "warning": null,
+        "minimum": "56J"
+      }
+    }
+  }
+}

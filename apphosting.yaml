@@ -6,6 +6,9 @@ runConfig:
   nodeVersion: "20"
 
 env:
+  - variable: NEXT_PUBLIC_LM_SCOOTER_ANIMATIONS
+    value: "1"
+    availability: ["BUILD", "RUNTIME"]
   - variable: NEXT_PUBLIC_FIREBASE_API_KEY
     value: "AIzaSyDsZ_E60Nrrpr0qEaU4JY_-Dw1Cc0JD34o"
     availability: ["BUILD", "RUNTIME"]

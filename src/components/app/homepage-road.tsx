@@ -1,5 +1,6 @@
 'use client';
 
+import { SCOOTERS_2027_PUBLICATION } from '@/lib/scooters-2027-publication';
 import BrandLogo from '@/components/app/brand-logo';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -2226,13 +2227,13 @@ function MobileGuidesSection() {
     },
     {
       image:
-        '/images/article-scooter-125.webp',
+        (SCOOTERS_2027_PUBLICATION ? '/images/comparatif-scooters-125-2027.webp' : '/images/article-scooter-125.webp'),
       category:
         'Scooter 125',
       title:
-        'Quel scooter 125 choisir en 2026 ?',
+        (SCOOTERS_2027_PUBLICATION ? 'Quel scooter 125 choisir en 2027 ?' : 'Quel scooter 125 choisir en 2026 ?'),
       href:
-        '/info/meilleur-scooter-125-2026-comparatif-complet',
+        (SCOOTERS_2027_PUBLICATION ? '/info/meilleur-scooter-125-comparatif' : '/info/meilleur-scooter-125-2026-comparatif-complet'),
     },
     {
       image:
@@ -3322,10 +3323,10 @@ function DesktopGuidesSection() {
       href: '/info/meilleurs-casques-moto-2026',
     },
     {
-      image: '/images/article-scooter-125.webp',
+      image: (SCOOTERS_2027_PUBLICATION ? '/images/comparatif-scooters-125-2027.webp' : '/images/article-scooter-125.webp'),
       category: 'Scooter 125',
-      title: 'Quel scooter 125 choisir en 2026 ?',
-      href: '/info/meilleur-scooter-125-2026-comparatif-complet',
+      title: (SCOOTERS_2027_PUBLICATION ? 'Quel scooter 125 choisir en 2027 ?' : 'Quel scooter 125 choisir en 2026 ?'),
+      href: (SCOOTERS_2027_PUBLICATION ? '/info/meilleur-scooter-125-comparatif' : '/info/meilleur-scooter-125-2026-comparatif-complet'),
     },
     {
       image: '/images/article-moto-125cc.webp',

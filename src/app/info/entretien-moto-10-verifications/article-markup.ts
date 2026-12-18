@@ -68,17 +68,24 @@ const articleMarkupVisuels = (debutArticle + partieDesktopAnnotee).replaceAll(
 );
 
 // Références partagées avec la page Consommables : fonctionnement inchangé.
+import { sourcesArticle, parId, renderOffresCommunes } from "@/lib/labelmoto-offres-v9";
 import { materielReferences } from "@/lib/materiel-references-fabricants";
 const escapeHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-export const articleMarkup = articleMarkupVisuels.replace("<footer>Aperçu local autonome · Non publié · Visuels issus des fichiers de travail existants</footer>", "").replace(/<li class="lm-affiliate-card">[\s\S]*?<\/li>/g, (card) => {
+export const articleMarkup = ('<style>.lm-real-site-article .lm-native-article .accessory-list{align-items:flex-start!important}.lm-real-site-article .lm-native-article .accessory-list > li.lm-affiliate-card{align-self:flex-start!important;justify-content:flex-start!important;text-shadow:none!important}.lm-real-site-article .lm-native-article .accessory-list > li.lm-affiliate-card > .lm-affiliate-meta{margin-top:0!important;flex:0 0 auto!important}.lm-real-site-article .lm-native-article .lm-offre-produit,.lm-real-site-article .lm-native-article .lm-offre-produit *{text-shadow:none!important;-webkit-text-stroke:0!important}.lm-real-site-article .lm-native-article .lm-v20g-cta::before,.lm-real-site-article .lm-native-article .lm-v20g-cta::after{content:none!important;display:none!important}.lm-native-article .lm-v20e-cta::before,.lm-native-article .lm-v20e-cta::after{content:none!important;display:none!important}.lm-native-article summary.lm-v20e-cta::-webkit-details-marker{display:none!important}.lm-native-article .lm-v20e-cta{overflow:visible!important;opacity:1!important;z-index:auto!important}</style>' + articleMarkupVisuels).replace("<footer>Aperçu local autonome · Non publié · Visuels issus des fichiers de travail existants</footer>", "").replace(/<li class="lm-affiliate-card">[\s\S]*?<\/li>/g, (card) => {
   const match = card.match(/\/images\/materiel-entretien\/([a-z-]+)\.png/);
   if (!match) return card;
   const references = materielReferences[match[1]];
   if (!references || references.length !== 3) return card;
   const links = references.map(ref => `<a class="lm-fabricant-link" href="${escapeHtml(ref.url)}" target="_blank" rel="noopener noreferrer external">${escapeHtml(ref.brand)} · ${escapeHtml(ref.name)}</a>`).join("");
-  const section = `<div class="lm-fabricant-links">${links}</div>`;
+  const ids = Array.from(new Set(references.flatMap(ref => sourcesArticle[ref.url] || [])));
+  const commercial = ids.map(id => {
+    const product = parId.get(id);
+    if (!product) return '';
+    return renderOffresCommunes(product);
+  }).join('');
+  const section = `<div class="lm-fabricant-links" style="margin-top:0!important">${commercial}<details><summary style="font-size:12px!important;line-height:1.4!important;padding:4px 0!important;min-height:0!important">Références fabricants</summary>${links}</details></div>`;
   if (card.includes('class="lm-fabricant-links"')) {
-    return card.replace(/<div class="lm-fabricant-links">[\s\S]*?<\/div>/, section);
+    return card.replace(/<div class="lm-fabricant-links">[\s\S]*?<\/div>/, section).replace(/<(span|div|p)[^>]*>Références fabricants<\/\1>/g, "");
   }
   return card;
 });

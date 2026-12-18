@@ -1,3 +1,4 @@
+import { handleOffresClick } from "@/lib/labelmoto-offres-v9";
 /**
  * Interactions client du guide entretien.
  * Intégrées au bundle Next.js : aucun fichier /public à charger en production.
@@ -36,6 +37,7 @@ function updateCarousel(track: HTMLElement): void {
 export function initializeArticleInteractions(articleRoot: HTMLElement): () => void {
   const events = new AbortController();
   const { signal } = events;
+  articleRoot.addEventListener("click", handleOffresClick, { capture: true, signal });
   const mobile = window.matchMedia('(max-width:700px)');
   let activePopup: HTMLElement | null = null;
   let placeholder: Comment | null = null;
@@ -168,6 +170,23 @@ export function initializeArticleInteractions(articleRoot: HTMLElement): () => v
     window.addEventListener('resize', () => updateCarousel(track), { signal });
     updateCarousel(track);
   });
+
+  // V12 : la branche mobile reste repliée au chargement, sans toucher au bureau.
+  const mobileGuide = articleRoot.querySelector<HTMLElement>('.lm-mobile-reference');
+  mobileGuide?.querySelectorAll<HTMLDetailsElement>('details.section, details.technical-detail').forEach(menu => {
+    menu.open = false;
+    menu.addEventListener('toggle', () => {
+      if (menu.open) menu.querySelectorAll<HTMLElement>('.technical-grid').forEach(updateCarousel);
+    }, { signal });
+  });
+  // Un lien direct vers une rubrique doit rester utilisable.
+  if (window.matchMedia('(max-width:1023px)').matches && /^#controle-\d+$/.test(location.hash)) {
+    const target = mobileGuide?.querySelector<HTMLDetailsElement>(location.hash);
+    if (target) {
+      target.open = true;
+      requestAnimationFrame(() => { if (!signal.aborted) target.scrollIntoView({ block: 'start' }); });
+    }
+  }
 
   // Sommaire accordéon : ouvrir la rubrique avant de défiler jusqu'à elle.
   articleRoot.querySelectorAll<HTMLAnchorElement>('.lm-sommaire a[href^="#controle-"]').forEach(link => {
