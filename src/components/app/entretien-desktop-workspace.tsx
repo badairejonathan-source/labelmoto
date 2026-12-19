@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import BrandLogo from '@/components/app/brand-logo';
 import React, {
   type ReactNode,
@@ -12,7 +14,6 @@ import React, {
 import {
   ChevronDown,
   ChevronRight,
-  Menu,
   Search,
   X,
 } from 'lucide-react';
@@ -21,11 +22,11 @@ import LabelMotoLogo from '@/components/app/logo';
 import UserMenu from '@/components/app/user-menu';
 import EntretienRoadBackdrop from '@/components/app/entretien-road-backdrop';
 import { LabelMotoRoadHeaderEntry } from '@/components/app/labelmoto-road-finishes';
-import { useUser } from '@/firebase/client';
 import FicheClient from '@/components/app/fiche-client';
 
 type SheetModel = {
   id: string;
+  slug?: string;
   label: string;
   category?: string;
 };
@@ -44,6 +45,8 @@ function modelVehicleType(model: SheetModel): VehicleType {
 type Props = {
   catalog: BrandGroup[];
   article: ReactNode;
+  initialModel?: SheetModel & { brand: string };
+  initialFiche?: any;
 };
 
 function normalizeSearch(
@@ -61,9 +64,15 @@ function normalizeSearch(
 export default function EntretienDesktopWorkspace({
   catalog,
   article,
+  initialModel,
+  initialFiche,
 }: Props) {
-  const { user } =
-    useUser();
+  const router = useRouter();
+  const selectedSheet = initialModel ?? null;
+  const CatalogueHeading = selectedSheet ? 'h2' : 'h1';
+  const sidebarRef = useRef<HTMLDivElement | null>(null);
+  const scrollToRestore = useRef<number | null>(null);
+  const storageKey = 'labelmoto:entretien-desktop:v2:' + (selectedSheet?.id || 'catalogue');
 
   const [
     query,
@@ -71,54 +80,15 @@ export default function EntretienDesktopWorkspace({
   ] =
     useState('');
 
-  const [vehicleFilters, setVehicleFilters] = useState<Record<string, VehicleType>>({});
+  const [vehicleFilters, setVehicleFilters] = useState<Record<string, VehicleType>>(() => initialModel ? { [initialModel.brand]: modelVehicleType(initialModel) } : {});
 
   const [
     openedBrand,
     setOpenedBrand,
   ] =
     useState<string | null>(
-      null
+      initialModel?.brand ?? null
     );
-
-  const [
-    selectedSheet,
-    setSelectedSheet,
-  ] =
-    useState<{
-      id: string;
-      label: string;
-      brand: string;
-    } | null>(
-      null
-    );
-
-  const [
-    frameHeight,
-    setFrameHeight,
-  ] =
-    useState(1200);
-
-  const [
-    frameReady,
-    setFrameReady,
-  ] =
-    useState(false);
-
-  const resizeObserverRef =
-    useRef<ResizeObserver | null>(
-      null
-    );
-
-  useEffect(
-    () => {
-      return () => {
-        resizeObserverRef.current
-          ?.disconnect();
-      };
-    },
-    []
-  );
 
   const filteredCatalog =
     useMemo(
@@ -201,562 +171,69 @@ export default function EntretienDesktopWorkspace({
       0
     );
 
-  const openSheet =
-    (
-      brand: string,
-      model: SheetModel
-    ) => {
-      resizeObserverRef.current
-        ?.disconnect();
+  // Restore the search and sidebar scroll only for the same catalogue selection.
+  useEffect(() => {
+    try {
+      const saved = window.sessionStorage.getItem(storageKey);
+      if (saved) {
+        const state = JSON.parse(saved) as { query?: string; openedBrand?: string; scrollTop?: number };
+        setQuery(typeof state.query === 'string' ? state.query : '');
+        if (typeof state.openedBrand === 'string') setOpenedBrand(state.openedBrand);
+        if (typeof state.scrollTop === 'number' && Number.isFinite(state.scrollTop)) {
+          scrollToRestore.current = Math.max(0, state.scrollTop);
+        }
+      }
+    } catch {
+      // Storage is optional; navigation still uses normal links.
+    }
+  }, [storageKey]);
 
-      setFrameReady(
-        false
-      );
-
-      setFrameHeight(
-        1200
-      );
-
-      setVehicleFilters(current => ({ ...current, [brand]: modelVehicleType(model) }));
-
-      setSelectedSheet({
-        id: model.id,
-        label: model.label,
-        brand,
-      });
-    };
-
-  const openSheetById = (targetModelId: string) => {
-    for (const group of catalog) {
-      const targetModel = group.models.find(
-        model => model.id === targetModelId
-      );
-
-      if (targetModel) {
-        openSheet(group.name, targetModel);
+  useEffect(() => {
+    const list = sidebarRef.current;
+    if (!list) return;
+    const frame = window.requestAnimationFrame(() => {
+      if (scrollToRestore.current !== null) {
+        list.scrollTop = scrollToRestore.current;
+        scrollToRestore.current = null;
         return;
       }
-    }
+      const active = list.querySelector<HTMLElement>('[aria-current="page"]');
+      if (active && list.clientHeight > 0) {
+        const itemRect = active.getBoundingClientRect();
+        const listRect = list.getBoundingClientRect();
+        if (itemRect.top < listRect.top || itemRect.bottom > listRect.bottom) {
+          list.scrollTop += itemRect.top - listRect.top - 16;
+        }
+      }
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [storageKey, query, openedBrand]);
 
-    console.warn(
-      '[entretien] modele equivalent introuvable dans le catalogue:',
-      targetModelId
-    );
+  const rememberSelection = (brand: string, model: SheetModel) => {
+    try {
+      const scrollTop = sidebarRef.current?.scrollTop ?? 0;
+      window.sessionStorage.setItem(storageKey, JSON.stringify({ query, openedBrand, scrollTop }));
+      window.sessionStorage.setItem('labelmoto:entretien-desktop:v2:' + model.id,
+        JSON.stringify({ query, openedBrand: brand, scrollTop }));
+    } catch {
+      // A blocked storage API must never block a real link.
+    }
   };
 
-    const openEmbeddedSheetById =
-    (targetModelId: string) => {
-      for (const group of catalog) {
-        const targetModel =
-          group.models.find(
-            (model) =>
-              model.id === targetModelId
-          );
-
-        if (targetModel) {
-          openSheet(
-            group.name,
-            targetModel
-          );
-
-          return true;
-        }
-      }
-
-      /*
-       * Une fiche equivalente peut exister
-       * sans etre affichee dans le catalogue
-       * de gauche.
-       *
-       * Dans ce cas on conserve /entretien
-       * et on remplace directement FicheClient
-       * dans la colonne droite.
-       */
-      const fallbackLabel =
-        targetModelId
-          .replace(
-            /-\d{4}(?:-plus)?$/i,
-            ''
-          )
-          .split('-')
-          .filter(Boolean)
-          .map((part) => {
-            if (
-              part.length <= 3 ||
-              /\d/.test(part)
-            ) {
-              return part.toUpperCase();
-            }
-
-            return (
-              part.charAt(0).toUpperCase() +
-              part.slice(1)
-            );
-          })
-          .join(' ');
-
-      setSelectedSheet({
-        id: targetModelId,
-        label:
-          fallbackLabel ||
-          targetModelId,
-        brand:
-          fallbackLabel
-            .split(' ')[0] ||
-          'Moto',
-      });
-
-      return true;
-    };
-
-  /*
-   * LABELMOTO_HOME_DIRECT_SHEET_20260911
-   *
-   * La home envoie :
-   * /entretien?fiche=<motorcycle_sheet_id>
-   *
-   * Au premier affichage de /entretien,
-   * on réutilise le mécanisme embarqué existant
-   * pour ouvrir directement la fiche à droite.
-   */
+  // Legacy homepage deep links resolve to the individual route on any viewport.
   useEffect(() => {
-    const targetModelId =
-      new URLSearchParams(
-        window.location.search
-      )
-        .get('fiche')
-        ?.trim();
-
-    if (!targetModelId) {
-      return;
-    }
-
-    openEmbeddedSheetById(
-      targetModelId
-    );
-  }, []);
-
-
-  const handleEmbeddedFicheClick =
-    (event: any) => {
-      const target = event.target;
-      if (!(target instanceof Element)) return;
-
-      const anchor = target.closest('a[href]');
-      if (!(anchor instanceof HTMLAnchorElement)) return;
-
-      const url = new URL(anchor.href, window.location.href);
-      if (url.origin !== window.location.origin) return;
-
-      const match = url.pathname.match(/^\/fiches\/([^/]+)\/?$/);
-      if (!match) return;
-
-      const targetModelId = decodeURIComponent(match[1]);
-      if (!targetModelId) return;
-
-      if (targetModelId === selectedSheet?.id) {
-        event.preventDefault();
-        event.stopPropagation();
-        return;
-      }
-
-      const opened = openEmbeddedSheetById(targetModelId);
-
-      if (!opened) {
-        // Fallback volontaire : le lien normal reste actif.
-        return;
-      }
-
-      event.preventDefault();
-      event.stopPropagation();
-
-      requestAnimationFrame(() => {
-        document
-          .querySelector('[data-labelmoto-sheet-panel="true"]')
-          ?.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start',
-          });
-      });
-    };
-
-const closeSheet =
-    () => {
-      resizeObserverRef.current
-        ?.disconnect();
-
-      setSelectedSheet(
-        null
-      );
-
-      setFrameReady(
-        false
-      );
-    };
-
-  const handleSheetLoad =
-    (
-      frame:
-        HTMLIFrameElement
-    ) => {
-      resizeObserverRef.current
-        ?.disconnect();
-
-      const doc =
-        frame.contentDocument;
-
-      const win =
-        frame.contentWindow;
-
-      if (
-        !doc ||
-        !win ||
-        !doc.body
-      ) {
-        setFrameReady(true);
-        return;
-      }
-
-      /*
-       * -------------------------------------------------------
-       * AFFICHAGE EMBED
-       * -------------------------------------------------------
-       *
-       * On conserve la vraie fiche.
-       * Mais dans /entretien desktop :
-       *
-       * - aucun header
-       * - aucune recherche
-       * - aucun breadcrumb
-       * - aucun "Retour au catalogue"
-       * - aucune navigation basse
-       *
-       * La fenêtre commence directement au HERO de la moto.
-       */
-
-      const oldEmbedStyle =
-        doc.head.querySelector(
-          '[data-labelmoto-entretien-embed]'
-        );
-
-      oldEmbedStyle
-        ?.remove();
-
-      const style =
-        doc.createElement(
-          'style'
-        );
-
-      style.setAttribute(
-        'data-labelmoto-entretien-embed',
-        'true'
-      );
-
-      style.textContent = `
-        html,
-        body {
-          margin: 0 !important;
-          padding: 0 !important;
-          min-height: 0 !important;
-          background: transparent !important;
-          overflow: hidden !important;
-        }
-
-        /*
-         * IMPORTANT :
-         * la vraie fiche utilise min-h-screen.
-         * Dans une iframe auto-dimensionnée cela crée une boucle :
-         * hauteur iframe -> min-height fiche -> hauteur iframe.
-         */
-        .min-h-screen {
-          min-height: 0 !important;
-        }
-
-        header,
-        footer,
-        nav.fixed,
-        nav[class*="fixed"],
-        [data-mobile-bottom-nav] {
-          display: none !important;
-        }
-
-        body {
-          position: relative !important;
-        }
-      `;
-
-      doc.head.appendChild(
-        style
-      );
-
-      /*
-       * Retire aussi les éléments positionnés
-       * fixed/sticky appartenant au chrome du site.
-       */
-
-      Array.from(
-        doc.body.querySelectorAll<HTMLElement>(
-          '*'
-        )
-      ).forEach(
-        element => {
-          const computed =
-            win.getComputedStyle(
-              element
-            );
-
-          const rect =
-            element.getBoundingClientRect();
-
-          if (
-            (
-              computed.position ===
-                'fixed' ||
-              computed.position ===
-                'sticky'
-            ) &&
-            rect.top < 180
-          ) {
-            element.style.setProperty(
-              'display',
-              'none',
-              'important'
-            );
-          }
-        }
-      );
-
-      /*
-       * Trouver le hero grâce au badge
-       * "FICHE TECHNIQUE OFFICIELLE".
-       */
-
-      const allElements =
-        Array.from(
-          doc.body.querySelectorAll<HTMLElement>(
-            '*'
-          )
-        );
-
-      const badge =
-        allElements.find(
-          element => {
-            const text =
-              (
-                element.textContent ||
-                ''
-              )
-                .replace(
-                  /\s+/g,
-                  ' '
-                )
-                .trim()
-                .toUpperCase();
-
-            return (
-              text ===
-                'FICHE TECHNIQUE OFFICIELLE' ||
-              text ===
-                'FICHE TECHNIQUE'
-            );
-          }
-        );
-
-      let hero:
-        HTMLElement | null =
-          badge || null;
-
-      /*
-       * Remonter jusqu'au premier conteneur
-       * suffisamment grand qui contient une image.
-       */
-
-      if (hero) {
-        let candidate:
-          HTMLElement | null =
-            hero;
-
-        while (
-          candidate &&
-          candidate !== doc.body
-        ) {
-          const rect =
-            candidate
-              .getBoundingClientRect();
-
-          const hasImage =
-            Boolean(
-              candidate.querySelector(
-                'img'
-              )
-            );
-
-          if (
-            hasImage &&
-            rect.width > 400 &&
-            rect.height > 260
-          ) {
-            hero =
-              candidate;
-
-            break;
-          }
-
-          candidate =
-            candidate.parentElement;
-        }
-      }
-
-      /*
-       * Fallback :
-       * première grande image de la fiche.
-       */
-
-      if (!hero) {
-        const images =
-          Array.from(
-            doc.body.querySelectorAll<HTMLImageElement>(
-              'img'
-            )
-          );
-
-        const largeImage =
-          images.find(
-            image => {
-              const rect =
-                image.getBoundingClientRect();
-
-              return (
-                rect.width > 500 &&
-                rect.height > 260
-              );
-            }
-          );
-
-        hero =
-          largeImage
-            ?.parentElement ||
-          null;
-      }
-
-      let cropTop = 0;
-
-      if (hero) {
-        cropTop =
-          Math.max(
-            0,
-            hero.getBoundingClientRect()
-              .top +
-              win.scrollY
-          );
-      }
-
-      /*
-       * On déplace réellement le document vers le haut.
-       * Ainsi l'iframe commence exactement sur l'image,
-       * sans deuxième scrollbar et sans espace vide.
-       */
-
-      if (
-        cropTop > 0
-      ) {
-        doc.body.style.transform =
-          `translateY(-${cropTop}px)`;
-
-        doc.body.style.transformOrigin =
-          'top left';
-      }
-
-      /*
-       * On mesure le conteneur React réel.
-       *
-       * Ne surtout pas utiliser documentElement.scrollHeight :
-       * celui-ci peut suivre directement la hauteur du viewport
-       * de l'iframe et créer une boucle de croissance.
-       */
-      const contentRoot =
-        doc.body.firstElementChild as
-          HTMLElement | null;
-
-      const measuredRoot =
-        contentRoot ??
-        doc.body;
-
-      const syncHeight =
-        () => {
-          const fullHeight =
-            Math.max(
-              measuredRoot.scrollHeight ||
-                0,
-              measuredRoot.offsetHeight ||
-                0
-            );
-
-          const nextHeight =
-            Math.max(
-              800,
-              Math.ceil(
-                fullHeight -
-                  cropTop +
-                  8
-              )
-            );
-
-          /*
-           * Évite également les mises à jour React inutiles
-           * pour une variation de mesure de 1 px.
-           */
-          setFrameHeight(
-            current =>
-              Math.abs(
-                current -
-                  nextHeight
-              ) <= 1
-                ? current
-                : nextHeight
-          );
-        };
-
-      syncHeight();
-
-      const observer =
-        new ResizeObserver(
-          syncHeight
-        );
-
-      /*
-       * Observer le contenu réel, pas html/body dont la taille
-       * peut être influencée par la hauteur de l'iframe.
-       */
-      observer.observe(
-        measuredRoot
-      );
-
-      resizeObserverRef.current =
-        observer;
-
-      requestAnimationFrame(
-        () => {
-          syncHeight();
-
-          setFrameReady(
-            true
-          );
-        }
-      );
-    };
+    if (initialModel) return;
+    const target = new URLSearchParams(window.location.search).get('fiche')?.trim();
+    if (!target || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(target)) return;
+    const model = catalog.flatMap(group => group.models).find(item => item.id === target || item.slug === target);
+    router.replace(`/fiches/${encodeURIComponent(model?.slug || target)}${window.location.hash}`);
+  }, [catalog, initialModel, router]);
 
   return (
     <div
-      className="
-        relative
-        z-[1900]
-        hidden
-        overflow-hidden
-        bg-[#fbfcfc]
-        lg:block
-        min-h-screen
-        "
+      className={selectedSheet
+        ? "relative block min-h-screen lg:z-[1900] lg:overflow-hidden lg:bg-[#fbfcfc]"
+        : "relative z-[1900] hidden overflow-hidden bg-[#fbfcfc] lg:block min-h-screen"}
     >
       {/* ==================================================
           COURBE
@@ -765,6 +242,7 @@ const closeSheet =
       <div
         aria-hidden="true"
         className="
+          hidden lg:block
           pointer-events-none
           absolute
           inset-0
@@ -782,6 +260,7 @@ const closeSheet =
 
       <header
         className="
+          hidden lg:block
           absolute
           inset-x-0
           top-0
@@ -894,14 +373,14 @@ const closeSheet =
             <div
         className="
           relative
-          z-20
-          ml-6
-          mr-8
-          pt-[104px]
-          grid
-          grid-cols-[394px_minmax(0,1fr)]
-          items-start
-          gap-6
+          lg:z-20
+          lg:ml-6
+          lg:mr-8
+          lg:pt-[104px]
+          lg:grid
+          lg:grid-cols-[394px_minmax(0,1fr)]
+          lg:items-start
+          lg:gap-6
         "
       >
 {/* ==================================================
@@ -915,7 +394,7 @@ const closeSheet =
 
 
           z-30
-          flex
+          hidden lg:flex
           w-[394px]
           flex-col
           overflow-hidden
@@ -945,7 +424,7 @@ const closeSheet =
             Entretien moto
           </p>
 
-          <h1
+          <CatalogueHeading
             className="
               mt-1
               text-[28px]
@@ -955,7 +434,7 @@ const closeSheet =
             "
           >
             Fiches techniques
-          </h1>
+          </CatalogueHeading>
 
           <p
             className="
@@ -1045,6 +524,7 @@ const closeSheet =
         ================================================== */}
 
         <div
+          ref={sidebarRef}
           className="
             min-h-0
             flex-1
@@ -1190,14 +670,11 @@ const closeSheet =
                             const active = selectedSheet?.id === model.id;
                             return (
                               <React.Fragment key={model.id}>
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  openSheet(
-                                    group.name,
-                                    model
-                                  )
-                                }
+                              <Link
+                                href={`/fiches/${encodeURIComponent(model.slug || model.id)}`}
+                                prefetch={false}
+                                aria-current={active ? 'page' : undefined}
+                                onClick={() => rememberSelection(group.name, model)}
                                 className={`
                                   flex
                                   min-h-[47px]
@@ -1242,7 +719,7 @@ const closeSheet =
                                     shrink-0
                                   "
                                 />
-                              </button>
+                              </Link>
                               </React.Fragment>
                             );
                           }
@@ -1274,24 +751,26 @@ const closeSheet =
           CONTENU PRINCIPAL
       =================================================== */}
 
-      <main
+      <div
+        role={selectedSheet ? undefined : "main"}
+        data-labelmoto-sheet-scroll="true"
         className="
 
 
 
 
 
-          z-20
+          lg:z-20
 
 
-          h-[calc(100vh-104px)]
+          lg:h-[calc(100vh-104px)]
           min-w-0
           w-full
-          overflow-y-auto
-          overscroll-auto
+          lg:overflow-y-auto
+          lg:overscroll-auto
           bg-transparent
-          pb-16
-          pr-2
+          lg:pb-16
+          lg:pr-2
           [scrollbar-width:thin]
         "
       >
@@ -1309,17 +788,15 @@ const closeSheet =
               RIEN au-dessus de l'image.
             */}
 
-            <button
-              type="button"
-              onClick={
-                closeSheet
-              }
+            <Link
+              href="/entretien"
+              prefetch={false}
               className="
                 fixed
                 right-12
                 top-[166px]
                 z-[2100]
-                flex
+                hidden lg:flex
                 min-h-[44px]
                 items-center
                 gap-2
@@ -1342,16 +819,14 @@ const closeSheet =
               />
 
               Fermer
-            </button>
-            <div
-              data-labelmoto-sheet-panel="true"
-              onClickCapture={handleEmbeddedFicheClick}
-            >
+            </Link>
+            <div data-labelmoto-sheet-panel="true">
               <FicheClient
-  modelId={selectedSheet.id}
-  embedded
-  onModelSelect={openSheetById}
-/>
+                key={selectedSheet.id}
+                modelId={selectedSheet.id}
+                initialFiche={initialFiche}
+                embeddedOnDesktop
+              />
             </div>
           </div>
         ) : (
@@ -1452,7 +927,7 @@ const closeSheet =
         )}
 
 
-                  </main>
+                  </div>
       </div>
 
     </div>

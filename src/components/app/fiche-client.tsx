@@ -108,12 +108,14 @@ const getRobustValue = (obj: any, preferredKeys: string[], defaultValue: string 
 export default function FicheClient({
   modelId,
   embedded = false,
+  embeddedOnDesktop = false,
   onModelSelect,
   initialFiche,
   localPrepublication = false,
 }: {
   modelId: string;
   embedded?: boolean;
+  embeddedOnDesktop?: boolean;
   onModelSelect?: (modelId: string) => void;
   initialFiche?: any;
   localPrepublication?: boolean;
@@ -448,28 +450,28 @@ export default function FicheClient({
   };
 
   if ((!initialFiche && isLoading) || !displayData) return (
-    <div className={embedded ? "bg-transparent" : "min-h-screen bg-background"}>
-        {!embedded && <UnifiedSiteHeader />}
+    <div className={embedded ? "bg-transparent" : embeddedOnDesktop ? "min-h-screen bg-background lg:min-h-0 lg:bg-transparent" : "min-h-screen bg-background"}>
+        {!embedded && (embeddedOnDesktop ? <div className="contents lg:hidden"><UnifiedSiteHeader /></div> : <UnifiedSiteHeader />)}
         <main className="container mx-auto px-4 py-8"><div className="max-w-5xl mx-auto space-y-8 pt-4"><Skeleton className="h-4 w-40" /><Skeleton className="h-12 w-full rounded-full" /><Skeleton className="aspect-video w-full rounded-[2.5rem]" /></div></main>
     </div>
   );
 
   return (
-    <div className={embedded ? "bg-transparent" : "relative isolate min-h-screen overflow-x-clip bg-background"}>
+    <div className={embedded ? "bg-transparent" : embeddedOnDesktop ? "relative isolate min-h-screen overflow-x-clip bg-background lg:min-h-0 lg:bg-transparent lg:overflow-visible lg:isolation-auto lg:static" : "relative isolate min-h-screen overflow-x-clip bg-background"}>
       {/* LABELMOTO_BREADCRUMB_MOBILE_FICHE_ROAD_20261106 : tracé existant, uniquement fiches autonomes en mobile. */}
       {!embedded && (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 lg:hidden">
           <EntretienRoadBackdrop variant="entretien" />
         </div>
       )}
-      {!embedded && <UnifiedSiteHeader />}
+      {!embedded && (embeddedOnDesktop ? <div className="contents lg:hidden"><UnifiedSiteHeader /></div> : <UnifiedSiteHeader />)}
       {!embedded && breadcrumbLd && <Script id="breadcrumb-fiche-ld" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />}
       
       <main
         className={
           embedded
             ? "w-full pb-8 relative z-10"
-            : "pt-5 md:pt-6 lg:pt-8 container mx-auto px-4 pb-8 relative z-10"
+            : embeddedOnDesktop ? "pt-5 md:pt-6 container mx-auto px-4 pb-8 relative z-10 lg:pt-0 lg:px-0 lg:max-w-none lg:w-full" : "pt-5 md:pt-6 lg:pt-8 container mx-auto px-4 pb-8 relative z-10"
         }
       >
         <div className="max-w-5xl mx-auto">
@@ -477,7 +479,7 @@ export default function FicheClient({
           <nav
             data-labelmoto-breadcrumb-halo="true"
             className={`flex items-center gap-2 text-muted-foreground text-[10px] font-black uppercase mb-6 ${
-              embedded ? 'hidden' : ''
+              embedded ? 'hidden' : embeddedOnDesktop ? 'lg:hidden' : ''
             }`}
           >
             <Link href="/" className="hover:text-brand flex items-center gap-1 shrink-0"><Home className="h-3 w-3" /> ACCUEIL</Link>
@@ -485,7 +487,7 @@ export default function FicheClient({
             <ChevronRight className="h-2 w-2 shrink-0" /><span className="text-foreground truncate font-black">{displayData.modelName}</span>
           </nav>
           
-          <div className={embedded ? "hidden" : "mb-8"}>
+          <div className={embedded ? "hidden" : embeddedOnDesktop ? "mb-8 lg:hidden" : "mb-8"}>
             <Button asChild variant="outline" className="border-brand text-brand rounded-full hover:bg-brand/10 h-10 px-6 font-black uppercase text-[9px] transition-all shadow-sm">
                 <Link href={returnUrl} className="flex items-center gap-2"><ArrowLeft className="h-3.5 w-3.5" /> {returnLabel}</Link>
             </Button>
@@ -528,7 +530,7 @@ export default function FicheClient({
     </div>
 
     {!embedded && (
-      <div className="mt-4">
+      <div className={embeddedOnDesktop ? "mt-4 lg:hidden" : "mt-4"}>
         <Button
           type="button"
           variant="outline"

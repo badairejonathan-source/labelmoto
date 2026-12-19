@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils';
 
 interface Model {
   id: string;
+  slug?: string;
   label: string;
   category?: string;
 }
@@ -212,7 +213,8 @@ export default function EntretienCatalog({ brandsData }: EntretienCatalogProps) 
                   {visibleModels.map(model => (
                     <div key={model.id} className="contents">
                     <Link
-                      href={`/fiches/${model.id}`}
+                      href={`/fiches/${encodeURIComponent(model.slug || model.id)}`}
+                        prefetch={false}
                       onClick={() => {
                         const returnState = {
                           expandedBrands,

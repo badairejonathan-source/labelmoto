@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 'use client';
 
+import { useSheetTabNavigation, scrollSheetTabContent } from '@/components/app/use-sheet-tab-navigation';
 import { formatMotorcycleLicenseFranceV2 } from '@/lib/motorcycle-sheet-v2';
 import * as React from 'react';
 import { scooterFaqV26 } from '@/lib/scooter-faq-v26';
@@ -322,18 +323,10 @@ export default function MotorcycleSheetV2TabbedUniversal({
     { id: 'reviews', label: 'Avis' },
   ].filter(Boolean) as { id: string; label: string }[];
 
-  const [activeTab, setActiveTab] = React.useState(tabs[0]?.id || 'reviews');
-  React.useEffect(() => {
-    if (!tabs.some((tab) => tab.id === activeTab)) setActiveTab(tabs[0]?.id || 'reviews');
-  }, [activeTab, tabs]);
-
-  const openTab = (id: string) => {
-    setActiveTab(id);
-    if (typeof window !== 'undefined') window.history.replaceState(null, '', `#${id}`);
-  };
+  const { activeTab, openTab } = useSheetTabNavigation(modelId, tabs);
 
   const tabContentRef = React.useRef<HTMLDivElement | null>(null);
-  const previousActiveTabRef = React.useRef(activeTab);
+  const previousActiveTabRef = React.useRef<string | null>(null);
 
   const tabRailRef =
     React.useRef<HTMLDivElement | null>(
@@ -375,30 +368,19 @@ export default function MotorcycleSheetV2TabbedUniversal({
 
 
   React.useEffect(() => {
-    if (previousActiveTabRef.current === activeTab) {
-      return;
-    }
-
+    const previous = previousActiveTabRef.current;
+    if (previous === activeTab) return;
     previousActiveTabRef.current = activeTab;
+
+    // A direct link to an available tab must also position the view, even
+    // when the requested tab is the default. Leave ordinary model opens at top.
+    if (previous === null && window.location.hash !== '#' + activeTab) return;
 
     const frame = window.requestAnimationFrame(() => {
       const content = tabContentRef.current;
       const nav = document.getElementById('v2-tabs-navigation');
-
-      if (!content || !nav) {
-        return;
-      }
-
-      const navHeight = nav.getBoundingClientRect().height;
-      const contentTop =
-        window.scrollY + content.getBoundingClientRect().top;
-
-      window.scrollTo({
-        top: Math.max(0, contentTop - navHeight - 12),
-        behavior: 'smooth',
-      });
+      if (content && nav) scrollSheetTabContent(content, nav);
     });
-
     return () => window.cancelAnimationFrame(frame);
   }, [activeTab]);
 

@@ -1,6 +1,6 @@
 import ArticleClient from '@/components/app/article-client';
 import EntretienCatalog from '@/components/app/entretien-catalog';
-import { getAdminFirestore } from '@/lib/firebase-admin';
+import { getEntretienCatalog } from '@/lib/entretien-catalog-cache';
 import EntretienRoadBackdrop from '@/components/app/entretien-road-backdrop';
 import UserMenu from '@/components/app/user-menu';
 import LabelMotoLogo from '@/components/app/logo';
@@ -8,99 +8,8 @@ import EntretienDesktopWorkspace from '@/components/app/entretien-desktop-worksp
 
 export const revalidate = 3600;
 
-interface SheetModel {
-  id: string;
-  label: string;
-  displacementCc: number | null;
-  category?: string;
-}
-
-interface BrandGroup {
-  name: string;
-  models: SheetModel[];
-}
-
-async function getCatalog(): Promise<BrandGroup[]> {
-  try {
-    const db = getAdminFirestore();
-    const snap = await db.collection('motorcycle_sheets').where('status', '==', 'published').get();
-
-    const brands: Record<string, SheetModel[]> = {};
-
-    snap.docs.forEach(doc => {
-      if (doc.id === 'cfmoto-800mt-touring-2025-plus') {
-        return;
-      }
-
-      const d = doc.data();
-
-      // Les brouillons ne doivent jamais apparaitre dans le catalogue public.
-      if (d.status !== 'published') {
-        return;
-      }
-
-      const brandName = d.brand || 'AUTRE';
-
-      if (!brands[brandName]) {
-        brands[brandName] = [];
-      }
-
-      const rawDisplacement =
-        Number(d.technical_sheet?.displacement_cc);
-
-      brands[brandName].push({
-        id: doc.id,
-        category: d.category || '',
-        label:
-          d.display_title ||
-          d.model ||
-          doc.id,
-        displacementCc:
-          Number.isFinite(rawDisplacement) &&
-          rawDisplacement > 0
-            ? rawDisplacement
-            : null,
-      });
-    });
-
-    return Object.entries(brands)
-      .map(([name, models]) => ({
-        name,
-
-        // Petite cylindree en haut, gros moteur en bas.
-        // Une fiche sans cylindree verifiee reste en fin de liste.
-        models: models.sort((a, b) => {
-          const aCc =
-            a.displacementCc ??
-            Number.POSITIVE_INFINITY;
-
-          const bCc =
-            b.displacementCc ??
-            Number.POSITIVE_INFINITY;
-
-          return (
-            aCc - bCc ||
-            a.label.localeCompare(
-              b.label,
-              'fr'
-            )
-          );
-        }),
-      }))
-      .sort((a, b) =>
-        a.name.localeCompare(
-          b.name,
-          'fr'
-        )
-      );
-  } catch (err) {
-    console.error('[entretien] getCatalog error:', err);
-    throw err;
-  }
-}
-
 export default async function EntretienPage() {
-  const brandsData = await getCatalog();
+  const brandsData = await getEntretienCatalog();
 
   return (
       <>

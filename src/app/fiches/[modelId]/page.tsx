@@ -3,6 +3,9 @@ import { cache } from 'react';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { getAdminFirestore } from '@/lib/firebase-admin';
 import FicheClient from '@/components/app/fiche-client';
+import EntretienDesktopWorkspace from '@/components/app/entretien-desktop-workspace';
+import { getEntretienCatalog } from '@/lib/entretien-catalog-cache';
+import type { DocumentData } from 'firebase-admin/firestore';
 import { getScooterLocalPrepublication } from '@/lib/scooter-publication-v33';
 
 /**
@@ -16,7 +19,7 @@ function formatModelTitle(id: string): string {
     .toUpperCase();
 }
 
-const getFicheMetadata = cache(async (modelId: string) => {
+const getFicheMetadata = cache(async (modelId: string): Promise<DocumentData | null> => {
   try {
     const db = getAdminFirestore();
     // Cherche d'abord par id exact
@@ -25,7 +28,7 @@ const getFicheMetadata = cache(async (modelId: string) => {
       const data = docById.data();
 
       return data?.status === 'published'
-        ? data
+        ? { ...data, id: docById.id }
         : null;
     }
     // Sinon cherche par slug
@@ -40,7 +43,7 @@ const getFicheMetadata = cache(async (modelId: string) => {
       );
 
     if (publishedDoc) {
-      return publishedDoc.data();
+      return { ...publishedDoc.data(), id: publishedDoc.id };
     }
   } catch (e) {
     console.error('getFicheMetadata error:', e);
@@ -195,10 +198,35 @@ export default async function Page({
       )
     );
 
-  return (
-    <FicheClient
-      modelId={modelId}
-      initialFiche={initialFiche}
-    />
-  );
+  // The canonical route itself renders the desktop catalogue, not a fabricated
+  // browser URL. The sheet has an independent mobile layout in the same tree.
+  if (firestoreFicheData) {
+    const actualId = String(firestoreFicheData.id || modelId);
+    try {
+      const catalog = await getEntretienCatalog();
+      const brand = String(ficheData.brand || 'AUTRE');
+      const label = String(ficheData.display_title || ficheData.model || actualId);
+      return (
+        <EntretienDesktopWorkspace
+          key={actualId}
+          catalog={catalog}
+          article={null}
+          initialModel={{
+            id: actualId,
+            slug: String(ficheData.slug || modelId),
+            brand,
+            label,
+            category: String(ficheData.category || ''),
+          }}
+          initialFiche={initialFiche}
+        />
+      );
+    } catch (error) {
+      // If the list is unavailable, the individual published sheet remains usable.
+      console.error('[fiche] catalogue indisponible:', error);
+      return <FicheClient key={actualId} modelId={actualId} initialFiche={initialFiche} />;
+    }
+  }
+
+  return <FicheClient key={modelId} modelId={modelId} initialFiche={initialFiche} />;
 }
