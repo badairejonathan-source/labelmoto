@@ -6,6 +6,8 @@ import UserMenu from '@/components/app/user-menu';
 import LabelMotoLogo from '@/components/app/logo';
 import EntretienDesktopWorkspace from '@/components/app/entretien-desktop-workspace';
 
+export const revalidate = 3600;
+
 interface SheetModel {
   id: string;
   label: string;
@@ -21,7 +23,7 @@ interface BrandGroup {
 async function getCatalog(): Promise<BrandGroup[]> {
   try {
     const db = getAdminFirestore();
-    const snap = await db.collection('motorcycle_sheets').get();
+    const snap = await db.collection('motorcycle_sheets').where('status', '==', 'published').get();
 
     const brands: Record<string, SheetModel[]> = {};
 
@@ -93,7 +95,7 @@ async function getCatalog(): Promise<BrandGroup[]> {
       );
   } catch (err) {
     console.error('[entretien] getCatalog error:', err);
-    return [];
+    throw err;
   }
 }
 
