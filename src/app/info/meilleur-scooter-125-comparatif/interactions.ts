@@ -39,7 +39,24 @@ const maintenanceEvidence={"Honda PCX":{"status":"repère antérieur conservé",
 const intervalsByModel={'Honda SH Mode':'Révisions 6 000 km (manuel 2023, version 2027 à confirmer)','Honda SH125i':'6 000 km (fiche 2025)','Orcal Vorei':'5 000 km (atelier)','Orcal Arios+':'5 000 km (atelier)','Piaggio Liberty':'10 000 km (historique, à confirmer)', 'Honda PCX':'6 000 km','Honda Forza':'6 000 km','Yamaha NMAX':'6 000 km','Yamaha XMAX':'6 000 km','Yamaha RayZR':'6 000 km (forfaits réseau)','Piaggio Medley':'10 000 km / 1 an','Aprilia SR GT':'10 000 km (principales)','Zontes 125 X':'6 000 km / 15 mois','Voge SR1':'5 000 km','Voge SR16':'5 000 km','Voge SR1 ADV':'5 000 km','QJMotor Fort N':'3 000 km (manuel FR)','QJMotor ATR':'3 000 km (manuel FR)','QJMotor LTR':'5 000 km (ES, carnet FR à confirmer)','SYM Jet X':'3 000 km (ES)','SYM ADX':'Huile 5 000 km ; contrôles 3 000 / 6 000 km (France)','Kymco Sky Town':'2 000 km (manuels NL/PT)' ,'Kymco Downtown GT':'5 000 km (repère atelier, GT à confirmer)','TVS Jupiter':'6 000 km / 6 mois (Inde)','TVS NTORQ':'3 000 km (TVS Inde 2026, France à confirmer)','Honda ADV125':'Non confirmé (PCX : 6 000 km)','Suzuki Burgman Street':'≈ 4 000 km / 12 mois (UK ; France à confirmer)'};
 const cvt={'Honda SH125i':'24 000 km (fiche 2025)','Yamaha XMAX':'18 000 km (forfait réseau)','Yamaha RayZR':'18 000 km (manuel 2024)','Orcal Vorei':'20 000 km atelier / 24 000 manuel historique','Orcal Arios+':'20 000 km (atelier)','Piaggio Liberty':'10 000 km (historique, à confirmer)','Honda PCX':'24 000 km','Honda Forza':'24 000 km','Yamaha NMAX':'18 000 km (note à confirmer)','Piaggio Medley':'20 000 km','Aprilia SR GT':'20 000 km (scénario)','Zontes 125 X':'20 000 km (manuel 125/150T-X, France à confirmer)','Voge SR1':'20 000 km','Voge SR16':'20 000 km','Voge SR1 ADV':'20 000 km (famille SR1, à confirmer)','QJMotor Fort N':'12 000 km (ES) ; FR ambigu','QJMotor ATR':'20 000 km (ES) ; FR ambigu','QJMotor LTR':'20 000 km (notes)','SYM Jet X':'12 000 km (ES)','SYM ADX':'12 000 km (France)','Kymco Sky Town':'20 000 km (Italie/Pays-Bas)','Kymco Downtown GT':'10 000 km (repère atelier, GT à confirmer)','TVS Jupiter':'24 000 km (Inde)','TVS NTORQ':'24 000 km (Inde)','Honda SH Mode':'24 000 km (hypothèse de budget, carnet 2027 à confirmer)'};
 const unknown='Donnée à compléter';const tabs=['Technique','Équipements','Entretien','Fiabilité','Pièces & SAV','Garantie','Budget global'];let tab=0;const personal={};let fuel=1.85;const current=()=>[models[+$('a').value],models[+$('b').value]];const field=(m,k)=>personal[m.name]?.[k]??'';
-select('a',models,0);select('b',models,7);$('tabs').setAttribute('role','tablist');$('tabs').innerHTML=tabs.map((t,i)=>`<button type="button" role="tab" data-tab="${i}">${t}</button>`).join('');$('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)activateTab(+b.dataset.tab)};
+// Preserve the article's own history entry when opening an individual sheet.
+const lmStateKey = 'labelmoto:comparatif-2027:return:v1';
+function lmReadState(){
+  try {
+    const entry=history.state?.[lmStateKey];
+    if(entry){const next={...history.state};delete next[lmStateKey];history.replaceState(next,'');}
+    const nav=performance.getEntriesByType('navigation')[0]?.type;
+    const data=entry || (nav==='back_forward' ? JSON.parse(sessionStorage.getItem(lmStateKey)||'null') : null);
+    sessionStorage.removeItem(lmStateKey);
+    if(data?.path!==location.pathname || !models.some(m=>m.name===data.a) || !models.some(m=>m.name===data.b) || !Number.isInteger(data.tab) || data.tab<0 || data.tab>=tabs.length) return null;
+    return data;
+  } catch { return null; }
+}
+const lmReturnState=lmReadState();
+select('a',models,lmReturnState?models.findIndex(m=>m.name===lmReturnState.a):0);
+select('b',models,lmReturnState?models.findIndex(m=>m.name===lmReturnState.b):7);
+if(lmReturnState){tab=lmReturnState.tab;if(Number.isFinite(lmReturnState.fuel))fuel=lmReturnState.fuel;}
+$('tabs').setAttribute('role','tablist');$('tabs').innerHTML=tabs.map((t,i)=>`<button type="button" role="tab" data-tab="${i}">${t}</button>`).join('');$('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)activateTab(+b.dataset.tab)};
 
 const partDisplay={"Kymco Downtown GT":{"4":"NGK CPR7EA-9 (incluse dans kit)"},"Honda SH Mode":{"0":"70,19 € (OEM 2023, relevé indexé)"},"Honda PCX":{"4":"11,50–18,30 € (NGK)"},"Honda Forza":{"1":"20 € (SE 2026)","4":"NGK LMAR8L-9 ; prix à confirmer"},"Yamaha NMAX":{"0":"43 € (Tech MAX 2025)","3":"22 € (Tech MAX 2025)","4":"≈ 11 € (NGK)"},"Yamaha XMAX":{"4":"11,35 € (NGK)"},"Honda SH125i":{"1":"12–18 € (OEM, indicatif)","3":"12–26 € (OEM/adaptable)","4":"9–22 € (OEM/NGK)"},"Piaggio Medley":{"0":"OEM 1A011455 · kit 199,90 €","1":"OEM CM308506 · inclus kit","2":"OEM 1A015664 · inclus kit","3":"OEM 1A016566 · inclus kit","4":"OEM 1A020263 · inclus kit"},"Yamaha RayZR":{"1":"4,66 € / galet (OEM)","3":"14,10 / 20 € (2 filtres, affectation à confirmer)"},"QJMotor Fort N":{"0":"42 € (Bando adaptable)"},"QJMotor ATR":{"0":"42 € (Bando adaptable)","3":"10 € (ancien relevé)","4":"NGK LMAR8A-9 · prix à confirmer"},"QJMotor LTR":{"0":"48 € (Bando adaptable)","4":"NGK LMAR8A-9 · prix à confirmer"},"SYM ADX":{"0":"79,13–99,32 € (relevés ES)","1":"17,33 € (HT ES)","2":"4,40 € (HT ES)","3":"18,62 € (HT ES)","4":"CPR8EA-9 · prix à confirmer"},"Piaggio Liberty":{"0":"57,41 € (E5 2024)","1":"36,42 € (E5 2024)","2":"6,78 € (E5 2024)","3":"16,89 € (E5 2024)","4":"18,03 € (E5 2024)"}};
 const oldTopcaseInfo={"Honda SH125i":"Smart Top Box de série (France)","QJMotor ATR":"Top-case annoncé de série (2025, volume non confirmé)","SYM ADX":"Porte-bagages de série ; top-case non documenté"};
@@ -454,7 +471,7 @@ function lmAnimationSlot(m) {
   function start() {
     if (disposed || started) return;
     started=true; observer?.disconnect(); observer=null;
-    if (lmReducedMotion.matches) showStatic(); else showVideo(files.webm);
+    if (lmReducedMotion.matches || !(files.webm||files.mp4)) showStatic(); else showVideo(files.webm||files.mp4);
   }
   function observe() {
     if ('IntersectionObserver' in nativeWindow) {
@@ -500,22 +517,54 @@ function lmOpenMediaZoom(m,files,trigger) {
   abort.signal.addEventListener('abort',finish,{once:true,signal:events.signal});
   root.append(dialog); lmZoomDialog=dialog;
   try {dialog.showModal();close.focus();} catch {finish();return;}
-  if(files.webp){
-    const img=document.createElement('img'); img.alt='Illustration Label Moto : '+m.name;
-    img.hidden=true; content.append(img);
-    img.addEventListener('load',()=>{if(!disposed){status.hidden=true;img.hidden=false;}},{once:true,signal:events.signal});
-    img.addEventListener('error',fail,{once:true,signal:events.signal});
-    img.src=lmAnimationUrl(files.webp);
-  } else if(files.mp4){
-    // Forza : afficher la pose finale sans rejouer l'animation.
-    video=document.createElement('video'); video.muted=true;video.playsInline=true;video.preload='auto';
-    video.controls=false;video.loop=false;video.autoplay=false;video.hidden=true;
-    video.setAttribute('role','img');video.setAttribute('aria-label','Illustration Label Moto : '+m.name);content.append(video);
-    video.addEventListener('error',fail,{signal:events.signal});
-    video.addEventListener('loadedmetadata',()=>{if(disposed)return;try{if(!Number.isFinite(video.duration)||video.duration<=0){fail();return;}video.currentTime=Math.max(0,video.duration-0.025);}catch{fail();}},{signal:events.signal});
-    video.addEventListener('seeked',()=>{if(!disposed){status.hidden=true;video.hidden=false;}},{signal:events.signal});
-    video.src=lmAnimationUrl(files.mp4);video.load();
-  } else fail();
+  const replay=document.createElement('button');
+  replay.type='button'; replay.className='lm-media-replay'; replay.textContent='Revoir l’animation';
+  replay.hidden=!(files.webm||files.mp4);
+  dialog.append(replay);
+  const label='Illustration Label Moto : '+m.name;
+  let mediaEvents=null;
+  function clear(){
+    mediaEvents?.abort();mediaEvents=new AbortController();
+    if(video){video.pause();video.removeAttribute('src');video.load();video=null;}
+    content.querySelectorAll('img,video').forEach(el=>el.remove());
+    status.hidden=false;status.textContent='Chargement du visuel…';
+  }
+  function still(){
+    if(disposed)return;
+    clear();
+    if(files.webp){
+      const img=document.createElement('img');img.alt=label;img.hidden=true;content.append(img);
+      img.addEventListener('load',()=>{status.hidden=true;img.hidden=false;},{once:true,signal:mediaEvents.signal});
+      img.addEventListener('error',fail,{once:true,signal:mediaEvents.signal});
+      img.src=lmAnimationUrl(files.webp);
+    }else if(files.mp4){play(true);}else fail();
+  }
+  function play(finalFrame=false){
+    if(disposed)return;
+    const file=files.webm||files.mp4;
+    if(!file){still();return;}
+    clear();
+    const v=document.createElement('video');video=v;
+    v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';v.loop=false;v.controls=false;
+    v.setAttribute('aria-label',label);v.hidden=true;content.append(v);
+    const active=()=>!disposed&&video===v;
+    const listen=(type,fn)=>v.addEventListener(type,fn,{signal:mediaEvents.signal});
+    listen('error',()=>{if(active()){if(files.webp)still();else fail();}});
+    if(finalFrame){
+      listen('loadedmetadata',()=>{if(active()&&Number.isFinite(v.duration)&&v.duration>0){v.currentTime=Math.max(0,v.duration-.025);}else fail();});
+      listen('seeked',()=>{if(active()){status.hidden=true;v.hidden=false;}});
+      v.src=lmAnimationUrl(file);v.load();
+      return;
+    }
+    listen('loadeddata',()=>{if(active()){status.hidden=true;v.hidden=false;}});
+    // Preserve the real last frame, or use the existing final still where available.
+    listen('ended',()=>{if(active()&&files.webp)still();});
+    v.src=lmAnimationUrl(file);
+    try{v.play()?.catch(()=>{if(active())still();});}catch{if(active())still();}
+  }
+  replay.addEventListener('click',()=>play(),{signal:events.signal});
+  events.signal.addEventListener('abort',()=>mediaEvents?.abort(),{once:true});
+  if(lmReducedMotion.matches || !(files.webm||files.mp4))still();else play();
 }
 function lmRenderMedia(a,b) {
   if (!lmUseNewAnimations) return;
@@ -576,18 +625,49 @@ function lmV27OccasionText(m){
 }
 function lmV27OccasionCompare(a,b){return '<details class="compact-details"><summary>Autres prix observés en occasion</summary><p class="method-copy">Observations de novembre–décembre 2026, tous millésimes et kilométrages confondus. Prix demandés, non prix de vente. Des véhicules peuvent avoir été observés à plusieurs prix ; aucune cote, décote ni valeur de revente n’est déduite.</p>'+pair('Prix et kilométrages observés',lmV27OccasionText(a),lmV27OccasionText(b))+'</details>';}
 
+function lmSheetHref(m,anchor=''){
+ const link=scooterCrosslink(m.name,process.env.NODE_ENV==='development'?'preview':'public')?.href;
+ return link ? link.split('#')[0]+anchor : null;
+}
+function lmSheetAction(m,label,anchor=''){
+ const href=lmSheetHref(m,anchor);
+ return href? `<a class="lm-sheet-action" data-lm-sheet-link href="${esc14(href)}" aria-label="${esc14(label+' : '+m.name)}">${esc14(label)} →</a>`:'Fiche non disponible';
+}
+function lmMaintenanceAmount(m){
+ return lmV27BudgetEligible(m)&&maintenanceEvidence[m.name].display_in_comparison!==false ? m.maintenance : null;
+}
 function compare(){const [a,b]=current();for(const [id,m] of [['a',a],['b',b]]){const trigger=$('pick-'+id);trigger.firstElementChild.textContent=m.name;trigger.setAttribute('aria-label',(id==='a'?'Premier scooter : ':'Second scooter : ')+m.name+'. Modifier');}document.querySelectorAll('#tabs button').forEach((x,i)=>{x.classList.toggle('active',i===tab);x.setAttribute('aria-selected',String(i===tab))});lmRenderMedia(a,b);let rows=(lmUseNewAnimations?'':`<div class="grid lm-model-media">${lmPhoto(a)}${lmPhoto(b)}</div>`)+pair('Prix de référence',money(a.price),money(b.price));const p=(label,fn)=>{rows+=pair(label,fn(a),fn(b))};
-if (process.env.NODE_ENV === 'development') p('Fiche technique (contrôle local)',lmLocalSheetLink);
- else p('Fiche technique',m=>{const href=scooterCrosslink(m.name,'public')?.href;return href?`<a href="${esc14(href)}" class="underline">Voir la fiche technique →</a>`:'—';});
-if(tab===0){p('Puissance',m=>show(m.power));p('Poids déclaré',m=>show(m.weight));p('Hauteur de selle',m=>show(m.seat,' mm'));p('Réservoir',m=>show(m.tank,' L'));p('Consommation annoncée / relevée',m=>show(m.fuel,' L/100 km'));p('Autonomie théorique',m=>m.tank&&m.fuel?Math.round(m.tank/m.fuel*100)+' km':unknown);if([a,b].some(m=>['Piaggio Medley','Aprilia SR GT'].includes(m.name)))p('Millésime 2027',m=>['Piaggio Medley','Aprilia SR GT'].includes(m.name)?esc14(mediaPreparation20261130[m.name].scope)+' <a href="'+esc14(mediaPreparation20261130[m.name].source_page)+'" target="_blank" rel="noopener">Annonce constructeur</a>':'—')}
+if(tab===0){p('Puissance',m=>show(m.power));p('Poids déclaré',m=>show(m.weight));p('Hauteur de selle',m=>show(m.seat,' mm'));p('Réservoir',m=>show(m.tank,' L'));p('Consommation annoncée / relevée',m=>m.name==='Zontes 125 X'?'1,8 L/100 km (France annoncée) ; 2,6 L/100 km (Espagne homologuée)':show(m.fuel,' L/100 km'));p('Autonomie théorique',m=>m.tank&&m.fuel?Math.round(m.tank/m.fuel*100)+' km':unknown);if([a,b].some(m=>['Piaggio Medley','Aprilia SR GT'].includes(m.name)))p('Millésime 2027',m=>['Piaggio Medley','Aprilia SR GT'].includes(m.name)?esc14(mediaPreparation20261130[m.name].scope)+' <a href="'+esc14(mediaPreparation20261130[m.name].source_page)+'" target="_blank" rel="noopener">Annonce constructeur</a>':'—')}
 if(tab===1){p('Freinage',m=>show(m.abs));p('Antipatinage',m=>show(m.tcs));p('Coffre / rangement',m=>show(m.storage,' L'));p('Top case',m=>esc14(ep14(m).equipment.topcase));p('Instrumentation',m=>show(m.screen));p('Confort',m=>show(m.comfort));rows+=`<h3 class="ux-subtitle">Accessoires et montages</h3>${uxAccessoryCategories(a,b)}`;}
-if(tab===2){p('Rythme d’entretien',m=>(intervalsByModel[m.name]||unknown).replace('manuel FR','manuel français'));p('Courroie',m=>m.name==='QJMotor Fort N'||m.name==='QJMotor ATR'?'12 000 km (Espagne) ; programme français à préciser':(m.name==='Zontes 125 X'?'20 000 km':(cvt[m.name]||unknown)));p('Prochaine révision après 30 000 km',uxNext);rows+=`<details class="compact-details ux-detail"><summary>Détail des révisions</summary><div class="ux-access-grid">${uxMaintenance(a)}${uxMaintenance(b)}</div></details>`;}
+if(tab===2){
+ p('Rythme d’entretien',m=>(intervalsByModel[m.name]||unknown).replace('manuel FR','manuel français'));
+ p('Courroie',m=>m.name==='QJMotor Fort N'||m.name==='QJMotor ATR'?'12 000 km (Espagne) ; programme français à préciser':(m.name==='Zontes 125 X'?'20 000 km (manuel export) ; France à confirmer':(cvt[m.name]||unknown)));
+ p('Passages documentés jusqu’à 30 000 km',m=>{const visits=maintenanceEvidence[m.name].visits;if(!Array.isArray(visits)||!visits.length)return 'Non détaillés';const count=new Set(visits.filter(v=>Number.isFinite(v.km)&&v.km>0&&v.km<=30000).map(v=>v.km)).size;return count?count+' échéances relevées (programme à confirmer)':'Non détaillés';});
+ p('Budget entretien sur 30 000 km',m=>{const v=lmMaintenanceAmount(m);return v==null?'Non établi':money(v)+' (estimation)'+(m.range?' <small>'+money(m.range[0])+' – '+money(m.range[1])+'</small>':'');});
+ p('Coût d’entretien au km',m=>{const v=lmMaintenanceAmount(m);return v==null?'Non établi':(v/30000).toLocaleString('fr-FR',{maximumFractionDigits:3})+' €/km (estimé)';});
+ p('Prochaine révision après 30 000 km',uxNext);
+}
 if(tab===3){const r=m=>reliabilityEvidence20261130[m.name];p('Recul mécanique',m=>esc14(r(m).scope));p('Ce que l’on sait',m=>esc14(r(m).findings));p('À vérifier avant achat',m=>esc14(r(m).check));rows+=`<details class="compact-details ux-detail"><summary>Rappels et retours à kilométrage élevé</summary><div class="ux-access-grid">${[a,b].map(m=>{const v=r(m),f=repairabilityFollowup20261130[m.name];return `<div class="ux-maint-card"><b>${esc14(m.name)}</b><p>${esc14(v.limits)}</p><p>${esc14(v.recall.replace('Recherche ciblée : aucune campagne pertinente établie dans ce lot ; vérifier le VIN auprès du réseau.','Aucun rappel pertinent identifié dans les sources consultées ; vérifier le VIN.'))}</p>${f.retours.map(x=>`<p>${esc14(x.km+' km · '+x.texte)}</p>`).join('')||'<p>Pas de témoignage supplémentaire suffisamment documenté.</p>'}${uxSources([...v.sources.map(x=>x.url),...f.retours.map(x=>x.source)])}</div>`}).join('')}</div></details><p class="method-copy">Un témoignage ne mesure pas la fréquence des pannes. Les contrôles conseillés ne signifient pas que tous les scooters présentent le même défaut.</p>`;}
-if(tab===4){rows+=lmV27PartsCompare(a,b);p('Courroie (pièce seule)',m=>uxPrice(m,'courroie'));p('Filtre à air',m=>uxPrice(m,'filtre_air'));p('Bougie',m=>uxPrice(m,'bougie'));p('Frein avant',m=>uxPrice(m,'frein_av'));p('Batterie',m=>uxPrice(m,'batterie'));rows+=`<h3 class="ux-subtitle">Références disponibles</h3><div class="ux-access-grid">${uxPartCards(a)}${uxPartCards(b)}</div>`;}
-if(tab===5){const w=m=>warrantyDetails[brand(m)];p('Garantie commerciale annoncée',m=>w(m).duration);p('Kilométrage',m=>w(m).kilometres);p('Couverture',m=>w(m).coverage);p('Entretien / justificatifs',m=>w(m).maintenance);p('Revente / transfert',m=>w(m).transfer);p('Usage professionnel',m=>w(m).professional_use);p('Validité / offre 2027',m=>w(m).validity)}
+if(tab===4){
+ p('Références d’origine relevées',m=>{const count=uxRefCount(m,Object.keys(ep14(m).consumables));return count?count+' références OEM (relevé non exhaustif)':'Non documentées';});
+ p('Disponibilité des pièces',m=>{const r=repairabilityFollowup20261130[m.name];return r?.catalogues?.length?'Catalogue de pièces repéré ; stock et délais à vérifier.':'Disponibilité et délais à vérifier auprès du réseau.';});
+}
+if(tab===5){const w=m=>warrantyDetails[brand(m)];
+ p('Garantie commerciale annoncée',m=>esc14(w(m).duration));
+ p('Kilométrage',m=>esc14(w(m).kilometres));
+ p('Couverture',m=>esc14(w(m).coverage));
+ p('Conditions principales d’entretien',m=>esc14(w(m).maintenance));
+ p('Revente / transfert',m=>esc14(w(m).transfer));
+ p('Usage professionnel',m=>esc14(w(m).professional_use));
+ p('Validité pour 2027',m=>esc14(w(m).validity));
+}
 if(tab===6){rows+='<div id="liveBudget"></div>'+lmV27OccasionCompare(a,b)+`<details class="compact-details resale-details"><summary>Relevés de revente et méthode</summary><p class="method-copy">France · relevés de novembre 2026 · millésimes 2023–2024 · 25 000 à 35 000 km. Prix affichés dans les annonces, pas prix de vente constatés. Les finitions identifiées sont séparées. Moins de dix annonces comparables par modèle : pas de cote ni de décote calculée.</p>${pair('Annonces retenues',resaleEvidence(a),resaleEvidence(b))}</details>`;if(trimRecords[a.name]||trimRecords[b.name])rows+=`<details class="compact-details trim-details"><summary>Autres finitions : surcoût et équipements</summary>${pair('Écarts par rapport au standard',trimDetails(a),trimDetails(b))}<p class="method-copy">Le comparateur principal reste en finition standard. Les écarts de revente et le coût net supplémentaire ne seront calculés que sur des relevés comparables.</p></details>`;}
 if(tab===0){const v=m=>editorialVerdicts20261130[m.name];rows+=`<details class="compact-details"><summary>Avis Label Moto : pour quel usage ?</summary>${pair('Usage privilégié',...[a,b].map(m=>esc14(v(m).usage)))}${pair('Pourquoi le choisir',...[a,b].map(m=>esc14(v(m).avis)))}${pair('Ce qu’il faut vérifier',...[a,b].map(m=>esc14(v(m).reserve)))}${pair('Sources des avis',...[a,b].map(m=>v(m).sources.map(x=>`<a href="${esc14(x.url)}" target="_blank" rel="noopener noreferrer">${esc14(x.label)}</a>`).join(' · ')))}<p class="method-copy">Les témoignages individuels ne permettent pas de mesurer un taux de panne. Prix et entretien indicatifs selon le millésime.</p></details>`;}
-rows+=`<details class="compact-details ux-detail"><summary>${tab===4?'Sources et compatibilité des pièces':'Sources et précisions'}</summary><div class="ux-access-grid">${[a,b].map(m=>`<div class="ux-maint-card"><b>${esc14(m.name)}</b><p>${condition(m)||m.maintenance==null?'Certaines données restent estimatives ou à confirmer pour le millésime français.':'Les données correspondent aux générations documentées.'}</p>${tab===2&&m.name==='Zontes 125 X'?'<p>Courroie : intervalle issu du manuel 125/150T-X, à confirmer pour la version française.</p>':''}${uxManufacturerSourcesV20J([m.source,...(modelSources[m.name]||[]),...(tab===2?maintenanceEvidence[m.name].sources:[])])}</div>`).join('')}</div></details>`;$('compareRows').innerHTML=rows;$('budgetPanel').hidden=tab!==6;const docSlot=$('uxBudgetDocs');docSlot.replaceChildren();docSlot.hidden=tab!==6;if(tab===6){const group=document.createElement('details');group.className='compact-details ux-budget-docs';group.innerHTML='<summary>Comprendre les chiffres : revente, finitions et sources</summary>';for(const d of $('compareRows').querySelectorAll(':scope > .resale-details, :scope > .trim-details, :scope > .ux-detail'))group.append(d);docSlot.append(group)}renderGuide();if(tab===6){loadPersonal();simulate()}}
+if(tab===2){p('Calendrier complet et tarifs',m=>lmSheetAction(m,'Voir les révisions','#revisions'));}
+else if(tab===4){p('Pièces, références et offres',m=>lmSheetAction(m,'Voir les consommables','#consommables'));}
+else if(tab===5){p('Conditions et exclusions détaillées',m=>lmSheetAction(m,'Voir la garantie','#garantie'));}
+else{p('Fiche technique',m=>lmSheetAction(m,tab===0?'Voir la fiche technique':'Voir la fiche complète'));}
+rows+=`<details class="compact-details ux-detail"><summary>${tab===4?'Sources et compatibilité des pièces':'Sources et précisions'}</summary><div class="ux-access-grid">${[a,b].map(m=>`<div class="ux-maint-card"><b>${esc14(m.name)}</b><p>${condition(m)||m.maintenance==null?'Certaines données restent estimatives ou à confirmer pour le millésime français.':'Les données correspondent aux générations documentées.'}</p>${tab===2&&m.name==='Zontes 125 X'?'<p>Courroie : intervalle issu du manuel 125/150T-X, à confirmer pour la version française.</p>':''}${uxManufacturerSourcesV20J([m.source,...(modelSources[m.name]||[]),...(tab===2?maintenanceEvidence[m.name].sources:[]),...(tab===5?(warrantyDetails[brand(m)]?.sources||[]):[])])}</div>`).join('')}</div></details>`;$('compareRows').innerHTML=rows;$('budgetPanel').hidden=tab!==6;const docSlot=$('uxBudgetDocs');docSlot.replaceChildren();docSlot.hidden=tab!==6;if(tab===6){const group=document.createElement('details');group.className='compact-details ux-budget-docs';group.innerHTML='<summary>Comprendre les chiffres : revente, finitions et sources</summary>';for(const d of $('compareRows').querySelectorAll(':scope > .resale-details, :scope > .trim-details, :scope > .ux-detail'))group.append(d);docSlot.append(group)}renderGuide();if(tab===6){loadPersonal();simulate()}}
 function loadPersonal(){const [a,b]=current();for(const [id,m,k] of [['ia',a,'insurance'],['ib',b,'insurance']])$(id).value=field(m,k);$('fuelPrice').value=fuel}
 
 // V10 — no invented prices or resale percentages. Each entry is a distinct eligible listing.
@@ -792,7 +872,7 @@ function reveal(id,scroll=true){const el=$(id);if(!el)return;const index=byTab.i
 $('toc').addEventListener('click',e=>{const link=e.target.closest('a');if(!link)return;e.preventDefault();const id=link.hash.slice(1);reveal(id);if(location.hash!==link.hash)history.pushState(history.state,'',link.hash)});
 for(const section of related){section.querySelector(':scope > summary').addEventListener('click',e=>{if(section.parentElement===contextSlot)return;e.preventDefault();reveal(section.id)})}
 document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>activateTab(+b.dataset.jump));
-onWindow('popstate',()=>{if(location.hash)reveal(location.hash.slice(1))});
+onWindow('popstate',e=>{if(e.state?.[lmStateKey]||lmReturningFromSheet)return;if(location.hash)reveal(location.hash.slice(1))});
 $('tryExample').addEventListener('click',()=>{$('a').value=models.findIndex(m=>m.name==='Honda PCX');$('b').value=models.findIndex(m=>m.name==='Yamaha NMAX');activateTab(2)});
 for(const section of [...related,...extras]){
  const content=section.querySelector(':scope > .body, :scope > .context-extra-body');
@@ -823,12 +903,71 @@ if (matchMedia('(max-width: 1023px)').matches) {
 } else {
   syncContext();
 }
-if(location.hash)reveal(location.hash.slice(1));
+if(location.hash&&!lmReturnState)reveal(location.hash.slice(1));
 
 onRoot('click',e=>{const b=e.target.closest('[data-rail]');if(b){const rail=b.closest('.ux-slider')?.querySelector('.ux-rail');if(rail)rail.scrollBy({left:Number(b.dataset.rail)*Math.max(200,rail.clientWidth*.85),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}});
 function uxMark(){let visible=[...document.querySelectorAll('.section')].filter(el=>!el.hidden&&el.getClientRects().length&&el.getBoundingClientRect().top<=150&&el.getBoundingClientRect().bottom>150);let active=visible.at(-1);if(active?.id==='rubrique-03'&&Number(guideNumbers[tab])>3)active=$(byTab[tab]);document.querySelectorAll('#toc a').forEach(a=>{if(active&&a.hash==='#'+active.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}let uxFrame=0;onWindow('scroll',()=>{cancelAnimationFrame(uxFrame);uxFrame=requestAnimationFrame(uxMark)},{passive:true});onRoot('toggle',()=>requestAnimationFrame(uxMark),true);uxMark();
 
-function uxResponsiveRec(){if(matchMedia('(max-width: 640px)').matches){document.querySelectorAll('.ux-use-block,.ux-rec-extra').forEach(d=>d.open=false)}}uxResponsiveRec();onRoot('click',e=>{const a=e.target.closest('[data-rec-link]');if(!a)return;e.preventDefault();const d=$(a.dataset.recLink);if(!d)return;d.closest('.ux-use-block').open=true;d.open=true;requestAnimationFrame(()=>d.scrollIntoView({block:'nearest',inline:'center',behavior:'instant'}))});
+function uxResponsiveRec(){if(matchMedia('(max-width: 640px)').matches){document.querySelectorAll('.ux-use-block,.ux-rec-extra').forEach(d=>d.open=false)}}uxResponsiveRec();
+// Replace misleading in-article links with direct sheet links; keep the specific recommendation.
+for(const rec of root.querySelectorAll('.ux-rec')){
+ const name=rec.querySelector(':scope > summary > b')?.textContent?.trim();
+ const model=models.find(m=>m.name===name);
+ const body=rec.querySelector(':scope > .ux-rec-body');
+ if(!model||!body)continue;
+ body.querySelectorAll('.ux-rec-reference').forEach(el=>el.remove());
+ const verdict=editorialVerdicts20261130[model.name];
+ const info=document.createElement('div');info.className='lm-rec-points';
+ info.innerHTML=`<p><b>Atouts</b> : ${esc14(verdict.usage)}.</p><p><b>À vérifier</b> : ${esc14(verdict.reserve)}</p>`;
+ body.append(info);
+ const href=lmSheetHref(model);
+ if(href){const action=document.createElement('p');action.className='ux-rec-reference';action.innerHTML=lmSheetAction(model,'Voir la fiche technique complète');body.append(action);}
+}
+let lmReturningFromSheet=!!lmReturnState;
+let lmDeparture=null;
+function lmCaptureState(link){
+ const details=[...root.querySelectorAll('details')];
+ const rails=[...root.querySelectorAll('.ux-rail')];
+ const links=[...root.querySelectorAll('a[data-lm-sheet-link]')];
+ const data={path:location.pathname,a:current()[0].name,b:current()[1].name,tab,fuel,
+  context:$(byTab[tab]).parentElement===contextSlot,open:details.map(d=>d.open),
+  rails:rails.map(r=>r.scrollLeft),y:nativeWindow.scrollY,
+  link:links.indexOf(link),offset:link.getBoundingClientRect().top};
+ lmDeparture=data;
+ try{history.replaceState({...history.state,[lmStateKey]:data},'');}catch{}
+ try{sessionStorage.setItem(lmStateKey,JSON.stringify(data));}catch{}
+}
+onRoot('click',e=>{
+ const link=e.target.closest('a[data-lm-sheet-link]');
+ if(!link||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ lmCaptureState(link);
+},true);
+function lmRestoreState(data){
+ if(!data)return;
+ cancelAnimationFrame(returnFrame);
+ if(data.context){comparatorSection.open=true;syncContext();}else{comparatorSection.open=false;restoreClosedComparator();}
+ const details=[...root.querySelectorAll('details')];
+ if(Array.isArray(data.open)&&details.length===data.open.length)details.forEach((d,i)=>d.open=!!data.open[i]);
+ updateContextToggle();
+ const restoreScroll=()=>{
+   const rails=[...root.querySelectorAll('.ux-rail')];
+   if(Array.isArray(data.rails))rails.forEach((r,i)=>{if(Number.isFinite(data.rails[i]))r.scrollLeft=data.rails[i]});
+   const link=root.querySelectorAll('a[data-lm-sheet-link]')[data.link];
+   const top=link?.getClientRects().length&&Number.isFinite(data.offset)?nativeWindow.scrollY+link.getBoundingClientRect().top-data.offset:data.y;
+   if(Number.isFinite(top))nativeWindow.scrollTo({top:Math.max(0,top),behavior:'instant'});
+ };
+ // Layout first, then anchor correction, after the browser's own history restoration.
+ let settled=false;
+ const pending=setTimeout(()=>{if(!settled)restoreScroll();settled=true;},120);
+ const stop=()=>{settled=true;clearTimeout(pending);};
+ onRoot('pointerdown',stop,{once:true,capture:true});
+ onWindow('wheel',stop,{once:true,passive:true});
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!settled)restoreScroll();}));
+}
+lmRestoreState(lmReturnState);
+if(lmReturnState)setTimeout(()=>{lmReturningFromSheet=false;},400);
+onWindow('pageshow',e=>{if(e.persisted&&lmDeparture){lmReturningFromSheet=true;lmRestoreState(lmDeparture);setTimeout(()=>{lmReturningFromSheet=false;},400);}});
+
 
   } catch (error) { cleanup(); throw error; }
   return cleanup;
