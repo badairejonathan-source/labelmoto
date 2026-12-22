@@ -12,12 +12,25 @@ export default function LocationPrompt({ onLocate }: LocationPromptProps) {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const consent = localStorage.getItem('label-moto-consent');
-    // Show prompt if user hasn't explicitly clicked localise or given consent
-    if (consent !== 'accepted') {
-      const timer = setTimeout(() => setShow(true), 3500);
-      return () => clearTimeout(timer);
+    // La mesure d'audience ne doit pas determiner l'aide a la localisation.
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const schedule = () => {
+      if (!cancelled) timer = setTimeout(() => setShow(true), 3500);
+    };
+    if (navigator.permissions?.query) {
+      navigator.permissions.query({ name: 'geolocation' })
+        .then(permission => {
+          if (!cancelled && permission.state === 'prompt') schedule();
+        })
+        .catch(schedule);
+    } else {
+      schedule();
     }
+    return () => {
+      cancelled = true;
+      if (timer !== undefined) clearTimeout(timer);
+    };
   }, []);
 
   if (!show) return null;

@@ -13128,146 +13128,210 @@ export const SCOOTER_NEW_DRAFTS: Record<string, ScooterNewDraft> = {
       "service_schedule_v2": [
         {
           "km": 1000,
-          "title": "Passage simulé du dossier précédent",
-          "price_estimate": "110 € (simulation)",
+          "title": "Révision estimée selon le carnet espagnol",
+          "price_estimate": "110 €",
           "price_type": "estimate",
           "operations": [
             {
-              "label": "Passage simulé du dossier précédent",
+              "label": "Vidange moteur",
+              "source_type": "to_confirm"
+            },
+            {
+              "label": "Vidange de transmission",
+              "source_type": "to_confirm"
+            },
+            {
+              "label": "Contrôles de rodage",
               "source_type": "to_confirm"
             }
           ],
-          "note": "Scénario historique ; ne constitue pas le carnet officiel du millésime cible."
+          "note": "Échéance issue du carnet espagnol. Vérifie le programme de la version française avant de planifier la révision."
         },
         {
           "km": 3000,
-          "title": "Passage simulé du dossier précédent",
-          "price_estimate": "75 € (simulation)",
+          "title": "Révision estimée selon le carnet espagnol",
+          "price_estimate": "75 €",
           "price_type": "estimate",
           "operations": [
             {
-              "label": "Passage simulé du dossier précédent",
+              "label": "Vidange moteur",
               "source_type": "to_confirm"
             }
           ],
-          "note": "Scénario historique ; ne constitue pas le carnet officiel du millésime cible."
+          "note": "Échéance issue du carnet espagnol. Vérifie le programme de la version française avant de planifier la révision."
         },
         {
           "km": 6000,
-          "title": "Passage simulé du dossier précédent",
-          "price_estimate": "150 € (simulation)",
+          "title": "Révision estimée selon le carnet espagnol",
+          "price_estimate": "150 €",
           "price_type": "estimate",
           "operations": [
             {
-              "label": "Passage simulé du dossier précédent",
+              "label": "Vidange moteur",
+              "source_type": "to_confirm"
+            },
+            {
+              "label": "Vidange de transmission",
+              "source_type": "to_confirm"
+            },
+            {
+              "label": "Contrôle du jeu aux soupapes",
               "source_type": "to_confirm"
             }
           ],
-          "note": "Scénario historique ; ne constitue pas le carnet officiel du millésime cible."
+          "note": "Échéance issue du carnet espagnol. Vérifie le programme de la version française avant de planifier la révision."
         },
         {
           "km": 9000,
-          "title": "Passage simulé du dossier précédent",
-          "price_estimate": "75 € (simulation)",
+          "title": "Révision estimée selon le carnet espagnol",
+          "price_estimate": "75 €",
           "price_type": "estimate",
           "operations": [
             {
-              "label": "Passage simulé du dossier précédent",
+              "label": "Vidange moteur",
               "source_type": "to_confirm"
             }
           ],
-          "note": "Scénario historique ; ne constitue pas le carnet officiel du millésime cible."
+          "note": "Échéance issue du carnet espagnol. Vérifie le programme de la version française avant de planifier la révision."
         },
         {
           "km": 12000,
-          "title": "Passage simulé du dossier précédent",
-          "price_estimate": "300 € (simulation)",
+          "title": "Révision estimée selon le carnet espagnol",
+          "price_estimate": "300 €",
           "price_type": "estimate",
           "operations": [
             {
-              "label": "Passage simulé du dossier précédent",
+              "label": "Vidange moteur",
+              "source_type": "to_confirm"
+            },
+            {
+              "label": "Vidange de transmission",
+              "source_type": "to_confirm"
+            },
+            {
+              "label": "Contrôle du jeu aux soupapes",
+              "source_type": "to_confirm"
+            },
+            {
+              "label": "Remplacement de la courroie, des galets et des guides selon le carnet espagnol",
               "source_type": "to_confirm"
             }
           ],
-          "note": "Scénario historique ; ne constitue pas le carnet officiel du millésime cible."
+          "note": "Échéance issue du carnet espagnol. Vérifie le programme de la version française avant de planifier la révision."
         },
         {
           "km": 15000,
-          "title": "Passage simulé du dossier précédent",
-          "price_estimate": "75 € (simulation)",
+          "title": "Révision estimée selon le carnet espagnol",
+          "price_estimate": "75 €",
           "price_type": "estimate",
           "operations": [
             {
-              "label": "Passage simulé du dossier précédent",
+              "label": "Vidange moteur",
               "source_type": "to_confirm"
             }
           ],
-          "note": "Scénario historique ; ne constitue pas le carnet officiel du millésime cible."
+          "note": "Échéance issue du carnet espagnol. Vérifie le programme de la version française avant de planifier la révision."
         },
         {
           "km": 18000,
-          "title": "Passage simulé du dossier précédent",
-          "price_estimate": "150 € (simulation)",
+          "title": "Révision estimée selon le carnet espagnol",
+          "price_estimate": "150 €",
           "price_type": "estimate",
           "operations": [
             {
-              "label": "Passage simulé du dossier précédent",
+              "label": "Vidange moteur",
+              "source_type": "to_confirm"
+            },
+            {
+              "label": "Vidange de transmission",
+              "source_type": "to_confirm"
+            },
+            {
+              "label": "Contrôle du jeu aux soupapes",
               "source_type": "to_confirm"
             }
           ],
-          "note": "Scénario historique ; ne constitue pas le carnet officiel du millésime cible."
+          "note": "Échéance issue du carnet espagnol. Vérifie le programme de la version française avant de planifier la révision."
         },
         {
           "km": 21000,
-          "title": "Passage simulé du dossier précédent",
-          "price_estimate": "75 € (simulation)",
+          "title": "Révision estimée selon le carnet espagnol",
+          "price_estimate": "75 €",
           "price_type": "estimate",
           "operations": [
             {
-              "label": "Passage simulé du dossier précédent",
+              "label": "Vidange moteur",
               "source_type": "to_confirm"
             }
           ],
-          "note": "Scénario historique ; ne constitue pas le carnet officiel du millésime cible."
+          "note": "Échéance issue du carnet espagnol. Vérifie le programme de la version française avant de planifier la révision."
         },
         {
           "km": 24000,
-          "title": "Passage simulé du dossier précédent",
-          "price_estimate": "340 € (simulation)",
+          "title": "Révision estimée selon le carnet espagnol",
+          "price_estimate": "340 €",
           "price_type": "estimate",
           "operations": [
             {
-              "label": "Passage simulé du dossier précédent",
+              "label": "Vidange moteur",
+              "source_type": "to_confirm"
+            },
+            {
+              "label": "Vidange de transmission",
+              "source_type": "to_confirm"
+            },
+            {
+              "label": "Contrôle du jeu aux soupapes",
+              "source_type": "to_confirm"
+            },
+            {
+              "label": "Remplacement de la courroie, des galets et des guides selon le carnet espagnol",
+              "source_type": "to_confirm"
+            },
+            {
+              "label": "Remplacement de la demi-poulie mobile et du canon selon le carnet espagnol",
+              "source_type": "to_confirm"
+            },
+            {
+              "label": "Liquides de frein et de refroidissement selon la première échéance, 24 000 km ou deux ans",
               "source_type": "to_confirm"
             }
           ],
-          "note": "Scénario historique ; ne constitue pas le carnet officiel du millésime cible."
+          "note": "Échéance issue du carnet espagnol. Vérifie le programme de la version française avant de planifier la révision. La demi-poulie et son canon ne sont pas compris dans le chiffrage actuel."
         },
         {
           "km": 27000,
-          "title": "Passage simulé du dossier précédent",
-          "price_estimate": "75 € (simulation)",
+          "title": "Révision estimée selon le carnet espagnol",
+          "price_estimate": "75 €",
           "price_type": "estimate",
           "operations": [
             {
-              "label": "Passage simulé du dossier précédent",
+              "label": "Vidange moteur",
               "source_type": "to_confirm"
             }
           ],
-          "note": "Scénario historique ; ne constitue pas le carnet officiel du millésime cible."
+          "note": "Échéance issue du carnet espagnol. Vérifie le programme de la version française avant de planifier la révision."
         },
         {
           "km": 30000,
-          "title": "Passage simulé du dossier précédent",
-          "price_estimate": "150 € (simulation)",
+          "title": "Révision estimée selon le carnet espagnol",
+          "price_estimate": "150 €",
           "price_type": "estimate",
           "operations": [
             {
-              "label": "Passage simulé du dossier précédent",
+              "label": "Vidange moteur",
+              "source_type": "to_confirm"
+            },
+            {
+              "label": "Vidange de transmission",
+              "source_type": "to_confirm"
+            },
+            {
+              "label": "Contrôle du jeu aux soupapes",
               "source_type": "to_confirm"
             }
           ],
-          "note": "Scénario historique ; ne constitue pas le carnet officiel du millésime cible."
+          "note": "Échéance issue du carnet espagnol. Vérifie le programme de la version française avant de planifier la révision."
         }
       ],
       "maintenance_details": [
@@ -13607,22 +13671,22 @@ export const SCOOTER_NEW_DRAFTS: Record<string, ScooterNewDraft> = {
       "budget": {
         "summary": {
           "horizon_km": 30000,
-          "total_cost": "≈ 1 575 € (scénario)",
+          "total_cost": "Environ 1 575 €",
           "cost_per_km": "0,053 €/km",
-          "interval_rule": "11 passages documentaires jusqu’à 30 000 km. Hors opérations non chiffrées ; carnet et devis à confirmer.",
-          "note": "Scénario ES : 1 575 € à 30 000 km ; demi-poulie à 24 000 km non chiffrée ; France 2027 à confirmer. · Demi-poulie et canon 24000 non chiffrés ; vérifier inclusion dans forfait. · Somme documentaire non validée ; périmètre du carnet et devis à contrôler. V14 : les montants historiques ne constituent pas un devis français ni un calendrier constructeur validé pour le millésime cible."
+          "interval_rule": "11 révisions estimées sur 30 000 km selon le programme espagnol. Le carnet français de la version Euro 5+ reste à confirmer.",
+          "note": "La demi-poulie du variateur et son canon ne sont pas chiffrés. Demande leur prix dans le devis des 24 000 km. Le total reste indicatif."
         },
-        "note": "Scénarios documentaires, non validés pour publication.",
+        "note": "Ces montants ne remplacent pas un devis pour ton scooter.",
         "cards": [
           {
-            "label": "Somme des passages documentaires",
+            "label": "Budget estimé à 30 000 km",
             "value": "1 575 €",
-            "note": "Contrôle arithmétique uniquement ; ni devis ni calendrier constructeur validé."
+            "note": "Certaines pièces de transmission restent à chiffrer."
           },
           {
-            "label": "Échéance suivante documentaire (hors total 30 000 km)",
-            "value": "33 000 km · 75 €",
-            "note": "Passage supplémentaire ; hypothèse non validée. Cumul indicatif à 33 000 km : 1 650 €, présenté séparément."
+            "label": "Révision suivante, hors budget des 30 000 km",
+            "value": "33 000 km : 75 €",
+            "note": "Le budget atteindrait environ 1 650 € à cette échéance."
           }
         ]
       },
@@ -13640,7 +13704,7 @@ export const SCOOTER_NEW_DRAFTS: Record<string, ScooterNewDraft> = {
         "strengths": [],
         "weaknesses": []
       },
-      "conclusion": "Deux propriétaires turcs rapportent des remplacements répétés de vilebrequin entre 25 000 et 41 000 km. Ces récits non représentatifs justifient de demander les factures en occasion, pas de conclure à un défaut systématique en France. Le budget d’environ 1 575 € repose sur le programme espagnol.",
+      "conclusion": "En occasion, demande les factures des révisions importantes, en particulier celles de transmission. Deux propriétaires à l’étranger ont signalé des réparations du vilebrequin à un kilométrage élevé. Ces retours isolés ne permettent pas de conclure à un défaut généralisé.",
       "longevity_tips": [
         "Respecte les vidanges et les contrôles du carnet de ton millésime, même si tu roules peu.",
         "Contrôle la pression des pneus à froid et fais vérifier rapidement tout bruit inhabituel de transmission.",
@@ -14107,7 +14171,7 @@ export const SCOOTER_NEW_DRAFTS: Record<string, ScooterNewDraft> = {
         "name": "Yamaha NMAX",
         "reason": "Pour comparer la maniabilité et le freinage de deux urbains avec ABS selon version."
       },
-      "advice": "Deux propriétaires turcs rapportent des remplacements répétés de vilebrequin entre 25 000 et 41 000 km. Ces récits non représentatifs justifient de demander les factures en occasion, pas de conclure à un défaut systématique en France. Le budget d’environ 1 575 € repose sur le programme espagnol."
+      "advice": "En occasion, demande les factures des révisions importantes, en particulier celles de transmission. Deux propriétaires à l’étranger ont signalé des réparations du vilebrequin à un kilométrage élevé. Ces retours isolés ne permettent pas de conclure à un défaut généralisé."
     },
     "nextService": {
       "km": 33000,
@@ -21492,11 +21556,11 @@ export const SCOOTER_NEW_DRAFTS: Record<string, ScooterNewDraft> = {
       },
       "warranty": {
         "duration": "3 ans pièces",
-        "coverage": "Fiche 125 X : 2 ans main-d’œuvre ; mentions générales : 1 an seulement. Contradiction à lever par écrit. · Non confirmé · Fiche 125 X actuelle ; certificat 2027 à vérifier.",
-        "maintenance_requirement": "Maintenance consignée ; demande de garantie via concessionnaire Zontes France.",
-        "claim_requirement": "Non confirmé. · Non confirmé. · Conditions particulières et exclusions à vérifier ; ne pas promettre deux ans de main-d’œuvre sans réserve.",
+        "coverage": "Zontes annonce deux ans de main-d’œuvre pour le 125 X, mais ses conditions générales indiquent un an. Fais préciser la durée dans ton contrat avant l’achat.",
+        "maintenance_requirement": "Respecte le carnet d’entretien et conserve les factures.",
+        "claim_requirement": "En cas de panne couverte, contacte un concessionnaire Zontes. Fais préciser les exclusions avant l’achat.",
         "market": "Marché documenté — à confirmer",
-        "source_label": "Sources officielles contradictoires"
+        "source_label": "Fiche du 125 X et conditions générales Zontes France"
       },
       "verdict": {
         "title": "Budget de 3 000 € et équipement",

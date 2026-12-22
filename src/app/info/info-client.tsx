@@ -9,7 +9,7 @@ import UserMenu from '@/components/app/user-menu';
 import EntretienRoadBackdrop from '@/components/app/entretien-road-backdrop';
 import { LabelMotoRoadHeaderEntry } from '@/components/app/labelmoto-road-finishes';
 import { Loader2, Map, FileText, ChevronRight, Home, Sparkles } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useGuideArticles } from '@/components/app/use-guide-articles';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -103,7 +103,7 @@ const ArticleCard = ({ article, priority = false, eager = false, compact = false
         const title = (article.title || '').toLowerCase();
 
         if (id === 'entretien-moto-10-verifications') {
-            return '/images/entretien-moto-guide/controle-1082d06954213ab5.webp';
+            return '/images/entretien-moto-guide/controle-1082d06954213ab5-desktop-square.webp';
         }
 
         if (id === 'meilleur-scooter-125-comparatif') return "/images/comparatif-scooters-125-2027.webp";
@@ -141,6 +141,7 @@ const ArticleCard = ({ article, priority = false, eager = false, compact = false
                     <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden bg-muted">
                         <Image
                             src={imageUrl.replace(/^https?:\/\/(?:www\.)?labelmoto\.fr(?=\/)/, '')}
+                            unoptimized={article.id === 'entretien-moto-10-verifications'}
                             alt={title}
                             fill
                             className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -170,6 +171,7 @@ const ArticleCard = ({ article, priority = false, eager = false, compact = false
                 <div className="relative aspect-video rounded-2xl overflow-hidden order-first md:order-last border-2 border-white shadow-lg bg-muted">
                     <Image 
                         src={imageUrl.replace(/^https?:\/\/(?:www\.)?labelmoto\.fr(?=\/)/, '')}
+                        unoptimized={article.id === 'entretien-moto-10-verifications'}
                         alt={title} 
                         fill 
                         className="object-cover transition-transform duration-700 group-hover:scale-110" 
@@ -532,13 +534,13 @@ function InfoPageComponent() {
                             <div className="md:sticky md:top-28 space-y-6">
                                 <Card className="overflow-hidden shadow-2xl border-none bg-card/50 backdrop-blur-md rounded-3xl ring-1 ring-white/20">
                                     <CardHeader className="p-6 bg-brand text-brand-foreground">
-                                        <CardTitle className="flex items-center gap-3 text-xl font-semibold tracking-[-0.02em]"><Map className="h-6 w-6"/>Trouver un pro</CardTitle>
+                                        <div role="heading" aria-level={2} className="flex min-w-0 items-center gap-3 text-xl font-semibold leading-snug text-brand-foreground" style={{textShadow:"none",WebkitTextStroke:"0px",filter:"none"}}><Map className="h-6 w-6 shrink-0" aria-hidden="true"/><span className="min-w-0 break-words">Trouve un pro près de chez toi</span></div>
                                     </CardHeader>
                                     <CardContent className="p-6">
                                         <Link href="/map" className="block group rounded-2xl overflow-hidden border-4 border-white shadow-xl bg-muted">
                                             <Image src="/images/apercucartezoom.webp" alt="Aperçu de la carte" width={400} height={300} className="object-cover w-full h-48 transition-transform duration-700 group-hover:scale-110" />
                                         </Link>
-                                        <p className="text-muted-foreground text-sm mt-6 font-medium leading-relaxed">Trouvez les meilleures concessions et ateliers moto en France sur notre carte interactive.</p>
+                                        <p className="text-muted-foreground text-sm mt-6 font-medium leading-relaxed">Besoin d’une révision ou d’une réparation ? Retrouve les concessions et ateliers moto près de chez toi sur notre carte.</p>
                                     </CardContent>
                                     <CardFooter className="px-6 pb-8">
                                         <Button asChild className="w-full bg-brand hover:bg-brand/90 text-brand-foreground font-semibold text-xs py-6 rounded-full shadow-lg transition-all hover:scale-[1.02] active:scale-95">

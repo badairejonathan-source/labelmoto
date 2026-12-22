@@ -8,6 +8,7 @@ import { Facebook, Instagram, Youtube, Shield } from 'lucide-react';
 import LabelMotoLogo from './logo';
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import { ANALYTICS_PREFERENCES_EVENT } from '@/lib/analytics';
 import { LabelMotoRoadFooterFinish } from './labelmoto-road-finishes';
 
 const VILLES_FOOTER = [
@@ -51,6 +52,7 @@ const Footer = () => {
     setCurrentYear(new Date().getFullYear());
   }, []);
 
+  // Les preferences sont integrees aux panneaux de la carte.
   if (pathname === '/map') return null;
 
   const proRegisterLink = "/pro/register";
@@ -945,6 +947,15 @@ const Footer = () => {
             >
               Confidentialité &amp; Cookies
             </Link>
+
+            <button
+              type="button"
+              id="labelmoto-cookie-preferences"
+              onClick={() => window.dispatchEvent(new Event(ANALYTICS_PREFERENCES_EVENT))}
+              className="text-muted-foreground transition-colors hover:text-brand"
+            >
+              Gérer mes cookies
+            </button>
 
             <Link
               href="/legal"

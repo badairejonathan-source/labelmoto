@@ -195,7 +195,7 @@ export default function EntretienCatalog({ brandsData }: EntretienCatalogProps) 
             {isExpanded && (
               <div className="p-6 pt-0 animate-in fade-in slide-in-from-top-2 duration-300">
                 {isMixed && (
-                  <div className="mx-auto mb-4 mt-4 grid w-full max-w-[320px] grid-cols-2 gap-1 rounded-xl bg-[#ededed] p-1" role="group" aria-label={`Type de v├⌐hicule ${brand.name}`}>
+                  <div className="mx-auto mb-4 mt-4 grid w-full max-w-[320px] grid-cols-2 gap-1 rounded-xl bg-[#ededed] p-1" role="group" aria-label={`Type de véhicule ${brand.name}`}>
                     {(['moto', 'scooter'] as const).map(type => (
                       <button
                         type="button"

@@ -4,6 +4,7 @@ import { DEPARTMENTS } from '@/app/lib/departments';
 import MapSidebarRoads from '@/components/app/map-sidebar-roads';
 import { LabelMotoRoadHeaderEntry } from '@/components/app/labelmoto-road-finishes';
 import MapDesktopSerpentine from '@/components/app/map-desktop-serpentine';
+import { ANALYTICS_PREFERENCES_EVENT } from '@/lib/analytics';
 import React, { useState, useEffect, useMemo, Suspense, useRef, useCallback } from 'react';
 import dynamic from 'next/dynamic';
 import { Button } from '@/components/ui/button';
@@ -5528,6 +5529,10 @@ function MapPageComponent() {
     );
   };
 
+  const openCookiePreferences = () => {
+    window.dispatchEvent(new Event(ANALYTICS_PREFERENCES_EVENT));
+  };
+
   return (
     <div className="relative w-full h-screen [height:100dvh] overflow-hidden bg-[#f7f7f5]">
       {/* LABELMOTO_MAP_SKETCH_SERPENTINE_20261110 : tracé continu derrière la liste desktop. */}
@@ -5589,10 +5594,10 @@ function MapPageComponent() {
 
       <div
         className={cn(
-          "absolute z-0",
+          "absolute",
           !isViewportReady || isMobile
-            ? "inset-0"
-            : "left-[608px] right-6 top-[104px] bottom-[214px] overflow-hidden rounded-[28px] border border-black/[0.06] bg-[#f1f2f2] shadow-[0_8px_30px_rgba(0,0,0,0.05)]"
+            ? "inset-0 z-0"
+            : "z-[950] left-[608px] right-6 top-[104px] bottom-[214px] overflow-hidden rounded-[28px] border border-black/[0.06] bg-[#f1f2f2] shadow-[0_8px_30px_rgba(0,0,0,0.05)]"
         )}
       >
         <MapComponent
@@ -6192,6 +6197,16 @@ function MapPageComponent() {
               </div>
             )}
           </div>
+          <div className="shrink-0 flex justify-end pt-2 pr-1">
+            <button
+              type="button"
+              id="labelmoto-map-cookie-preferences-desktop"
+              onClick={openCookiePreferences}
+              className="inline-flex min-h-11 items-center rounded-full border border-brand/40 bg-background px-3 py-2 text-xs font-semibold text-foreground shadow-sm hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+            >
+              Gérer mes cookies
+            </button>
+          </div>
         </aside>
       )}
 
@@ -6297,8 +6312,16 @@ function MapPageComponent() {
           <MapSidebarRoads mobile />
 
           <div className="relative z-[1] h-full flex flex-col">
-            <div className="shrink-0 flex justify-center pt-2.5 pb-1">
+            <div className="relative shrink-0 flex min-h-[44px] items-center justify-center px-3">
               <div className="h-1 w-10 rounded-full bg-black/20" />
+              <button
+                type="button"
+                id="labelmoto-map-cookie-preferences"
+                onClick={openCookiePreferences}
+                className="absolute right-3 top-0 inline-flex min-h-[44px] items-center px-1 text-[11px] font-semibold text-muted-foreground underline underline-offset-2 hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
+              >
+                Gérer mes cookies
+              </button>
             </div>
             <div
               ref={listScrollRef}

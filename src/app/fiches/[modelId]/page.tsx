@@ -53,9 +53,9 @@ const getFicheMetadata = cache(async (modelId: string): Promise<DocumentData | n
 
 export async function generateMetadata({ params }: { params: Promise<{ modelId: string }> }): Promise<Metadata> {
   const { modelId } = await params;
-  const staged = getScooterLocalPrepublication(modelId);
-  if (staged) return { title: `Prépublication locale — ${modelId}`, robots: { index: false, follow: false } };
   const data = await getFicheMetadata(modelId);
+  const staged = !data ? getScooterLocalPrepublication(modelId) : null;
+  if (staged) return { title: `Prépublication locale — ${modelId}`, robots: { index: false, follow: false } };
 
   if (!data) {
     return {
@@ -143,9 +143,9 @@ export default async function Page({
     permanentRedirect(`/fiches/${modelId}`);
   }
 
-  const staged = getScooterLocalPrepublication(modelId);
-  if (staged) return <FicheClient modelId={modelId} initialFiche={staged} localPrepublication />;
   const firestoreFicheData = await getFicheMetadata(modelId);
+  const staged = !firestoreFicheData ? getScooterLocalPrepublication(modelId) : null;
+  if (staged) return <FicheClient modelId={modelId} initialFiche={staged} localPrepublication />;
 
   // LABELMOTO_LOCAL_PREVIEW_ZONTES_703F
   // Fallback temporaire : permet de contrôler la fiche avant création Firestore.

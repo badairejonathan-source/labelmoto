@@ -550,7 +550,7 @@ export default function EntretienDesktopWorkspace({
                 const isMixed = hasMotos && hasScooters;
                 const selectedModel = group.models.find(model => model.id === selectedSheet?.id);
                 const activeType = vehicleFilters[group.name] ?? (selectedModel ? modelVehicleType(selectedModel) : 'moto');
-                // Une recherche ne doit jamais masquer un mod├¿le ├á cause du s├⌐lecteur.
+                // Une recherche ne doit jamais masquer un modèle à cause du sélecteur.
                 const visibleModels = isMixed && !query.trim()
                   ? group.models.filter(model => modelVehicleType(model) === activeType)
                   : group.models;
@@ -651,7 +651,7 @@ export default function EntretienDesktopWorkspace({
                         "
                       >
                         {isMixed && !query.trim() && (
-                          <div className="mx-2 mb-3 mt-1 grid grid-cols-2 gap-1 rounded-xl bg-[#ededed] p-1" role="group" aria-label={`Type de v├⌐hicule ${group.name}`}>
+                          <div className="mx-2 mb-3 mt-1 grid grid-cols-2 gap-1 rounded-xl bg-[#ededed] p-1" role="group" aria-label={`Type de véhicule ${group.name}`}>
                             {(['moto', 'scooter'] as const).map(type => (
                               <button
                                 key={type}

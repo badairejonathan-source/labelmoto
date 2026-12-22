@@ -16,9 +16,9 @@ export function ScooterEditorialHeader({editorial}:{editorial:ScooterEditorial})
   ].map(group=><div key={group.title}><h3 className={`text-sm font-black ${group.color}`}>{group.title}</h3><ul className="mt-2 space-y-1.5 text-sm leading-5 text-zinc-700">{group.items.map(item=><li key={item} className="flex gap-2"><span aria-hidden="true" className={`font-bold ${group.color}`}>{group.marker}</span><span>{item}</span></li>)}</ul></div>)}</div>
  </div>;
 }
-export function ScooterEditorialRecommendation({editorial,documentary=false}:{editorial:ScooterEditorial; documentary?:boolean}) {
+export function ScooterEditorialRecommendation({editorial}:{editorial:ScooterEditorial; documentary?:boolean}) {
  const pathname=usePathname();
- const preview=process.env.NODE_ENV!=='production' && (documentary || !!pathname?.startsWith('/dev/'));
+ const preview=process.env.NODE_ENV==='development' && !!pathname?.startsWith('/dev/');
  return <div className="space-y-4" data-labelmoto-scooter-recommendation="true">
   <p className="text-sm font-semibold leading-6 text-zinc-900">{editorial.usage}</p>
   <div className="border-l-[3px] border-orange-500 pl-4"><p className="text-sm leading-6 text-zinc-800 md:text-[15px] md:leading-7">{editorial.advice}</p></div>

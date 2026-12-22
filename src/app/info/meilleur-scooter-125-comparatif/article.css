@@ -461,7 +461,7 @@
 }
 /* FIN_LABELMOTO_BUDGET_V46 */
 
-/* V46.1 HOTFIX — forcer l'affichage des montants dans les barres sur mobile */
+/* V46.1 HOTFIX - forcer l'affichage des montants dans les barres sur mobile */
 @media (max-width: 640px) {
   .lm-scooter-2027 #totals .track {
     height: 26px;
@@ -527,3 +527,15 @@
  .lm-scooter-2027 .lm-media-zoom-button > :is(img,video,span[role="img"]){max-height:none}
  .lm-scooter-2027 .lm-media-zoom-dialog{width:96vw;max-width:96vw;padding:9px}
 }
+
+/* LM_COMPARATEUR_CTA_V1 - fiche technique */
+.lm-scooter-2027 #comparateur .ux-pair>.val:has(>.lm-sheet-action-card){padding:6px}
+.lm-scooter-2027 #comparateur .val>.lm-sheet-action-card{display:flex;flex-direction:column;gap:7px;width:100%;height:100%;box-sizing:border-box;text-align:center;text-decoration:none;white-space:normal;font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.lm-scooter-2027 #comparateur .lm-sheet-model{display:flex;flex:1;align-items:center;justify-content:center;min-height:24px;line-height:1.3}
+.lm-scooter-2027 #comparateur .lm-sheet-button{display:flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;padding:8px 5px;border-radius:6px;color:#fff;line-height:1.35}
+.lm-scooter-2027 #comparateur .ux-left .lm-sheet-model{color:#913d07}
+.lm-scooter-2027 #comparateur .ux-right .lm-sheet-model{color:#075a76}
+.lm-scooter-2027 #comparateur .ux-left .lm-sheet-button{background:#b64d08}
+.lm-scooter-2027 #comparateur .ux-right .lm-sheet-button{background:#086784}
+.lm-scooter-2027 #comparateur .lm-sheet-action-card:is(:hover,:focus-visible) .lm-sheet-button{filter:brightness(.87)}
+.lm-scooter-2027 #comparateur .lm-sheet-action-card:focus-visible{outline:2px solid #17212d;outline-offset:2px;border-radius:6px}

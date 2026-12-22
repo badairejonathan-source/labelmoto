@@ -1,4 +1,10 @@
 // V33 — dossiers documentaires préparés, NON publiés. Le statut réel dépend de Firestore.
+import { pcx125DisplayData } from './motorcycle-sheets-v2/honda-pcx-125-2026-preview';
+import { forza125DisplayData } from './motorcycle-sheets-v2/honda-forza-125-2026-preview';
+import { nmax125DisplayData } from './motorcycle-sheets-v2/yamaha-nmax-125-2026-preview';
+import { xmax125DisplayData } from './motorcycle-sheets-v2/yamaha-xmax-125-2026-preview';
+import { medley125DisplayData } from './motorcycle-sheets-v2/piaggio-medley-125-2026-preview';
+
 const records: Record<string, Record<string, unknown>> = {
   "honda-adv125-2027": {
     "id": "honda-adv125-2027",
@@ -626,7 +632,32 @@ const records: Record<string, Record<string, unknown>> = {
     }
   }
 };
+// Les cinq modèles historiques du comparatif utilisent leurs données V2 existantes.
+const legacyLocalDisplay = {
+  "honda-pcx-125-2026": pcx125DisplayData,
+  "honda-forza-125-2026": forza125DisplayData,
+  "yamaha-nmax-125-2026": nmax125DisplayData,
+  "yamaha-xmax-125-2026": xmax125DisplayData,
+  "piaggio-medley-125-2026": medley125DisplayData,
+};
 export function getScooterLocalPrepublication(id: string) {
-  if (process.env.NODE_ENV !== "development" || !Object.prototype.hasOwnProperty.call(records,id)) return null;
-  return {...records[id], status: "published"}; // simulation locale du contrat de la route, jamais une écriture Firestore
+  if (process.env.NODE_ENV !== "development") return null;
+  if (Object.prototype.hasOwnProperty.call(records,id)) return {...records[id], status: "published"};
+  if (!Object.prototype.hasOwnProperty.call(legacyLocalDisplay,id)) return null;
+  const data = legacyLocalDisplay[id as keyof typeof legacyLocalDisplay];
+  return {
+    id, slug: id, brand: data.brand, model: data.model,
+    display_title: data.modelName, year_range: data.year, category: "Scooter",
+    status: "published", // contrat de rendu local uniquement ; aucune publication Firestore
+    service_guide_mode: "v2", service_guide: { layout_version: 2 },
+    technical_sheet: {
+      engine_type: data.engine.type, power: data.engine.power, torque: data.engine.torque,
+      fuel_system: data.engine.alimentation,
+      cycle_parts: {
+        front_tire: data.cycleParts.frontTire, rear_tire: data.cycleParts.rearTire,
+        front_brake: data.cycleParts.frontBrake, rear_brake: data.cycleParts.rearBrake
+      }
+    },
+    imageUrl: `/scooter-fiches-v31/${id}/poster.webp`
+  };
 }

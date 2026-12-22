@@ -148,8 +148,8 @@ export const SCOOTER_BUDGET_PRESENTATION: Record<string,BudgetPresentation> = {
     "limit": "Confirme le programme applicable en France et la disponibilité du millésime vendu."
   },
   "sym-jet-x": {
-    "basis": "Estimation à partir du programme espagnol, jusqu’à 30 000 km.",
-    "limit": "Demande un forfait détaillé pour la transmission à 24 000 km : certaines pièces ne sont pas chiffrées. Le carnet français reste à confirmer.",
+    "basis": "Ce budget repose sur le carnet espagnol du Jet X 125 : une première révision à 1 000 km, puis une tous les 3 000 km à partir de 3 000 km. Le carnet de la version française Euro 5+ reste à confirmer.",
+    "limit": "Le carnet espagnol prévoit le remplacement de la courroie et des galets à 12 000 km. À 24 000 km, demande aussi le prix de la demi-poulie et de son canon, non chiffrés ici. Suis les échéances du carnet de ton scooter.",
     "next": "À 33 000 km, 75 € supplémentaires sont estimés, soit 1 650 € au total."
   },
   "tvs-jupiter": {

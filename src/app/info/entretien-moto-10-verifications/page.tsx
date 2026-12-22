@@ -13,7 +13,7 @@ const slug = 'entretien-moto-10-verifications';
 const title = 'Entretien moto : 10 vérifications à faire soi-même';
 const description = 'Chaîne, pneus, freins, huile, batterie… Apprends à vérifier ta moto grâce à 10 contrôles illustrés, avec les signes d’usure et les précautions à connaître.';
 const url = `https://labelmoto.fr/info/${slug}`;
-const image = 'https://labelmoto.fr/images/entretien-moto-guide/controle-1082d06954213ab5.webp';
+const image = 'https://labelmoto.fr/images/entretien-moto-guide/controle-1082d06954213ab5-desktop-square.webp';
 
 export const metadata: Metadata = {
   title: { absolute: `${title} | Label Moto` },
